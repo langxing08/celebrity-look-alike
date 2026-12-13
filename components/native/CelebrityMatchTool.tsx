@@ -140,6 +140,8 @@ export default function CelebrityMatchTool({
   const billingRef = useRef<HTMLCanvasElement>(null);
   const pointsRef = useRef<{ x: number; y: number }[] | null>(null);
   const tokenRef = useRef<CancelToken | null>(null);
+  const warmRef = useRef(false);
+  const warmTokenRef = useRef<CancelToken | null>(null);
 
   // The challenge link this page can be opened with: name and score, never a photo.
   useEffect(() => {
@@ -198,6 +200,7 @@ export default function CelebrityMatchTool({
       setPhase("error");
       return;
     }
+    startWarmup();
     const url = URL.createObjectURL(file);
     const image = new Image();
     image.onload = () => {
@@ -231,6 +234,7 @@ export default function CelebrityMatchTool({
       setPhase((p) => (p === "working" || p === "done" ? p : "empty"));
       return;
     }
+    startWarmup();
     const canvas = drawDemoFace(id as Parameters<typeof drawDemoFace>[0]);
     pointsRef.current = null;
     setResult(null);
@@ -422,14 +426,19 @@ export default function CelebrityMatchTool({
     startRef.current();
   }, []);
 
-  // Warm the face pipeline while the page idles: load the weights, compile the
-  // TF kernels on a tiny canvas (the first real run otherwise spends seconds in
-  // shader compilation), then precompute the deterministic demo faces so a
-  // demo run finishes without the detector at all.
-  useEffect(() => {
+  // Warm the face pipeline, but only once the visitor actually uses the tool:
+  // loading the ~8 MB of weights on page open (before any interaction) blew the
+  // page-weight budget. The first real action — a photo chosen or a demo
+  // picked — kicks it off: load the weights, compile the TF kernels on a tiny
+  // canvas (the first real run otherwise spends seconds in shader
+  // compilation), then precompute the deterministic demo faces so a demo run
+  // finishes without the detector at all.
+  const startWarmup = useCallback(() => {
+    if (warmRef.current) return;
+    warmRef.current = true;
     const token = createCancelToken();
+    warmTokenRef.current = token;
     void (async () => {
-      await new Promise((resolve) => window.setTimeout(resolve, 400));
       const faceapi = await loadFaceModel(() => {}, token);
       if (!faceapi || token.cancelled) return;
       const tiny = document.createElement("canvas");
@@ -449,10 +458,14 @@ export default function CelebrityMatchTool({
         }
       }
     })().catch(() => {});
-    return () => {
-      token.cancelled = true;
-    };
   }, []);
+
+  useEffect(
+    () => () => {
+      if (warmTokenRef.current) warmTokenRef.current.cancelled = true;
+    },
+    [],
+  );
 
   const cancel = useCallback(() => {
     if (tokenRef.current) tokenRef.current.cancelled = true;
@@ -911,8 +924,8 @@ export default function CelebrityMatchTool({
           </p>
 
           <div className="ss-share">
-            <button type="button" className="ss-action-btn" onClick={() => download(false)}>{t.downloadSquare}</button>
-            <button type="button" className="ss-action-btn" onClick={() => download(true)}>{t.downloadStory}</button>
+            <button type="button" className="ss-action-btn" data-tool-download="square" onClick={() => download(false)}>{t.downloadSquare}</button>
+            <button type="button" className="ss-action-btn" data-tool-download="story" onClick={() => download(true)}>{t.downloadStory}</button>
             <button type="button" className="ss-action-btn" onClick={() => void share()}>{t.share}</button>
             {shareMsg ? <p className="ss-share-note" role="status">{shareMsg}</p> : null}
           </div>

@@ -140,6 +140,9 @@ export function rosterGenders(): { women: number; men: number } {
 
 /** Loads the three face nets with a progress fraction for the bar. The
  * weights download once from this site and then come from the browser cache. */
+// The weights download shared by every concurrent loadFaceModel caller.
+let netsInflight: Promise<void> | null = null;
+
 export async function loadFaceModel(
   onProgress: (progress: LoadProgress) => void,
   token: CancelToken,
@@ -158,25 +161,37 @@ export async function loadFaceModel(
     { net: faceapi.nets.faceLandmark68Net, start: 0.14, to: 0.3 },
     { net: faceapi.nets.faceRecognitionNet, start: 0.3, to: 1 },
   ];
-  for (const { net, start, to } of nets) {
-    if (token.cancelled) return null;
-    const span = to - start;
-    const started = Date.now();
-    // Ease the bar toward this stage's end while the weights download; the
-    // estimate snaps to the true value when the stage resolves.
-    const ease = window.setInterval(() => {
-      const elapsed = (Date.now() - started) / 1000;
-      const share = clamp(1 - Math.exp(-elapsed / 4), 0, 0.92);
-      onProgress({ fraction: start + span * share, stage: "model" });
-    }, 120);
-    try {
-      if (!net.isLoaded) await net.loadFromUri(MODEL_BASE);
-    } finally {
-      window.clearInterval(ease);
-    }
-    if (token.cancelled) return null;
-    onProgress({ fraction: to, stage: "model" });
+  if (nets.every(({ net }) => net.isLoaded)) {
+    onProgress({ fraction: 1, stage: "model" });
+    return faceapi;
   }
+  // One shared in-flight weight load: a visitor's run can start while the
+  // on-demand warm-up is still downloading, and tfjs nets are not safe to
+  // load twice concurrently. Callers share the download; each keeps its own
+  // progress bar and cancel token.
+  if (!netsInflight) {
+    netsInflight = (async () => {
+      for (const { net } of nets) {
+        if (!net.isLoaded) await net.loadFromUri(MODEL_BASE);
+      }
+    })().finally(() => {
+      netsInflight = null;
+    });
+  }
+  const started = Date.now();
+  const ease = window.setInterval(() => {
+    const loaded = nets.filter(({ net }) => net.isLoaded).length / nets.length;
+    const elapsed = (Date.now() - started) / 1000;
+    const share = clamp(1 - Math.exp(-elapsed / 4), 0, 0.9);
+    onProgress({ fraction: Math.max(loaded, share), stage: "model" });
+  }, 120);
+  try {
+    await netsInflight;
+  } finally {
+    window.clearInterval(ease);
+  }
+  if (token.cancelled) return null;
+  onProgress({ fraction: 1, stage: "model" });
   return faceapi;
 }
 
