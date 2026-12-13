@@ -1,0 +1,1091 @@
+{
+  "title": "Celebrity Look Alike — Find Which Star You Look Like",
+  "description": "Free celebrity look alike finder: upload a selfie, get your closest celebrity matches in seconds. Runs in your browser — your photo never leaves your device.",
+  "brandName": "Celebrity Look Alike",
+  "domain": "celebrity-look-alike.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Celebrity Look Alike Generator — Find Your Celebrity Twin Free",
+      "description": "Free celebrity look alike generator: upload a selfie and it finds your celebrity twin in your browser. Ranked matches, no sign-up, photos never leave your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Find Your Look Alike",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "1ca51c90e39932e0e0bf0bce18d451f0f3d32bc9bcd29e613939dcf77954c0ef",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:874e406a6fb63a37aa444a0564c9e22120a616485d25e253efe3bc0678bb63b3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Celebrity Look Alike",
+      "description": "Reach the owner of Celebrity Look Alike through the message form: a result that looks wrong, a deletion request, a feature idea or a privacy question.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "47c20ed8344f96466d1e2f6187625716a6762b878a8a8e60214e1a082aea6441",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6028204e89da3d98fe0e3f6a99955e25d49d7f4ddecd859acc7eb13d9a52e153",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Your Photo Never Leaves Your Device",
+      "description": "Celebrity Look Alike processes your selfie entirely in your browser. No uploads, no accounts, no advertising or tracking cookies.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b3ae535cae3f630ebb2218538becf6754d9e93448e05329e28b523ad21b249e6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dba8a62b201278dfd4b28dfe3bfc76a99f0096326e3c3bcbb440f6d96879d32a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Celebrity Look Alike",
+      "description": "The terms for using Celebrity Look Alike: personal, non-commercial use, no accuracy guarantee, and no affiliation with the people the tool matches.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b0eb6367cf1ab0a2fc9289e6a27f890f850158a57acd0185f76110226c77d507",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fb530809a67c4ae274c212bc123ae42e1e6c80bd575a0cb4d66d7b443fe46f96",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Celebrity Look Alike",
+      "description": "How Celebrity Look Alike uses cookies: the site runs your celebrity lookalike match in your browser and stores no tracking cookies.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy — Celebrity Look Alike",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "925ba14014687c1fe9c3dc726edc8dddfb51b92abfae8a9ffb6eb2618d083a2a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:70491e90e43fa87345063d480e1636b72f91b800961f6bdc918b0e0200b20bcd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/face-similarity-test/",
+      "contentKey": "face-similarity-test",
+      "role": "tool_adjacent",
+      "title": "Face Similarity Test — Free, In Your Browser",
+      "description": "Run a free face similarity test right in your browser. Upload one photo, get a similarity percentage against celebrity faces — no account, no upload to any server.",
+      "index": true,
+      "navLabel": "Face Similarity Test",
+      "lastModified": "2026-12-13",
+      "canonical": "/face-similarity-test/"
+    },
+    {
+      "path": "/what-celebrity-do-i-look-like/",
+      "contentKey": "what-celebrity-do-i-look-like",
+      "role": "tool_variant",
+      "title": "What Celebrity Do I Look Like? Free Selfie Matcher",
+      "description": "Upload one selfie and see what celebrity you look like — ranked matches with a similarity percentage, free, processed in your browser, never uploaded.",
+      "index": true,
+      "navLabel": "What celebrity do I look like?",
+      "lastModified": "2026-12-13",
+      "canonical": "/what-celebrity-do-i-look-like/"
+    },
+    {
+      "path": "/face-attractiveness-test/",
+      "contentKey": "face-attractiveness-test",
+      "role": "tool_adjacent",
+      "title": "Face Attractiveness Test — What It Can and Cannot Tell You",
+      "description": "An honest look at face attractiveness tests: what symmetry and proportion can measure, what they can't, and how our free in-browser test works with no upload.",
+      "index": true,
+      "navLabel": "Face Attractiveness Test",
+      "lastModified": "2026-12-13",
+      "canonical": "/face-attractiveness-test/"
+    },
+    {
+      "path": "/who-do-i-look-like/",
+      "contentKey": "who-do-i-look-like",
+      "role": "tool_variant",
+      "title": "Who Do I Look Like? Free Face Match With Similarity Scores",
+      "description": "Upload a selfie or pick a demo face and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
+      "index": true,
+      "navLabel": "Who Do I Look Like",
+      "lastModified": "2026-12-13",
+      "canonical": "/who-do-i-look-like/"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Find Your Look Alike",
+      "href": "/"
+    },
+    {
+      "label": "Face Similarity Test",
+      "href": "/face-similarity-test/"
+    },
+    {
+      "label": "Face Attractiveness Test",
+      "href": "/face-attractiveness-test/"
+    },
+    {
+      "label": "What celebrity do I look like?",
+      "href": "/what-celebrity-do-i-look-like/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#12241e",
+    "surface": "#1b352b",
+    "text": "#f2ede2",
+    "accent": "#e9b44c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A stage and its programme notes: the first screen is one lar",
+    "navigationModel": "Header carries the brand and two links (the tool and Contact",
+    "heroComposition": "One compact Yeseva headline line above the tool card; nothin",
+    "radiusFamily": "one family: 10px on controls and chips, 14px on the tool car",
+    "buttonGeometry": "flat gold fill with dark-brown ink label, 48px minimum heigh",
+    "surfaceTreatment": "surfaces are fills one tone step above the cinema-green grou",
+    "backgroundTexture": "none — the ground stays flat deep green; the only ornament i",
+    "dataDisplay": "the ranked match list is set as a poster credit list: name i",
+    "iconLanguage": "no icon tiles; the only recurring glyph is the split star fr",
+    "sectionSequence": [
+      "tool-stage",
+      "share-your-result-with-the-billing-card-figure",
+      "getting-a-good-photo",
+      "your-photo-stays-yours",
+      "reading-your-score",
+      "what-a-match-does-not-mean",
+      "faq",
+      "closing-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the billing card fades and rises 12px when a match lands",
+      "the primary button answers a press with a 1px settle",
+      "the dropzone brightens its fill while a file is over it"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#12241e",
+      "surface": "#1b352b",
+      "text": "#f2ede2",
+      "accent": "#e9b44c",
+      "secondary": "#b9ccc0",
+      "gradient": {
+        "angle": 165,
+        "from": "#2c3524",
+        "to": "#534f2c"
+      },
+      "font": "'Karla',system-ui,-apple-system,sans-serif",
+      "headingFont": "'Yeseva One',Georgia,serif"
+    },
+    "variantDefaults": {
+      "tool": "One bounded surface card: the input part and the side part s"
+    },
+    "aestheticDirection": "awards night — cinema green, billing gold",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.2,
+        "section": 1.3
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every face has a double.",
+      "lede": "Upload a selfie and see which star you look like — matched in your browser, photo never uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "collapse": "stack",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "premiere stage: one cinema-green card with a gold-edged drop",
+                  "capability": "celebrity-match",
+                  "motion": "the billing card fades and rises 12px when the match lands"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "sticky": true,
+              "collapse": "stack",
+              "children": [
+                {
+                  "type": "statusStrip",
+                  "variant": "one gold-dot privacy line with a small open-lock glyph",
+                  "source": "your-photo-stays-yours",
+                  "emphasis": "normal"
+                },
+                {
+                  "type": "steps",
+                  "variant": "three programme-note steps, plain numbers at text size",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "share-your-result",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the billing-card illustration as an attributed figure, round",
+                  "source": "share-your-result"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "getting-a-good-photo"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "your-photo-stays-yours",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "reading-your-score"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-a-match-does-not-mean",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "faq",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "closing column whose one action says the tool's own verb and",
+                  "source": "start"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-include",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help-with",
+                    "emphasis": "quiet"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "programme-note form: gold-labelled fields on a surface card,",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-handle",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "cookies-and-tracking"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "your-rights"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "who-runs-this-site"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "acceptable-use",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "your-photo"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "no-guarantee"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "liability"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "no-affiliation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-cookies-are",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "cookies-we-use"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "third-parties"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "managing-cookies"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "questions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "premiere stage: one cinema-green card with a gold-edged drop",
+                    "capability": "celebrity-match",
+                    "motion": "the billing card fades and rises 12px when the match lands"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "one gold-dot privacy line with a small open-lock glyph",
+                    "source": "your-photo-stays-yours",
+                    "emphasis": "normal"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "three programme-note steps, plain numbers at text size",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "share-your-result",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "the billing-card illustration as an attributed figure, round",
+                    "source": "share-your-result"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "getting-a-good-photo"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "your-photo-stays-yours",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "reading-your-score"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-a-match-does-not-mean",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "closing column whose one action says the tool's own verb and",
+                    "source": "start"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Send the site a message",
+      "summary": "The contact form delivers the visitor's name, email and message to the site owner through the platform contact pipeline (data-shipsite-contact).",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the site owner only; no newsletter, no third-party marketing.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation line"
+        }
+      ],
+      "states": {
+        "idle": "Form ready",
+        "working": "Sending…",
+        "success": "Message sent — we reply within three business days.",
+        "error": "Could not send — check the fields and try again.",
+        "empty": "Waiting for the message"
+      },
+      "validation": [
+        {
+          "id": "email-shape",
+          "rule": "email contains @",
+          "message": "Add a valid email so we can reply."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "One message per submission."
+      },
+      "telemetry": [
+        "contact-message-run"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "celebrity-match",
+      "title": "Find Your Look Alike",
+      "jtbd": "Detect the face in one selfie and compute a face descriptor entirely in the visitor's browser, match it against a bundled celebrity reference library, and return ranked matches with similarity scores plus a shareable result card.",
+      "inputs": [
+        {
+          "id": "selfie",
+          "kind": "file",
+          "label": "Upload a selfie",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 12 MP phone JPEG, straight-on, one face, 3-6 MB"
+          }
+        },
+        {
+          "id": "demo-face",
+          "kind": "select",
+          "label": "No photo handy? Try a demo face",
+          "options": [
+            {
+              "value": "none",
+              "label": "Choose a demo face (optional)"
+            },
+            {
+              "value": "ava",
+              "label": "Ava (demo face)"
+            },
+            {
+              "value": "noah",
+              "label": "Noah (demo face)"
+            },
+            {
+              "value": "mia",
+              "label": "Mia (demo face)"
+            },
+            {
+              "value": "leo",
+              "label": "Leo (demo face)"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Ranked celebrity matches with similarity scores and a shareable result card",
+        "description": "The premiere billing card: the visitor's photo beside the top match with a gold similarity numeral, then the next four matches as a ranked credit list with percentage scores, plus Download card and Sh"
+      },
+      "acceptance": [
+        {
+          "id": "demo-match",
+          "given": {
+            "demo-face": "ava"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Similarity"
+            },
+            {
+              "kind": "contains",
+              "value": "Entertainment only"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Similarity"
+            }
+          ]
+        },
+        {
+          "id": "flat-image-error",
+          "given": {
+            "demo-face": "none"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "no face"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "selfie",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The selfie is decoded and matched with face-api.js (or @vladmandic/face-api, ev_010, ev_011) loaded from the page itself; the photo is never sent anywhere. Demo faces are synthetic, generated determin"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Detect the face in one selfie and compute a face descriptor entirely in the visitor's browser, match it against a bundled celebrity reference library, and return ranked matches with similarity scores plus a shareable result card."
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "c9a382a99fdb2496cabbf1596009fb1cff2527438d85627c70b95077d7dbe967",
+  "assetPlan": [],
+  "recipeCss": ":root{--background:#12241E;--surface:#1B352B;--surface-alt:#24402F;--text:#F2EDE2;--text-quiet:#B9CCC0;--accent:#E9B44C;--on-accent:#221A05;--line:#3A5647;--radius:14px;--radius-small:10px;--font-display:'Yeseva One',Georgia,serif;--font-body:'Karla',system-ui,sans-serif;color-scheme:dark}\nbody{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}\nh1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;letter-spacing:-0.01em}\na{color:var(--accent)}\nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-small);min-height:48px;padding:0 28px;font-weight:700;font-size:17px;cursor:pointer;transition:transform 120ms ease,filter 120ms ease}\nbutton.ss-primary:hover{filter:brightness(1.08)}\nbutton.ss-primary:active{filter:brightness(0.92);transform:translateY(1px)}\nbutton.ss-primary:focus-visible{outline:3px solid var(--text);outline-offset:2px}\nbutton.ss-primary[aria-disabled=\"true\"]{filter:brightness(0.6) saturate(0.7);cursor:not-allowed}\n.ss-drop{border:2px dashed var(--accent);border-radius:var(--radius);background:var(--surface);padding:40px 24px;text-align:center;transition:border-color 150ms ease,background 150ms ease}\n.ss-drop:hover,.ss-drop.is-dragover{background:var(--surface-alt);border-color:var(--text)}\n.ss-field{border:1px solid var(--line);border-radius:var(--radius-small);background:var(--surface);color:var(--text);min-height:44px;padding:10px 14px;font-size:16px}\n.ss-field:focus-visible{outline:2px solid var(--accent);outline-offset:1px}\n.chip{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);min-height:40px;padding:6px 16px;font-size:14px;cursor:pointer}\n.chip:hover{border-color:var(--accent);color:var(--accent)}\n@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "contact-message",
+      "celebrity-match"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Find Your Look Alike",
+          "href": "/"
+        },
+        {
+          "label": "Face Similarity Test",
+          "href": "/face-similarity-test/"
+        },
+        {
+          "label": "Face Attractiveness Test",
+          "href": "/face-attractiveness-test/"
+        },
+        {
+          "label": "What Celebrity Do I Look Like?",
+          "href": "/what-celebrity-do-i-look-like/"
+        },
+        {
+          "label": "Who Do I Look Like",
+          "href": "/who-do-i-look-like/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Celebrity Look Alike is an independent entertainment tool, not affiliated with any celebrity, agency or studio. Matches are for fun and are never identification.",
+  "analyticsTags": {
+    "ga4": "G-F0955VWX07"
+  }
+}
