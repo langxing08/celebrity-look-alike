@@ -76,7 +76,7 @@
     {
       "id": "reading-your-score",
       "title": "What the similarity percentage means",
-      "body": "The score compares face geometry, not style. It reads the distances and angles between facial landmarks, so it measures structure: how close your bone layout sits to a celebrity twin's. Hair, makeup and expression barely register; the shape underneath them is the signal."
+      "body": "The score compares face geometry, not style. It reads the distances and angles between facial landmarks, so it measures structure: how close your bone layout sits to a celebrity twin's. Hair, makeup and expression barely register; the shape underneath them is the signal. Want the measurement on its own? The [face similarity test](/face-similarity-test/) runs this same engine as a score-first page."
     },
     {
       "id": "what-a-match-does-not-mean",
