@@ -99,6 +99,22 @@ const primary = {
   skinTone: "Skin tone",
   funEstimate: "fun estimate",
 
+  // Symmetry and proportion readings (face-attractiveness-test variant)
+  symmetryTitle: "Your symmetry and proportion readings",
+  symmetryLabel: "Mirror alignment",
+  symmetryUnavailable: "not measured",
+  symmetryNote: "Read from one straight-on photo, on this device: how closely your left and right sides mirror each other, and the ratios between your features. These are geometric measurements — not a beauty score, and beauty research itself treats symmetry as a minor factor at most.",
+  propFaceRatio: "Face width ÷ height",
+  propEyeSpacing: "Eye spacing",
+  propNoseLength: "Nose length",
+  propBrowTilt: "Brow tilt",
+  propFaceRatioNote: "classic proportion ratio",
+  propEyeSpacingNote: "pupil-to-pupil ÷ face width",
+  propNoseLengthNote: "bridge ÷ face height",
+  propBrowTiltNote: "degrees from level",
+  matcherHandoff: "Curious who these proportions resemble? The celebrity look alike matcher reads the same face on this device and ranks your closest twins.",
+  matcherHandoffCta: "Run the look alike matcher",
+
   // Honesty framing
   disclaimer: "Entertainment only — a similarity score compares face geometry for fun; it is not a probability, an accuracy claim or identity verification.",
   footerDisclaimer: "Entertainment only. Not for identification.",

@@ -13,6 +13,8 @@ import {
   createCancelToken,
   loadFaceModel,
   rankFace,
+  symmetryFromLandmarks,
+  type Geom,
 } from "@/lib/celebrity/engine";
 import { DEMO_FACES, cachedDemoOutcome, drawDemoFace, rememberDemoOutcome } from "@/lib/celebrity/demo-faces";
 import { drawResultCard } from "@/lib/celebrity/result-card";
@@ -30,7 +32,14 @@ type Filter = "all" | "women" | "men";
 
 type LoadedPhoto = { canvas: HTMLCanvasElement; url: string };
 
-type RunResult = { matches: MatchRow[]; reading: FaceReading; photo: LoadedPhoto };
+type RunResult = {
+  matches: MatchRow[];
+  reading: FaceReading;
+  photo: LoadedPhoto;
+  geom: Geom;
+  /** mirror-alignment percentage, or null when the landmarks did not cover a full face */
+  symmetry: number | null;
+};
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const PREVIEW_MAX = 720;
@@ -95,11 +104,16 @@ export default function CelebrityMatchTool({
   t,
   siteName,
   siteUrl,
+  variant = "match",
   rail,
 }: {
   t: UiStrings;
   siteName: string;
   siteUrl: string;
+  /** "attractiveness": the face-attractiveness-test page preset — the result
+   * leads with the symmetry and proportion readings and hands off to the
+   * matcher on the homepage; "match": the standard celebrity-match result. */
+  variant?: "match" | "attractiveness";
   /** The how-it-works rail, rendered by the page so its section anchor stays on the page. */
   rail?: ReactNode;
 }) {
@@ -250,6 +264,8 @@ export default function CelebrityMatchTool({
           matches,
           reading: computeReading(shot.canvas, cached.points, cached.geom),
           photo: shot,
+          geom: cached.geom,
+          symmetry: symmetryFromLandmarks(cached.points),
         });
         setPhase("done");
       } catch {
@@ -291,7 +307,13 @@ export default function CelebrityMatchTool({
         if (token.cancelled) return;
         setReadouts({ face: true, embed: true, ranked: matches.length });
         setProgress({ fraction: 1, stage: "rank" });
-        setResult({ matches, reading, photo: shot });
+        setResult({
+          matches,
+          reading,
+          photo: shot,
+          geom: outcome.geom,
+          symmetry: symmetryFromLandmarks(outcome.points ?? []),
+        });
         setPhase("done");
       } catch {
         if (token.cancelled) return;
@@ -741,6 +763,61 @@ export default function CelebrityMatchTool({
             <h3 className="ss-result-title">{t.resultsTitle}</h3>
             <p className="ss-result-disclaimer">{t.disclaimer}</p>
           </div>
+
+          {variant === "attractiveness" ? (
+            <div className="ss-reading" data-attractiveness="">
+              <h4 className="ss-reading-title">{t.symmetryTitle}</h4>
+              {result.symmetry !== null ? (
+                <>
+                  <p className="ss-billing-num">
+                    <span className="ss-score-big">{Math.round(result.symmetry)}%</span>
+                    <span className="ss-score-label">{t.symmetryLabel}</span>
+                  </p>
+                  <div
+                    className="ss-score-bar"
+                    role="img"
+                    aria-label={`${t.symmetryLabel}: ${Math.round(result.symmetry)}%`}
+                  >
+                    <div
+                      className="ss-score-fill"
+                      style={{ width: `${Math.min(100, Math.max(2, result.symmetry))}%` }}
+                    />
+                  </div>
+                </>
+              ) : (
+                <p className="ss-reading-note">{t.symmetryUnavailable}</p>
+              )}
+              <ul className="ss-reading-list">
+                <li>
+                  <span className="ss-reading-key">{t.propFaceRatio}</span>
+                  <strong>{result.geom.faceRatio.toFixed(2)}</strong>
+                  <em>{t.propFaceRatioNote}</em>
+                </li>
+                <li>
+                  <span className="ss-reading-key">{t.propEyeSpacing}</span>
+                  <strong>{result.geom.eyeSpacing.toFixed(2)}</strong>
+                  <em>{t.propEyeSpacingNote}</em>
+                </li>
+                <li>
+                  <span className="ss-reading-key">{t.propNoseLength}</span>
+                  <strong>{result.geom.noseLength.toFixed(2)}</strong>
+                  <em>{t.propNoseLengthNote}</em>
+                </li>
+                <li>
+                  <span className="ss-reading-key">{t.propBrowTilt}</span>
+                  <strong>
+                    {result.geom.browTilt >= 0 ? "+" : ""}
+                    {((result.geom.browTilt * 180) / Math.PI).toFixed(1)}°
+                  </strong>
+                  <em>{t.propBrowTiltNote}</em>
+                </li>
+              </ul>
+              <p className="ss-reading-note">{t.symmetryNote}</p>
+              <p className="ss-reading-note">
+                {t.matcherHandoff} <a href="/">{t.matcherHandoffCta}</a>
+              </p>
+            </div>
+          ) : null}
 
           <div className="ss-billing">
             <div className="ss-billing-photo">

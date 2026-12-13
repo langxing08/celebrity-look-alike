@@ -198,6 +198,42 @@ export function geomFromLandmarks(
   };
 }
 
+/** Left-right mirror alignment, from the same 68 landmarks, on one device:
+ * head tilt is removed, then each mirrored landmark pair (jaw and brows) is
+ * compared about the vertical axis through the eye centres. The result is a
+ * percentage of geometric alignment — a measurement, never a beauty score. */
+export function symmetryFromLandmarks(points: { x: number; y: number }[]): number | null {
+  if (points.length < 68) return null;
+  const eyeLc = center(points.slice(36, 42));
+  const eyeRc = center(points.slice(42, 48));
+  const axisX = (eyeLc.x + eyeRc.x) / 2;
+  const axisY = (eyeLc.y + eyeRc.y) / 2;
+  const tilt = Math.atan2(eyeRc.y - eyeLc.y, eyeRc.x - eyeLc.x);
+  const cos = Math.cos(-tilt);
+  const sin = Math.sin(-tilt);
+  const upright = points.map((p) => {
+    const dx = p.x - axisX;
+    const dy = p.y - axisY;
+    return { x: axisX + dx * cos - dy * sin, y: axisY + dx * sin + dy * cos };
+  });
+  const faceW = dist(upright[0].x, upright[0].y, upright[16].x, upright[16].y);
+  if (!faceW) return null;
+  // Mirrored pairs of the 68-point model: jaw 0..16 and brows 17..26.
+  const pairs: [number, number][] = [
+    [0, 16], [1, 15], [2, 14], [3, 13], [4, 12], [5, 11], [6, 10], [7, 9],
+    [17, 26], [18, 25], [19, 24], [20, 23], [21, 22],
+  ];
+  let sum = 0;
+  for (const [l, r] of pairs) {
+    const dl = Math.abs(upright[l].x - axisX);
+    const dr = Math.abs(upright[r].x - axisX);
+    const dy = Math.abs(upright[l].y - upright[r].y);
+    sum += Math.abs(dl - dr) / faceW + dy / faceW;
+  }
+  const asymmetry = sum / (pairs.length * 2);
+  return clamp(100 - asymmetry * 420, 30, 100);
+}
+
 /** Ranked matches: euclidean distance on the 128-d descriptor, strict
  * descending scores so a tie never renders. */
 export function rankFace(descriptor: number[], geom: Geom): Match[] {

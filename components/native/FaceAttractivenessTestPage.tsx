@@ -38,7 +38,12 @@ export default function FaceAttractivenessTestPage() {
       <SiteHeader config={siteConfig} currentPath="/face-attractiveness-test/" />
       <main id="main">
         <HeroTool id="start" title={content.h1} intro={content.heroText}>
-          <CelebrityMatchTool t={t} siteName={siteConfig.brandName} siteUrl={SITE_URL} />
+          <CelebrityMatchTool
+            t={t}
+            siteName={siteConfig.brandName}
+            siteUrl={SITE_URL}
+            variant="attractiveness"
+          />
         </HeroTool>
 
         {content.sections.map((section) => (
