@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+- 2026-12-13 · QA keeps finding: route-1:jtbd-e2e-failed:match:celebrity-match:sample:demo-match:acceptance_failed:celebrity-match:demo-match: "[data-tool-output]" reads "" (expected to contain "Similarity") — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_bec02faa-a98-infra-qa)
+
+## Lessons
+- 2026-12-13 · 本站工具在窄屏（≤900px）必须收拢为上下叠放：390 宽渲染实测左右分栏会把上传区文案裁掉 2px 以上（blocking）；修复已写入 first_screen_brief 与 variant_defaults.tool，构建时不得回退为两栏。 — why: 首页唯一 render 的 measured_broken：div.ss-drop 内文案超右缘；渲染额度已用尽，文档即工程契约。 (from run_51d18194-7a3-design)
