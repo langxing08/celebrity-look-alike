@@ -13,6 +13,8 @@ type SectionRow = {
   id: string;
   title: string;
   body?: string;
+  /** Optional short lead; the rest of the body then flows as paragraphs below. */
+  lead?: string;
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
 };
@@ -28,6 +30,115 @@ type HomeContent = {
 const content = raw as unknown as HomeContent;
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+
+// Code-drawn visuals for the page's prose run: each one shows what its
+// section says, using only facts already in the approved copy — never a
+// fabricated result.
+
+function MatchPipelineFigure() {
+  const steps = [
+    "Your selfie",
+    "Landmarks read in your browser",
+    "Face descriptor — numbers only",
+    "Compared with the celebrity library",
+    "Ranked matches with a similarity %",
+  ];
+  const boxH = 34;
+  const gap = 20;
+  const top = 8;
+  const height = top + steps.length * boxH + (steps.length - 1) * gap;
+  return (
+    <svg
+      role="img"
+      aria-label="How a match is made: your selfie is read for facial landmarks in your browser, turned into a numeric face descriptor, compared with the bundled celebrity library, and answered with ranked matches and a similarity percentage."
+      viewBox={`0 0 320 ${height}`}
+      style={{ width: "100%", height: "auto", color: "inherit" }}
+    >
+      {steps.map((step, i) => {
+        const y = top + i * (boxH + gap);
+        return (
+          <g key={step}>
+            <rect x={6} y={y} width={308} height={boxH} rx={8} fill="none" stroke="currentColor" strokeWidth={1.5} />
+            <text x={160} y={y + 22} textAnchor="middle" fontSize={14} fill="currentColor">
+              {step}
+            </text>
+            {i < steps.length - 1 ? (
+              <g fill="currentColor" stroke="none">
+                <rect x={159} y={y + boxH} width={2} height={gap - 8} />
+                <polygon points={`154,${y + boxH + gap - 6} 166,${y + boxH + gap - 6} 160,${y + boxH + gap}`} />
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function ScoreReadsTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">The similarity % reads</th>
+            <th scope="col">It barely registers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Distances and angles between facial landmarks</td>
+            <td>Hair</td>
+          </tr>
+          <tr>
+            <td>Face structure — how your bone layout sits beside a twin&apos;s</td>
+            <td>Makeup</td>
+          </tr>
+          <tr>
+            <td>Geometry only, computed on your own device</td>
+            <td>Expression</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PhotoPrivacyTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">This generator</th>
+            <th scope="col">Upload-based finders</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The match runs in your browser</td>
+            <td>Your photo is uploaded to their servers</td>
+          </tr>
+          <tr>
+            <td>No server copy of your face — it is never sent</td>
+            <td>A server copy exists, deleted after recognition</td>
+          </tr>
+          <tr>
+            <td>No account and no waiting queue</td>
+            <td>Depends on the service</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function sectionAside(id: string) {
+  if (id === "who-do-i-look-like") return <MatchPipelineFigure />;
+  if (id === "reading-your-score") return <ScoreReadsTable />;
+  if (id === "your-photo-stays-yours") return <PhotoPrivacyTable />;
+  return undefined;
+}
 
 export default function HomePage() {
   const t = uiStringsFor("en");
@@ -80,16 +191,20 @@ export default function HomePage() {
           />
         </HeroTool>
 
-        {body.map((section) => {
-          if (section.id === "faq") return null;
-          return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-              {section.items?.length
-                ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
-                : null}
-            </Section>
-          );
-        })}
+        {body.map((section) => (
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            lead={section.lead ?? section.body}
+            aside={sectionAside(section.id)}
+          >
+            {section.lead ? section.body : undefined}
+            {section.items?.length
+              ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
+              : null}
+          </Section>
+        ))}
 
         {faqSection ? (
           <Section id="faq" title={faqSection.title} lead={faqSection.body}>

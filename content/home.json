@@ -5,7 +5,7 @@
   "heroText": "Who do you look like? Upload one clear selfie and this celebrity look alike generator finds the famous faces your features come closest to. The match runs entirely in your browser: ranked results with a similarity percentage for each, plus a result card you can post. It's free, there is no sign-up, and your photo never leaves your device.",
   "ctas": [
     {
-      "label": "Generate my matches",
+      "label": "Add a selfie & generate my matches",
       "href": "/",
       "primary": true
     },
@@ -38,7 +38,8 @@
     {
       "id": "who-do-i-look-like",
       "title": "Who do I look like?",
-      "body": "Nobody can answer that from a mirror alone — the honest way is to measure. This celebrity look alike generator turns the question into numbers: it reads the layout of your face (eye spacing, nose length, jaw line), compares that layout with every portrait in its bundled celebrity library, and answers with ranked names, each carrying a similarity percentage. Look-alike matching is a long-standing idea — [Wikipedia's look-alike entry](https://en.wikipedia.org/wiki/Look-alike) traces celebrity doubles back well over a century — but here the guesswork is replaced by measured geometry, computed entirely on your own device. Run the match at the top of this page and you have a straight answer in seconds."
+      "lead": "Nobody can answer that from a mirror alone — the honest way is to measure.",
+      "body": "This celebrity look alike generator turns the question into numbers: it reads the layout of your face (eye spacing, nose length, jaw line), compares that layout with every portrait in its bundled celebrity library, and answers with ranked names, each carrying a similarity percentage.\n\nLook-alike matching is a long-standing idea — [Wikipedia's look-alike entry](https://en.wikipedia.org/wiki/Look-alike) traces celebrity doubles back well over a century — but here the guesswork is replaced by measured geometry, computed entirely on your own device.\n\nRun the match at the top of this page and you have a straight answer in seconds."
     },
     {
       "id": "share-your-result",
@@ -48,7 +49,8 @@
     {
       "id": "your-photo-stays-yours",
       "title": "Your photo never leaves your device",
-      "body": "This celebrity doppelganger finder does the whole job in your browser, so there is no upload step and no server copy of your face. The photo is deleted after recognition in the only sense that matters: it was never sent. Older tools in this category work differently. [StarByFace](https://starbyface.com), for example, uploads your photo to its servers, deletes it after recognition, and states it keeps no photos (as of 13 Dec 2026). If you would rather not upload at all, [our privacy page](/privacy/) explains exactly what this site does and does not collect."
+      "lead": "This celebrity doppelganger finder does the whole job in your browser, so there is no upload step and no server copy of your face.",
+      "body": "The photo is deleted after recognition in the only sense that matters: it was never sent.\n\nOlder tools in this category work differently. [StarByFace](https://starbyface.com), for example, uploads your photo to its servers, deletes it after recognition, and states it keeps no photos (as of 13 Dec 2026).\n\nIf you would rather not upload at all, [our privacy page](/privacy/) explains exactly what this site does and does not collect."
     },
     {
       "id": "getting-a-good-photo",
