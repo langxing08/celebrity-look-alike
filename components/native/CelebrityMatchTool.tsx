@@ -478,14 +478,13 @@ export default function CelebrityMatchTool({
       ) : null}
 
       <PrimaryAction
-              hint={photo ? undefined : t.primaryNotReady}
-        aria-disabled={!photo || undefined}
         aria-busy={phase === "working" || undefined}
         data-tool-primary=""
         onClick={start}
       >
         {phase === "working" ? t.primaryWorking : photo ? t.primaryReady : t.primaryNotReady}
       </PrimaryAction>
+      {!photo && phase !== "working" ? <p className="ss-hint">{t.primaryNotReady}</p> : null}
       {photo && phase !== "working" ? (
         <button type="button" className="ss-secondary ss-replace" onClick={reset}>{t.reset}</button>
       ) : null}
