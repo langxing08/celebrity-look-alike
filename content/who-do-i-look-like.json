@@ -1,0 +1,68 @@
+{
+  "title": "Who Do I Look Like? Free Face Match With Similarity Scores",
+  "description": "Upload a selfie or pick a demo face and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
+  "h1": "Who Do I Look Like?",
+  "heroText": "If you have ever been told you resemble someone famous, here is the ranked answer. Upload one selfie — or borrow a demo face — and a few seconds later you get the celebrities your face most resembles, each with a similarity percentage. The whole match runs in your browser: the photo is never uploaded.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-ranked-answer",
+      "title": "One question, one ranked answer",
+      "body": "\"Who do I look like?\" is a bigger question than any single name, so the tool answers it as a ranking rather than a verdict. This page runs the same in-browser engine as our [celebrity look alike generator](/), opened up to the wider question: instead of asking after one type of celebrity, you get the full field of your closest matches, ordered, with the similarity percentage that puts each one where it sits. It is free, needs no account, and no email — the answer appears right on this page."
+    },
+    {
+      "id": "your-photo-stays-yours",
+      "title": "Your photo is processed here, not on a server",
+      "body": "The match runs entirely in this browser tab. Your selfie is never sent anywhere, never stored, and is gone from memory the moment you close the page. You can prove it to yourself: turn off your Wi-Fi after the page loads and the match still works. There is no upload step to trust, because there is no upload."
+    },
+    {
+      "id": "how-to-start",
+      "title": "Start with a selfie or a demo face",
+      "body": "You do not need to hand over your own photo to see how this works. Pick a demo face and watch the ranked matches and similarity scores come back — that sample result is produced by exactly the same match your selfie would get. When you are ready, upload one clear photo of yourself and the ranking becomes yours."
+    },
+    {
+      "id": "photo-tips",
+      "title": "Take the photo that gets the fairest answer",
+      "body": "The matcher reads your facial features, so the photo decides how good the answer is. Three things matter:",
+      "items": [
+        {
+          "title": "Face the camera straight on",
+          "body": "A frontal shot gives the matcher the features it compares. Angles and profiles leave it guessing."
+        },
+        {
+          "title": "One face in frame",
+          "body": "Just you, no group shots. Extra faces make it ambiguous which one is being matched."
+        },
+        {
+          "title": "Keep the light even",
+          "body": "Natural, even light shows your real features. Shadows and filters hide them."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "A fun answer, said honestly",
+      "body": "This is an entertainment tool. Your matches depend on the celebrity reference library it compares against, and a different photo — new light, new angle, new expression — can reshuffle the ranking. Treat the top result as a great answer for your group chat, not a facial analysis, and if two photos disagree, that is the tool working, not broken."
+    },
+    {
+      "id": "go-deeper",
+      "title": "When you want a different kind of check",
+      "body": "The ranking tells you who your face resembles across the whole library. If you would rather settle one specific comparison — a friend's claim, a comment under your photo — the [face similarity test](/face-similarity-test/) measures your face against one photo you choose and gives you a similarity score for that pair."
+    },
+    {
+      "id": "your-turn",
+      "title": "Find out who you look like",
+      "body": "You have seen how the ranking works and what comes back. Upload your selfie — or start with a demo face — and run the match right here on this page. The ranked answer takes seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this work on my phone?",
+      "answer": "Yes. The tool runs in your browser, so it works the same on a phone as on a computer — take or choose a selfie from your camera roll and the match still happens on your device."
+    },
+    {
+      "question": "Can the tool identify who I actually am?",
+      "answer": "No. It has no idea who you are and does not try to find out. It only compares the face in your photo against a reference library of celebrity photos to produce matches, and no celebrity in that library is affiliated with or endorsing this site."
+    }
+  ]
+}
