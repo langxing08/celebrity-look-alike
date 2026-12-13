@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Celebrity Look Alike — Find Your Celebrity Twin Free",
-      "description": "Upload a selfie and this free celebrity look alike tool finds your celebrity twin right in your browser. Ranked matches, no sign-up, and your photo never leaves your device.",
+      "title": "Who Do I Look Like? Find Your Celebrity Look Alike Free",
+      "description": "Who do you look like? Upload a selfie and this free celebrity look alike tool finds the famous faces you resemble right in your browser. Ranked matches, no sign-up, and your photo never leaves your device.",
       "index": true,
       "canonical": "/",
       "navLabel": "Find Your Look Alike",
@@ -1012,5 +1012,8 @@
       ]
     }
   ],
-  "footerNote": "Celebrity Look Alike is an independent entertainment tool, not affiliated with any celebrity, agency or studio. Matches are for fun and are never identification."
+  "footerNote": "Celebrity Look Alike is an independent entertainment tool, not affiliated with any celebrity, agency or studio. Matches are for fun and are never identification.",
+  "analyticsTags": {
+    "ga4": "G-F0955VWX07"
+  }
 }

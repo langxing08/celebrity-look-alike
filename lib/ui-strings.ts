@@ -36,7 +36,7 @@ const primary = {
   demoNone: "Choose a demo face (optional)",
   demoOption: "{name} (demo face)",
   primaryNotReady: "Add a selfie first",
-  primaryReady: "Find my celebrity twin",
+  primaryReady: "Find out who I look like",
   primaryWorking: "Matching…",
   cancel: "Cancel",
   reset: "Start over",
