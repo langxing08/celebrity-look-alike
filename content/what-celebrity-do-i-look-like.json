@@ -1,0 +1,85 @@
+{
+  "title": "What Celebrity Do I Look Like? Free Face Match",
+  "description": "Upload a selfie and find out what celebrity you look like. Matching runs in your browser, your photo never leaves your device, and it's free with no sign-up.",
+  "h1": "What Celebrity Do I Look Like?",
+  "heroText": "Upload one selfie and get your celebrity matches in seconds. The tool above answers the question right here: face detection and matching run entirely in your browser, so your photo never leaves your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, no account, no waiting. The tool at the top of this page handles all of them.",
+      "items": [
+        {
+          "title": "Upload or take a photo",
+          "body": "Drop in a selfie from your device or snap one with your camera. One clear, frontal photo is all the tool needs."
+        },
+        {
+          "title": "Your browser does the matching",
+          "body": "Face detection and comparison run entirely on your own device, in your browser. Nothing is sent anywhere while it works."
+        },
+        {
+          "title": "Your matches appear",
+          "body": "In seconds you see the celebrities you most resemble, each with a similarity percentage. Free, and unlimited — run it again as often as you like."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your photo stays yours",
+      "body": "Your photo is processed on your own device and never uploaded to any server. Because nothing is sent, there is nothing stored on our side and nothing to delete later — the photo lives only in your browser's memory for the few seconds the match takes, then it is gone. If you want the full detail, it is written down in our [privacy policy](/privacy/)."
+    },
+    {
+      "id": "example-result",
+      "title": "What your result looks like",
+      "body": "Before you upload, here is a result card built from real tool output, shown with a demo photo instead of a real visitor's face. Your card looks the same: your photo beside your best-matching celebrity, the next closest matches underneath, and a similarity percentage for each — framed and ready to pass on."
+    },
+    {
+      "id": "share-and-retry",
+      "title": "Share it, save it, try another",
+      "body": "The whole job finishes on this page. When your matches appear you can turn them into a one-tap shareable result card for your social platforms, save or download that card to your device, or start over with another photo. No redirect, no extra step between you and the next try."
+    },
+    {
+      "id": "limits",
+      "title": "What this tool is — and isn't",
+      "body": "Honesty makes the answer more fun, not less. Three things to know before you upload.",
+      "items": [
+        {
+          "title": "For personal entertainment",
+          "body": "This is a party trick, not a professional assessment. Enjoy the result, share it, laugh about it with friends."
+        },
+        {
+          "title": "It does not score your face",
+          "body": "You get matches, not grades. The tool never rates how attractive your face is or suggests ways to change it — it only says which celebrities you resemble."
+        },
+        {
+          "title": "Not affiliated with any celebrity",
+          "body": "No celebrity featured in your results is connected to this site, endorsed it, or approved it. The names and reference images are used to describe resemblance, nothing more."
+        }
+      ]
+    },
+    {
+      "id": "get-your-result",
+      "title": "Find out who you look like",
+      "body": "Curiosity answered in seconds, photo never uploaded. Scroll back to the tool at the top of this page, upload your selfie, and see which celebrities you look like."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it upload my photo?",
+      "answer": "No. You can verify it yourself: open your browser's network tools while a match runs and you will see no photo leaving your device. Everything happens locally."
+    },
+    {
+      "question": "Is it really free?",
+      "answer": "Yes — there is no paid version to upsell you to and no credit card is ever asked for. No account either: upload and go."
+    },
+    {
+      "question": "What kind of photo works best?",
+      "answer": "A front-facing photo of one person, in good light, with your whole face visible and nothing covering it. Sunglasses, heavy shadows or group shots make detection harder and the matches weaker."
+    },
+    {
+      "question": "Where does the main tool live?",
+      "answer": "This page runs the same tool as our [homepage](/). If you came here from a shared result card, the homepage takes you straight to it as well."
+    }
+  ]
+}

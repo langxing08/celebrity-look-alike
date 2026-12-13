@@ -20,6 +20,7 @@ const primary = {
   menuLabel: "Menu",
   menuOpen: "Open menu",
   menuClose: "Close menu",
+  faqTitle: "Frequently asked questions",
 
   // Celebrity match tool — input
   toolLabel: "Celebrity look alike matcher",

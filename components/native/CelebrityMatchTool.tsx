@@ -614,10 +614,15 @@ export default function CelebrityMatchTool({
           type="file"
           accept="image/png,image/jpeg,image/webp"
           className="ss-visually-hidden"
+          onClick={(e) => {
+            // Clear the previous choice when the picker opens, not after a
+            // change: the input then always reflects the file actually chosen
+            // (and the same file can be re-picked).
+            e.currentTarget.value = "";
+          }}
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) acceptFile(file);
-            e.target.value = "";
           }}
         />
       </div>

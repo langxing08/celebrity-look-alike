@@ -154,12 +154,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/what-celebrity-do-i-look-like/",
+      "contentKey": "what-celebrity-do-i-look-like",
+      "role": "tool_variant",
+      "title": "What Celebrity Do I Look Like? Free Face Match",
+      "description": "Upload a selfie and find out what celebrity you look like. Matching runs in your browser, your photo never leaves your device, and it's free with no sign-up.",
+      "index": true,
+      "navLabel": "What Celebrity Do I Look Like",
+      "lastModified": "2026-12-13",
+      "canonical": "/what-celebrity-do-i-look-like/"
     }
   ],
   "nav": [
     {
       "label": "Find Your Look Alike",
       "href": "/"
+    },
+    {
+      "label": "What Celebrity Do I Look Like",
+      "href": "/what-celebrity-do-i-look-like/"
     }
   ],
   "navGroups": [],
@@ -982,6 +997,10 @@
         {
           "label": "Find Your Look Alike",
           "href": "/"
+        },
+        {
+          "label": "What Celebrity Do I Look Like",
+          "href": "/what-celebrity-do-i-look-like/"
         }
       ]
     },
@@ -1012,5 +1031,8 @@
       ]
     }
   ],
-  "footerNote": "Celebrity Look Alike is an independent entertainment tool, not affiliated with any celebrity, agency or studio. Matches are for fun and are never identification."
+  "footerNote": "Celebrity Look Alike is an independent entertainment tool, not affiliated with any celebrity, agency or studio. Matches are for fun and are never identification.",
+  "analyticsTags": {
+    "ga4": "G-F0955VWX07"
+  }
 }

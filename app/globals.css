@@ -284,6 +284,8 @@ a:hover { color: var(--accent); }
   background: var(--surface-alt);
 }
 .ss-billing-photo canvas { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius); }
+.ss-example-figure { margin: 0; }
+.ss-example-figure canvas { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-lg); border: 1px solid var(--accent-line); }
 .ss-billing-score { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-inline-size: 0; }
 .ss-billing-rank { margin: 0; color: var(--accent); font-family: var(--font-display); letter-spacing: 0.05em; }
 .ss-billing-name { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; text-wrap: balance; }
