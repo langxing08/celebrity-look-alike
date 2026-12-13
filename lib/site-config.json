@@ -187,6 +187,17 @@
       "navLabel": "Face Attractiveness Test",
       "lastModified": "2026-12-13",
       "canonical": "/face-attractiveness-test/"
+    },
+    {
+      "path": "/who-do-i-look-like/",
+      "contentKey": "who-do-i-look-like",
+      "role": "tool_variant",
+      "title": "Who Do I Look Like? Free Face Match With Similarity Scores",
+      "description": "Upload a selfie or pick a demo face and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
+      "index": true,
+      "navLabel": "Who Do I Look Like",
+      "lastModified": "2026-12-13",
+      "canonical": "/who-do-i-look-like/"
     }
   ],
   "nav": [
@@ -1039,6 +1050,10 @@
         {
           "label": "What Celebrity Do I Look Like?",
           "href": "/what-celebrity-do-i-look-like/"
+        },
+        {
+          "label": "Who Do I Look Like",
+          "href": "/who-do-i-look-like/"
         }
       ]
     },
