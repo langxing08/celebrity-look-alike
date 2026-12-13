@@ -136,10 +136,40 @@ function PhotoPrivacyTable() {
   );
 }
 
+function MatchMeaningTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">A top match is</th>
+            <th scope="col">A top match is not</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>An entertainment result</td>
+            <td>Proof you share a family line with a star</td>
+          </tr>
+          <tr>
+            <td>A conversation starter</td>
+            <td>A verdict</td>
+          </tr>
+          <tr>
+            <td>A read against a fixed library — a different selfie can surface a different name</td>
+            <td>A beauty ranking</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function sectionAside(id: string) {
   if (id === "who-do-i-look-like") return <MatchPipelineFigure />;
   if (id === "reading-your-score") return <ScoreReadsTable />;
   if (id === "your-photo-stays-yours") return <PhotoPrivacyTable />;
+  if (id === "what-a-match-does-not-mean") return <MatchMeaningTable />;
   return undefined;
 }
 

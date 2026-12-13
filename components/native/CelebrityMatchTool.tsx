@@ -19,6 +19,7 @@ import {
 import { DEMO_FACES, cachedDemoOutcome, drawDemoFace, rememberDemoOutcome } from "@/lib/celebrity/demo-faces";
 import { drawResultCard } from "@/lib/celebrity/result-card";
 import { fill, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type FaceApi = Parameters<typeof analyzePhoto>[0];
 type CancelToken = ReturnType<typeof createCancelToken>;
@@ -527,6 +528,10 @@ export default function CelebrityMatchTool({
         a.download = story ? "celebrity-twin-story.png" : "celebrity-twin-card.png";
         a.click();
         window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        // The card left the page as a file — record the download as the
+        // funnel's export step (the blob anchor never reaches a server,
+        // so nothing else logs it).
+        track("export", { format: story ? "story" : "card" });
       }, "image/png");
     },
     [result, siteName, siteUrl],
