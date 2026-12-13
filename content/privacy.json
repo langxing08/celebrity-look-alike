@@ -1,0 +1,44 @@
+{
+  "title": "Privacy Policy — Your Photo Never Leaves Your Device",
+  "description": "Celebrity Look Alike processes your selfie entirely in your browser. No uploads, no accounts, no advertising or tracking cookies.",
+  "h1": "Privacy Policy — Your Photo Never Leaves Your Device",
+  "heroText": "This policy covers everything the site handles: your photo, your visit, and what we keep (almost nothing).",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-handle",
+      "title": "What the tool handles",
+      "body": "When you run a match, your photo is processed on your own device and never uploaded. No copy of the photo or the face measurements exists on any server, and nothing is retained after you close the page. There is no account system, so the site holds no name, email or profile for you."
+    },
+    {
+      "id": "cookies-and-tracking",
+      "title": "Cookies and tracking",
+      "body": "The site sets no advertising or tracking cookies and runs no cross-site trackers. The only cookies involved are ones the page needs to work. Clearing this site's cookies in your browser withdraws any of them. Details are in the [cookie notice](/cookies/)."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and requests",
+      "body": "Because no photo or personal record is stored, most deletion requests have nothing to act on. For anything else, including a question this policy does not answer, use the [contact form](/contact/) and describe what you need."
+    },
+    {
+      "id": "who-runs-this-site",
+      "title": "Who runs this site",
+      "body": "Celebrity Look Alike is an independent site run by its owner. It is not affiliated with any celebrity, agency or brand named on the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy — Your Photo Never Leaves Your Device",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Celebrity Look Alike"
+    }
+  }
+}
