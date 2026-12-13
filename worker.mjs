@@ -19,6 +19,8 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleContact, handleEvents } from "./backend/forms.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -156,10 +158,47 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Security headers for the site's own API answers (the contact form and the
+// event sink). The transport rules hold on every response, not only pages:
+// HSTS + nosniff everywhere, a preview marks itself noindex, production
+// denies framing.
+function secureApiHeaders(request, env, preview) {
+  const headers = new Headers();
+  headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self'; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self'`);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+  headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+  if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+  else headers.set("X-Frame-Options", "DENY");
+  return headers;
+}
+
+function dressResponse(response, request, env, preview) {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of secureApiHeaders(request, env, preview)) headers.set(name, value);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const url = new URL(request.url);
+    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    // The site's own form endpoints: POST-only. A visitor who opens one in a
+    // browser is sent to a page (the contact form, or the tool), never raw
+    // JSON; every answer carries the transport headers like a page does.
+    if (url.pathname === "/api/_site/contact" || url.pathname === "/api/_site/events") {
+      let apiResponse;
+      if (request.method === "POST") {
+        apiResponse = url.pathname === "/api/_site/contact" ? await handleContact(request, env) : await handleEvents(request, env);
+      } else {
+        const target = new URL(url.pathname === "/api/_site/contact" ? "/contact/" : "/", url.origin);
+        apiResponse = new Response(null, { status: 303, headers: { Location: target.toString(), "Cache-Control": "no-store" } });
+      }
+      return dressResponse(apiResponse, request, env, preview);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -172,7 +211,11 @@ export default {
     // without a declared type is served as plain text, so the block message
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
-    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    // A preview on any host marks itself noindex on every page and redirect.
+    if (preview) {
+      const type = (headers.get("Content-Type") ?? "").toLowerCase();
+      if (type.includes("text/html") || response.status >= 300) headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

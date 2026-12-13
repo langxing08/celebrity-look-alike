@@ -1,0 +1,686 @@
+"use client";
+
+// The celebrity-match tool, the home page's first screen. Everything a
+// visitor does happens here: choose a photo (or a demo face), watch the
+// named stages, read the ranked result, take the card, start over. The
+// whole job runs in this tab — no request carries the photo anywhere.
+
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { PrimaryAction, ToolFrame } from "@/components/Layout";
+import {
+  analyzePhoto,
+  computeReading,
+  createCancelToken,
+  loadFaceModel,
+  rankFace,
+} from "@/lib/celebrity/engine";
+import { DEMO_FACES, drawDemoFace } from "@/lib/celebrity/demo-faces";
+import { drawResultCard } from "@/lib/celebrity/result-card";
+import { fill, type UiStrings } from "@/lib/ui-strings";
+
+type FaceApi = Parameters<typeof analyzePhoto>[0];
+type CancelToken = ReturnType<typeof createCancelToken>;
+type DetectOutcome = Awaited<ReturnType<typeof analyzePhoto>>;
+type MatchRow = Awaited<ReturnType<typeof rankFace>>[number];
+type FaceReading = ReturnType<typeof computeReading>;
+
+type Phase = "empty" | "ready" | "working" | "done" | "reset" | "error";
+type ErrorCode = "no_face" | "multi_face" | "file_too_large" | "file_not_image" | "runtime";
+type Filter = "all" | "women" | "men";
+
+type LoadedPhoto = { canvas: HTMLCanvasElement; url: string };
+
+type RunResult = { matches: MatchRow[]; reading: FaceReading; photo: LoadedPhoto };
+
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const PREVIEW_MAX = 720;
+
+const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
+
+const ERROR_TITLES: Record<ErrorCode, (t: UiStrings) => string> = {
+  no_face: (t) => t.errorNoFace,
+  multi_face: (t) => t.errorMultiFace,
+  file_too_large: (t) => t.fileTooLarge,
+  file_not_image: (t) => t.fileNotImage,
+  runtime: (t) => t.errorGeneric,
+};
+
+const ERROR_FIXES: Record<ErrorCode, (t: UiStrings) => string> = {
+  no_face: (t) => t.errorNoFaceFix,
+  multi_face: (t) => t.errorMultiFaceFix,
+  file_too_large: (t) => t.fileTooLarge,
+  file_not_image: (t) => t.fileNotImage,
+  runtime: (t) => t.errorGenericFix,
+};
+
+/** One canvas holding the visitor's photo, downscaled for analysis. */
+function photoCanvas(source: HTMLImageElement | HTMLCanvasElement): HTMLCanvasElement {
+  const sw = source instanceof HTMLImageElement ? source.naturalWidth : source.width;
+  const sh = source instanceof HTMLImageElement ? source.naturalHeight : source.height;
+  const scale = Math.min(1, PREVIEW_MAX / Math.max(sw, sh));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(sw * scale));
+  canvas.height = Math.max(1, Math.round(sh * scale));
+  const ctx = canvas.getContext("2d");
+  if (ctx) ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+export default function CelebrityMatchTool({
+  t,
+  siteName,
+  siteUrl,
+  rail,
+}: {
+  t: UiStrings;
+  siteName: string;
+  siteUrl: string;
+  /** The how-it-works rail, rendered by the page so its section anchor stays on the page. */
+  rail?: ReactNode;
+}) {
+  const [phase, setPhase] = useState<Phase>("empty");
+  const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
+  const [photo, setPhoto] = useState<LoadedPhoto | null>(null);
+  const [demoId, setDemoId] = useState("");
+  const [dragOver, setDragOver] = useState(false);
+  const [cancelled, setCancelled] = useState(false);
+  const [progress, setProgress] = useState({ fraction: 0, stage: "" });
+  const [readouts, setReadouts] = useState<{ face?: boolean; embed?: boolean; ranked?: number }>({});
+  const [result, setResult] = useState<RunResult | null>(null);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [initials, setInitials] = useState("");
+  const [shareMsg, setShareMsg] = useState("");
+  const [challengeMsg, setChallengeMsg] = useState("");
+  const [visitor, setVisitor] = useState<{ name: string; score: number } | null>(null);
+
+  const fileRef = useRef<HTMLInputElement>(null);
+  const dropRef = useRef<HTMLDivElement>(null);
+  const selectRef = useRef<HTMLSelectElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLCanvasElement>(null);
+  const billingRef = useRef<HTMLCanvasElement>(null);
+  const pointsRef = useRef<{ x: number; y: number }[] | null>(null);
+  const tokenRef = useRef<CancelToken | null>(null);
+
+  // The challenge link this page can be opened with: name and score, never a photo.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const score = Number(params.get("score"));
+    const name = params.get("name");
+    if (name && Number.isFinite(score) && score > 0) setVisitor({ name, score: Math.min(99, Math.round(score)) });
+  }, []);
+
+  const drawPoints = useCallback(() => {
+    const view = previewRef.current;
+    const src = photo?.canvas;
+    if (!view || !src) return;
+    view.width = src.width;
+    view.height = src.height;
+    const ctx = view.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(src, 0, 0);
+    const points = pointsRef.current;
+    if (!points) return;
+    ctx.fillStyle = "rgba(233, 180, 76, 0.95)";
+    for (const p of points) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, [photo]);
+
+  useEffect(() => {
+    drawPoints();
+  }, [drawPoints, phase]);
+
+  // The result photo in the headline card.
+  useEffect(() => {
+    const view = billingRef.current;
+    const src = result?.photo.canvas;
+    if (!view || !src) return;
+    const side = Math.min(src.width, src.height);
+    view.width = 360;
+    view.height = 360;
+    const ctx = view.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(src, (src.width - side) / 2, (src.height - side) / 2, side, side, 0, 0, 360, 360);
+  }, [result]);
+
+  const acceptFile = useCallback((file: File) => {
+    setCancelled(false);
+    setShareMsg("");
+    if (!file.type.startsWith("image/")) {
+      setErrorCode("file_not_image");
+      setPhase("error");
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      setErrorCode("file_too_large");
+      setPhase("error");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      const canvas = photoCanvas(image);
+      URL.revokeObjectURL(url);
+      pointsRef.current = null;
+      setResult(null);
+      setDemoId("");
+      setErrorCode(null);
+      setPhoto({ canvas, url: "" });
+      setPhase("ready");
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      setErrorCode("file_not_image");
+      setPhase("error");
+    };
+    image.src = url;
+  }, []);
+
+  const pickDemo = useCallback((id: string) => {
+    setCancelled(false);
+    setShareMsg("");
+    if (!id) {
+      setDemoId("");
+      setPhoto((current) => {
+        if (current && current.url === "") return null;
+        return current;
+      });
+      setPhase((p) => (p === "working" || p === "done" ? p : "empty"));
+      return;
+    }
+    const canvas = drawDemoFace(id as Parameters<typeof drawDemoFace>[0]);
+    pointsRef.current = null;
+    setResult(null);
+    setErrorCode(null);
+    setPhoto({ canvas, url: "" });
+    setDemoId(id);
+    setPhase("ready");
+  }, []);
+
+  const start = useCallback(() => {
+    if (!photo || phase === "working") {
+      if (!photo) {
+        dropRef.current?.focus?.();
+        dropRef.current?.scrollIntoView({ block: "nearest" });
+      }
+      return;
+    }
+    setPhase("working");
+    setReadouts({});
+    setShareMsg("");
+    setChallengeMsg("");
+    setCancelled(false);
+    const token = createCancelToken();
+    tokenRef.current = token;
+    const finish = async () => {
+      try {
+        setProgress({ fraction: 0.02, stage: "model" });
+        const faceapi = await loadFaceModel((p) => {
+          if (!token.cancelled) setProgress({ fraction: 0.02 + p.fraction * 0.48, stage: "model" });
+        }, token);
+        if (!faceapi || token.cancelled) return;
+        setProgress({ fraction: 0.5, stage: "face" });
+        const outcome: DetectOutcome = await analyzePhoto(faceapi, photo.canvas, token);
+        if (token.cancelled) return;
+        if (outcome.kind !== "ok") {
+          setErrorCode(outcome.kind);
+          setPhase("error");
+          return;
+        }
+        pointsRef.current = outcome.points ?? null;
+        setReadouts({ face: true });
+        setProgress({ fraction: 0.55, stage: "features" });
+        const reading = computeReading(photo.canvas, outcome.points ?? [], outcome.geom);
+        if (token.cancelled) return;
+        setReadouts({ face: true, embed: true });
+        setProgress({ fraction: 0.7, stage: "rank" });
+        const matches = rankFace(outcome.descriptor, outcome.geom);
+        if (token.cancelled) return;
+        setReadouts({ face: true, embed: true, ranked: matches.length });
+        setProgress({ fraction: 1, stage: "rank" });
+        setResult({ matches, reading, photo });
+        setPhase("done");
+      } catch {
+        if (token.cancelled) return;
+        setErrorCode("runtime");
+        setPhase("error");
+      }
+    };
+    void finish();
+  }, [photo, phase]);
+
+  const cancel = useCallback(() => {
+    if (tokenRef.current) tokenRef.current.cancelled = true;
+    setCancelled(true);
+    setProgress({ fraction: 0, stage: "" });
+    setReadouts({});
+    setPhase(photo ? "ready" : "empty");
+  }, [photo]);
+
+  const reset = useCallback(() => {
+    if (tokenRef.current) tokenRef.current.cancelled = true;
+    pointsRef.current = null;
+    setResult(null);
+    setPhoto(null);
+    setDemoId("");
+    setErrorCode(null);
+    setReadouts({});
+    setProgress({ fraction: 0, stage: "" });
+    setFilter("all");
+    setInitials("");
+    setShareMsg("");
+    setChallengeMsg("");
+    setCancelled(false);
+    setPhase("reset");
+    if (fileRef.current) fileRef.current.value = "";
+    window.setTimeout(() => setPhase("empty"), 700);
+  }, []);
+
+  // The result arrives below the action: bring it into view.
+  useEffect(() => {
+    if (phase !== "done" || !resultRef.current) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultRef.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [phase]);
+
+  const download = useCallback(
+    (story: boolean) => {
+      if (!result) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = story ? 1920 : 1080;
+      const top = result.matches[0];
+      drawResultCard(canvas, {
+        photo: result.photo.canvas,
+        topName: top.celeb.name,
+        topScore: top.score,
+        next: result.matches.slice(1, 7).map((m) => ({ name: m.celeb.name, score: m.score })),
+        siteName,
+        siteUrl: siteUrl || window.location.origin,
+        story,
+      });
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = story ? "celebrity-twin-story.png" : "celebrity-twin-card.png";
+        a.click();
+        window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }, "image/png");
+    },
+    [result, siteName, siteUrl],
+  );
+
+  const share = useCallback(async () => {
+    if (!result) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1080;
+    const top = result.matches[0];
+    drawResultCard(canvas, {
+      photo: result.photo.canvas,
+      topName: top.celeb.name,
+      topScore: top.score,
+      next: result.matches.slice(1, 5).map((m) => ({ name: m.celeb.name, score: m.score })),
+      siteName,
+      siteUrl: siteUrl || window.location.origin,
+    });
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) return;
+    const file = new File([blob], "celebrity-twin.png", { type: "image/png" });
+    const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean };
+    if (nav.canShare?.({ files: [file] })) {
+      try {
+        await nav.share({ files: [file], title: siteName, text: `${top.celeb.name}: ${Math.round(top.score)}%` });
+        setShareMsg("");
+      } catch {
+        /* the visitor cancelled the share sheet */
+      }
+    } else {
+      setShareMsg(t.shareUnsupported);
+    }
+  }, [result, siteName, siteUrl, t]);
+
+  const copyChallenge = useCallback(async () => {
+    if (!result) return;
+    const top = result.matches[0];
+    const who = initials.trim() || "A friend";
+    const base = siteUrl || window.location.origin;
+    const link = `${base}/?name=${encodeURIComponent(top.celeb.name)}&score=${Math.round(top.score)}&from=${encodeURIComponent(who.slice(0, 4))}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      setChallengeMsg(t.challengeCopied);
+    } catch {
+      setChallengeMsg(link);
+    }
+  }, [result, initials, siteUrl, t]);
+
+  const stageLabel =
+    progress.stage === "model"
+      ? t.stageModel
+      : progress.stage === "face"
+        ? t.stageFace
+        : progress.stage === "features"
+          ? t.stageFeatures
+          : t.stageRank;
+
+  const top = result?.matches[0];
+  const regionLabels: Record<MatchRow["regions"][number], string> = {
+    faceRatio: t.regionFace,
+    eyeSpacing: t.regionEyes,
+    noseLength: t.regionNose,
+    browTilt: t.regionBrows,
+  };
+  const regionNote = (m: MatchRow) => `${regionLabels[m.regions[0]]}, ${regionLabels[m.regions[1]]}`;
+  const visible = (result?.matches ?? []).filter((m) =>
+    filter === "all" ? true : filter === "women" ? m.celeb.gender === "f" : m.celeb.gender === "m",
+  );
+  const rankOf = (m: MatchRow) => (result ? result.matches.indexOf(m) + 1 : 0);
+
+  const input = (
+    <div className="ss-input-col">
+      <div
+        ref={dropRef}
+        className={join("ss-drop", dragOver && "is-dragover", photo && "has-photo")}
+        tabIndex={-1}
+        onClick={() => fileRef.current?.click()}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragOver(false);
+          const file = e.dataTransfer.files?.[0];
+          if (file) acceptFile(file);
+        }}
+      >
+        {photo ? (
+          <div className="ss-drop-view" role="img" aria-label={t.previewAria}>
+            <canvas ref={previewRef} className="ss-drop-photo" aria-hidden="true" />
+            {phase === "working" ? <span className="ss-drop-scan" aria-hidden="true" /> : null}
+          </div>
+        ) : (
+          <span className="ss-drop-idle" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" focusable="false">
+              <rect x="6" y="10" width="36" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="2.4" />
+              <circle cx="18" cy="21" r="4" fill="currentColor" />
+              <path d="M10 34l9-8 6 5 7-7 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+            </svg>
+          </span>
+        )}
+        <p className="ss-drop-title">{photo ? t.fileChosenOne : t.dropLabel}</p>
+        {photo ? null : <p className="ss-drop-note">{t.dropHint}</p>}
+        <button
+          type="button"
+          className="ss-secondary"
+          onClick={(e) => {
+            e.stopPropagation();
+            fileRef.current?.click();
+          }}
+        >
+          {photo ? t.chooseChange : t.choose}
+        </button>
+        <input
+          ref={fileRef}
+          id="selfie"
+          name="selfie"
+          aria-label={t.dropAria}
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          className="ss-visually-hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) acceptFile(file);
+            e.target.value = "";
+          }}
+        />
+      </div>
+
+      {phase === "error" && errorCode ? (
+        <div className="ss-error" role="alert" data-error={errorCode}>
+          <strong>{ERROR_TITLES[errorCode](t)}</strong>
+          <p>{ERROR_FIXES[errorCode](t)}</p>
+        </div>
+      ) : null}
+      {cancelled ? (
+        <p className="ss-cancelled" role="status">{t.statusCancelled}</p>
+      ) : null}
+
+      {phase === "working" ? (
+        <div className="ss-progress">
+          <div
+            className="ss-progress-track"
+            role="progressbar"
+            aria-label={stageLabel}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress.fraction * 100)}
+          >
+            <div className="ss-progress-fill" style={{ width: `${Math.max(3, progress.fraction * 100)}%` }} />
+          </div>
+          <p className="ss-progress-stage" aria-live="polite">{stageLabel}</p>
+          {progress.stage === "model" ? <p className="ss-progress-note">{t.stageModelNote}</p> : null}
+          <ul className="ss-readouts">
+            <li data-done={readouts.face ? "" : undefined}>{t.readingFaceFound}</li>
+            <li data-done={readouts.embed ? "" : undefined}>{t.readingEmbedding}</li>
+            <li data-done={readouts.ranked !== undefined ? "" : undefined}>
+              {readouts.ranked !== undefined ? fill(t.readingRanked, { n: readouts.ranked }) : t.stageRank}
+            </li>
+          </ul>
+          <button type="button" className="ss-secondary ss-cancel" onClick={cancel}>{t.cancel}</button>
+        </div>
+      ) : null}
+
+      <PrimaryAction
+              hint={photo ? undefined : t.primaryNotReady}
+        aria-disabled={!photo || undefined}
+        aria-busy={phase === "working" || undefined}
+        onClick={start}
+      >
+        {phase === "working" ? t.primaryWorking : photo ? t.primaryReady : t.primaryNotReady}
+      </PrimaryAction>
+      {photo && phase !== "working" ? (
+        <button type="button" className="ss-secondary ss-replace" onClick={reset}>{t.reset}</button>
+      ) : null}
+    </div>
+  );
+
+  const railPane = (
+    <div className="ss-rail">
+      <div className="ss-rail-field">
+        <label className="ss-field-label" htmlFor="demo-face">{t.demoIntro}</label>
+        <select
+          ref={selectRef}
+          id="demo-face"
+          name="demo-face"
+          className="ss-select"
+          value={demoId}
+          onChange={(e) => pickDemo(e.target.value)}
+        >
+          <option value="">{t.demoNone}</option>
+          {DEMO_FACES.map((d) => (
+            <option key={d.id} value={d.id}>{fill(t.demoOption, { name: d.name })}</option>
+          ))}
+        </select>
+        {phase === "error" && (errorCode === "no_face" || errorCode === "multi_face") ? (
+          <button
+            type="button"
+            className="ss-secondary ss-try-demo"
+            onClick={() => selectRef.current?.focus()}
+          >
+            {t.tryDemo}
+          </button>
+        ) : null}
+      </div>
+      <p className={join("ss-status", `is-${phase}`)} aria-live="polite">
+        <strong>
+          {phase === "working" ? t.statusWorking : phase === "done" ? t.statusDone : t.statusIdle}
+        </strong>
+        {phase === "working" || phase === "done" ? null : <span>{t.statusIdleLine}</span>}
+      </p>
+      {rail}
+    </div>
+  );
+
+  const frameState =
+    phase === "working" ? "working" : phase === "done" ? "result" : phase === "error" ? "error" : "idle";
+
+  return (
+    <div
+      className="ss-tool-surface"
+      data-capability="celebrity-match"
+      data-operation="match"
+      data-state={frameState}
+      data-error={phase === "error" && errorCode ? errorCode : undefined}
+    >
+      <ToolFrame
+        label={t.toolLabel}
+        state={frameState}
+        error={errorCode ?? undefined}
+        input={input}
+        result={railPane}
+        className="ss-tool-match"
+      >
+      {result && top ? (
+        <div className="ss-result" data-tool-output="" data-tool-result="" ref={resultRef}>
+          <div className="ss-result-head">
+            <h3 className="ss-result-title">{t.resultsTitle}</h3>
+            <p className="ss-result-disclaimer">{t.disclaimer}</p>
+          </div>
+
+          <div className="ss-billing">
+            <div className="ss-billing-photo">
+              <canvas ref={billingRef} aria-hidden="true" />
+            </div>
+            <div className="ss-billing-score">
+              <p className="ss-billing-rank" aria-hidden="true">#1</p>
+              <p className="ss-billing-name">{top.celeb.name}</p>
+              <p className="ss-billing-num">
+                <span className="ss-score-big">{Math.round(top.score)}%</span>
+                <span className="ss-score-label">{t.similarity}</span>
+              </p>
+              <div className="ss-score-bar" role="img" aria-label={`${t.similarity}: ${Math.round(top.score)}%`}>
+                <div className="ss-score-fill" style={{ width: `${Math.min(100, Math.max(2, top.score))}%` }} />
+              </div>
+            </div>
+          </div>
+
+          <div className="ss-reading">
+            <h4 className="ss-reading-title">{t.faceReadingTitle}</h4>
+            <ul className="ss-reading-list">
+              <li><span className="ss-reading-key">{t.faceShape}</span><strong>{result.reading.faceShape}</strong><em>{t.funEstimate}</em></li>
+              <li><span className="ss-reading-key">{t.eyeType}</span><strong>{result.reading.eyeType}</strong><em>{t.funEstimate}</em></li>
+              <li><span className="ss-reading-key">{t.eyeColour}</span><strong>{result.reading.eyeColour}</strong><em>{t.funEstimate}</em></li>
+              <li><span className="ss-reading-key">{t.skinTone}</span><strong>{result.reading.skinTone}</strong><em>{t.funEstimate}</em></li>
+            </ul>
+            <p className="ss-reading-note">{t.faceReadingNote}</p>
+          </div>
+
+          <div className="ss-filters" role="group" aria-label={t.filterAria}>
+            {(
+              [
+                ["all", t.filterAll],
+                ["women", t.filterWomen],
+                ["men", t.filterMen],
+              ] as [Filter, string][]
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                className={join("ss-chip", filter === value && "is-active")}
+                aria-pressed={filter === value}
+                onClick={() => setFilter(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <ol className="ss-matches">
+            {visible.map((m) => (
+              <li
+                key={m.celeb.id}
+                className={join("ss-match", rankOf(m) <= 3 && "is-top")}
+                style={{ animationDelay: `${Math.min((rankOf(m) - 1) * 45, 500)}ms` }}
+              >
+                <span className="ss-medal" role="img" aria-label={fill(t.medalAria, { rank: rankOf(m) })}>{rankOf(m)}</span>
+                <img
+                  className="ss-match-avatar"
+                  src={m.celeb.avatar}
+                  alt={fill(t.avatarAlt, { name: m.celeb.name })}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                />
+                <span className="ss-match-main">
+                  <span className="ss-match-name">{m.celeb.name}</span>
+                  <span className="ss-match-note">{t.closestOn} {regionNote(m)}</span>
+                </span>
+                <span className="ss-match-score">
+                  <span className="ss-match-pct">{Math.round(m.score)}%</span>
+                  <span className="ss-score-bar ss-score-bar-slim" aria-hidden="true">
+                    <span className="ss-score-fill" style={{ width: `${Math.min(100, Math.max(2, m.score))}%` }} />
+                  </span>
+                </span>
+                <a
+                  className="ss-wiki"
+                  href={m.celeb.wiki}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={fill(t.wikiAria, { name: m.celeb.name })}
+                >
+                  {t.wikiLabel}
+                </a>
+              </li>
+            ))}
+          </ol>
+
+          <p className="ss-credits">
+            <strong>{t.creditsTitle}</strong> {t.creditsNote}
+          </p>
+
+          <div className="ss-share">
+            <button type="button" className="ss-action-btn" onClick={() => download(false)}>{t.downloadSquare}</button>
+            <button type="button" className="ss-action-btn" onClick={() => download(true)}>{t.downloadStory}</button>
+            <button type="button" className="ss-action-btn" onClick={() => void share()}>{t.share}</button>
+            {shareMsg ? <p className="ss-share-note" role="status">{shareMsg}</p> : null}
+          </div>
+
+          <div className="ss-challenge">
+            <h4 className="ss-challenge-title">{t.challengeIntro}</h4>
+            <div className="ss-challenge-row">
+              <label className="ss-field-label" htmlFor="twin-initials">{t.challengeInitials}</label>
+              <input
+                id="twin-initials"
+                className="ss-input"
+                type="text"
+                maxLength={4}
+                value={initials}
+                onChange={(e) => setInitials(e.target.value.toUpperCase())}
+              />
+              <button type="button" className="ss-secondary" onClick={() => void copyChallenge()}>
+                {challengeMsg || t.challengeCopy}
+              </button>
+            </div>
+            <p className="ss-challenge-note">{challengeMsg && challengeMsg.startsWith("http") ? challengeMsg : null}</p>
+          </div>
+        </div>
+      ) : null}
+
+      {visitor ? (
+        <div className="ss-visitor" role="status">
+          <p>{fill(t.challengeBeat, { name: visitor.name, score: visitor.score })}</p>
+          <button type="button" className="ss-secondary" onClick={() => fileRef.current?.click()}>
+            {t.challengeCta}
+          </button>
+        </div>
+      ) : null}
+      </ToolFrame>
+    </div>
+  );
+}

@@ -12,13 +12,128 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
-/** Every string the site's code uses, in the primary language. */
+/** Every string the site's own code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to content",
+  menuLabel: "Menu",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+
+  // Celebrity match tool — input
+  toolLabel: "Celebrity look alike matcher",
+  dropAria: "Upload a selfie",
+  dropLabel: "Upload a selfie, straight-on and well lit.",
+  dropHint: "Your photo never leaves your browser.",
+  choose: "Choose file",
+  chooseChange: "Choose a different photo",
+  fileChosenOne: "1 photo chosen",
+  fileTooLarge: "That file is over 10 MB. Pick a smaller one.",
+  fileNotImage: "That file is not a photo. Pick a JPG or PNG.",
+  demoIntro: "No photo handy? Try a demo face",
+  demoAria: "Try the demo face {name}",
+  demoNone: "Choose a demo face (optional)",
+  demoOption: "{name} (demo face)",
+  primaryNotReady: "Add a selfie first",
+  primaryReady: "Find my celebrity twin",
+  primaryWorking: "Matching…",
+  cancel: "Cancel",
+  reset: "Start over",
+  previewAria: "Preview of the photo you chose",
+  replace: "Replace photo",
+
+  // Working state
+  stageModel: "Loading the face model",
+  stageFace: "Looking for your face",
+  stageFeatures: "Reading your features",
+  stageRank: "Ranking the reference library",
+  stageModelNote: "The face model downloads once; runs after that are quicker.",
+  readingFaceFound: "face found",
+  readingEmbedding: "features read",
+  readingRanked: "ranked {n}",
+  workingLine: "Working on your photo now — everything stays on this device.",
+
+  // Status strip
+  statusIdle: "Your photo stays yours.",
+  statusIdleLine: "The match runs in this tab: nothing is uploaded, stored or sent.",
+  statusWorking: "Match in progress — nothing leaves this device.",
+  statusDone: "Matched. Nothing left this device.",
+  statusCancelled: "Cancelled — nothing was stored.",
+
+  // Errors
+  errorNoFace: "No face found in that photo",
+  errorNoFaceFix: "Try a straight-on photo in good light: no sunglasses, no heavy shadow, one face only.",
+  errorMultiFace: "That photo has more than one face",
+  errorMultiFaceFix: "Crop to one person and try again — the tool never guesses between faces.",
+  errorGeneric: "The match could not finish",
+  errorGenericFix: "Try again, or use one of the demo faces below.",
+  retry: "Try another photo",
+  tryDemo: "Try a demo face instead",
+
+  // Results
+  resultsTitle: "Your closest celebrity twins",
+  similarity: "Similarity",
+  filterAll: "All",
+  filterWomen: "Women",
+  filterMen: "Men",
+  filterAria: "Filter the matches",
+  closestOn: "Closest on",
+  regionFace: "overall face proportions",
+  regionEyes: "eye spacing",
+  regionNose: "nose length",
+  regionBrows: "brow line",
+  medalAria: "Rank {rank}",
+  avatarAlt: "{name}, reference portrait",
+  wikiAria: "{name} on Wikipedia",
+  wikiLabel: "Wikipedia",
+  creditsTitle: "Reference portraits",
+  creditsNote: "Bundled portraits from Wikimedia Commons; each stays on this page.",
+
+  // Face reading strip
+  faceReadingTitle: "Your face, read for fun",
+  faceReadingNote: "A light-hearted estimate from the same face measurements — not a scientific reading.",
+  faceShape: "Face shape",
+  eyeType: "Eye shape",
+  eyeColour: "Eye colour",
+  skinTone: "Skin tone",
+  funEstimate: "fun estimate",
+
+  // Honesty framing
+  disclaimer: "Entertainment only — a similarity score compares face geometry for fun; it is not a probability, an accuracy claim or identity verification.",
+  footerDisclaimer: "Entertainment only. Not for identification.",
+  challengeInitials: "Your initials (optional)",
+
+  // Export and share
+  downloadSquare: "Download result card",
+  downloadStory: "Download story card",
+  share: "Share result",
+  shareCopied: "Copied — paste it anywhere",
+  shareUnsupported: "Your browser cannot share files — the card download works instead.",
+  cardReady: "Result card built from your run",
+  cardSampleAlt: "Sample result card from a demo-face run, built by this site's own pipeline",
+  cardSampleCredit: "Drawn by this site's own pipeline from the demo face Ava — a synthetic portrait, not a real person.",
+  challengeIntro: "Post your score without the photo",
+  challengeCopy: "Copy challenge link",
+  challengeCopied: "Challenge link copied",
+  challengeBeat: "{name} scored {score}%. Think you can beat that?",
+  challengeCta: "Try with your own photo",
+
+  // Contact form
+  cfLegend: "Send a message",
+  cfName: "Your name",
+  cfNamePh: "Alex",
+  cfEmail: "Email",
+  cfEmailPh: "you@example.com",
+  cfEmailInvalid: "Enter a valid email so we can reply.",
+  cfMessage: "Message",
+  cfMessagePh: "What do you want to tell us?",
+  cfMessageInvalid: "Write a few words so we know what to answer.",
+  cfSend: "Send message",
+  cfSending: "Sending…",
+  cfSuccess: "Message sent — thank you. Most messages get a reply within a few days.",
+  cfError: "The message could not be sent — check the fields and try again.",
+  cfRequired: "Required",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -38,17 +153,9 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+/** Fill a string's {placeholders} with the given values. */
+export function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  );
 }
