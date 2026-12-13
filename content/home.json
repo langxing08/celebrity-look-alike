@@ -1,11 +1,11 @@
 {
-  "title": "Who Do I Look Like? Find Your Celebrity Look Alike Free",
-  "description": "Who do you look like? Upload a selfie and this free celebrity look alike tool finds the famous faces you resemble right in your browser. Ranked matches, no sign-up, and your photo never leaves your device.",
-  "h1": "Who Do I Look Like? Find Your Celebrity Twin",
-  "heroText": "Who do you look like? Upload one clear selfie and Celebrity Look Alike finds the famous faces your features come closest to. The match runs entirely in your browser: ranked results with a similarity percentage for each, plus a result card you can post. It's free, there is no sign-up, and your photo never leaves your device.",
+  "title": "Celebrity Look Alike Generator — Find Your Celebrity Twin Free",
+  "description": "Free celebrity look alike generator: upload a selfie and it finds your celebrity twin in your browser. Ranked matches, no sign-up, photos never leave your device.",
+  "h1": "Celebrity Look Alike Generator — Find Your Celebrity Twin",
+  "heroText": "Who do you look like? Upload one clear selfie and this celebrity look alike generator finds the famous faces your features come closest to. The match runs entirely in your browser: ranked results with a similarity percentage for each, plus a result card you can post. It's free, there is no sign-up, and your photo never leaves your device.",
   "ctas": [
     {
-      "label": "Find out who I look like",
+      "label": "Generate my matches",
       "href": "/",
       "primary": true
     },
@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the match is made",
+      "title": "How the generator works",
       "body": "Three steps, a few seconds, all on your own device.",
       "steps": [
         {
@@ -38,7 +38,7 @@
     {
       "id": "who-do-i-look-like",
       "title": "Who do I look like?",
-      "body": "Nobody can answer that from a mirror alone — the honest way is to measure. This tool turns the question into numbers: it reads the layout of your face (eye spacing, nose length, jaw line), compares that layout with every portrait in its bundled celebrity library, and answers with ranked names, each carrying a similarity percentage. Look-alike matching is a long-standing idea — [Wikipedia's look-alike entry](https://en.wikipedia.org/wiki/Look-alike) traces celebrity doubles back well over a century — but here the guesswork is replaced by measured geometry, computed entirely on your own device. Run the match at the top of this page and you have a straight answer in seconds."
+      "body": "Nobody can answer that from a mirror alone — the honest way is to measure. This celebrity look alike generator turns the question into numbers: it reads the layout of your face (eye spacing, nose length, jaw line), compares that layout with every portrait in its bundled celebrity library, and answers with ranked names, each carrying a similarity percentage. Look-alike matching is a long-standing idea — [Wikipedia's look-alike entry](https://en.wikipedia.org/wiki/Look-alike) traces celebrity doubles back well over a century — but here the guesswork is replaced by measured geometry, computed entirely on your own device. Run the match at the top of this page and you have a straight answer in seconds."
     },
     {
       "id": "share-your-result",
@@ -96,6 +96,10 @@
   ],
   "faq": [
     {
+      "question": "What is a celebrity look alike generator?",
+      "answer": "It is a tool that turns your photo into ranked celebrity matches. This one measures your face geometry in your browser, compares it against a bundled celebrity library and answers with names and a similarity percentage for each. There is no upload, no account and no waiting queue: you drop in a selfie at the top of this page and the generator does the rest on your own device."
+    },
+    {
       "question": "How can I find out who I look like?",
       "answer": "Run the match at the top of this page: upload one clear, straight-on selfie (or use a demo face) and the tool returns the celebrity names your face geometry comes closest to, ranked with a similarity percentage. The comparison happens in your browser, so the photo you use never leaves your device."
     },
@@ -127,10 +131,10 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Celebrity Look Alike",
+    "name": "Celebrity Look Alike Generator",
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "Any modern browser",
-    "description": "A free browser-based celebrity look alike tool: upload a selfie, get ranked celebrity matches with similarity percentages and a shareable result card. The photo never leaves your device.",
+    "description": "A free browser-based celebrity look alike generator: upload a selfie, get ranked celebrity matches with similarity percentages and a shareable result card. The photo never leaves your device.",
     "offers": {
       "@type": "Offer",
       "price": "0",
