@@ -617,7 +617,12 @@ export default function CelebrityMatchTool({
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) acceptFile(file);
-            e.target.value = "";
+          }}
+          onClick={(e) => {
+            // Clearing on the picker-open click (not in onChange) lets a
+            // visitor re-pick the same file later while the chosen file
+            // stays in the input until a new one is read.
+            e.currentTarget.value = "";
           }}
         />
       </div>
@@ -673,6 +678,7 @@ export default function CelebrityMatchTool({
           ref={selectRef}
           id="demo-face"
           name="demo-face"
+          data-tool-input="demo-face"
           className="ss-select"
           // Uncontrolled with no defaultValue: React must not touch the value
           // during hydration, so a choice made before React attaches survives
