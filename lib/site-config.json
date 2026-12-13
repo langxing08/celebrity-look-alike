@@ -176,6 +176,17 @@
       "navLabel": "What celebrity do I look like?",
       "lastModified": "2026-12-13",
       "canonical": "/what-celebrity-do-i-look-like/"
+    },
+    {
+      "path": "/face-attractiveness-test/",
+      "contentKey": "face-attractiveness-test",
+      "role": "tool_adjacent",
+      "title": "Face Attractiveness Test — What It Can and Cannot Tell You",
+      "description": "An honest look at face attractiveness tests: what symmetry and proportion can measure, what they can't, and how our free in-browser test works with no upload.",
+      "index": true,
+      "navLabel": "Face Attractiveness Test",
+      "lastModified": "2026-12-13",
+      "canonical": "/face-attractiveness-test/"
     }
   ],
   "nav": [
@@ -186,6 +197,10 @@
     {
       "label": "Face Similarity Test",
       "href": "/face-similarity-test/"
+    },
+    {
+      "label": "Face Attractiveness Test",
+      "href": "/face-attractiveness-test/"
     },
     {
       "label": "What celebrity do I look like?",
@@ -1016,6 +1031,10 @@
         {
           "label": "Face Similarity Test",
           "href": "/face-similarity-test/"
+        },
+        {
+          "label": "Face Attractiveness Test",
+          "href": "/face-attractiveness-test/"
         },
         {
           "label": "What Celebrity Do I Look Like?",

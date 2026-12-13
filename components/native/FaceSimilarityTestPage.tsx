@@ -52,6 +52,7 @@ export default function FaceSimilarityTestPage() {
             <Faq items={content.faq} />
           </Section>
         ) : null}
+
       </main>
       <SiteFooter config={siteConfig} />
     </>

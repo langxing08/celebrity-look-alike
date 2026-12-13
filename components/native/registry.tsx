@@ -10,6 +10,7 @@ import CookiesPage from "./CookiesPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import FaceSimilarityTestPage from "./FaceSimilarityTestPage";
+import FaceAttractivenessTestPage from "./FaceAttractivenessTestPage";
 import WhatCelebrityDoILookLikePage from "./WhatCelebrityDoILookLikePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/face-similarity-test/": FaceSimilarityTestPage,
+  "/face-attractiveness-test/": FaceAttractivenessTestPage,
   "/what-celebrity-do-i-look-like/": WhatCelebrityDoILookLikePage,
 };
 
