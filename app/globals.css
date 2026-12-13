@@ -646,5 +646,11 @@ main p, main li { max-inline-size: 76ch; }
 main .ss-faq { border-block-start: 0; }
 main .ss-faq-item { border-block-end: 0; margin-block-end: 4px; }
 
+/* Comparison tables: a column header keeps its words on one line — the column
+   never narrows below the header's own words (at 390px "Upload-based finders"
+   folded onto two lines in a 184px column); the .ss-scroll wrapper takes the
+   overflow, as the kit intends on a narrow screen. */
+main thead th { white-space: nowrap; }
+
 /* Inner-page heads open at display size so the page has one clear lead. */
 .page-head h1 { font-size: clamp(2.35rem, 4.4vw, 3.2rem); }
