@@ -2,7 +2,7 @@
   "title": "What Celebrity Do I Look Like? Free Selfie Matcher",
   "description": "Upload one selfie and see what celebrity you look like — ranked matches with a similarity percentage, free, processed in your browser, never uploaded.",
   "h1": "What Celebrity Do I Look Like? Upload a Selfie to Find Out",
-  "heroText": "One selfie, a few seconds, and a ranked answer with a similarity percentage. The photo never leaves your browser.",
+  "heroText": "Find your celebrity double with a free in-browser face match: one selfie, a few seconds, and a ranked answer with a similarity percentage. The photo never leaves your browser.",
   "ctas": [],
   "sections": [
     {
@@ -61,7 +61,25 @@
     {
       "id": "how-the-match-is-made",
       "title": "How the answer is produced",
-      "body": "When you upload, facial feature detection and face recognition run on your device. Your features are turned into a face signature and compared against the celebrity reference library right there in your browser. Nothing travels over the network, which is why the ranked matches appear in seconds."
+      "body": "When you run a match, the answer is produced in four steps, all on your device:",
+      "items": [
+        {
+          "title": "Your selfie is read",
+          "body": "Facial feature detection runs on your device and finds the face in the photo."
+        },
+        {
+          "title": "Your features become a signature",
+          "body": "Face recognition turns your features into a face signature — a string of numbers, not a picture."
+        },
+        {
+          "title": "The signature is compared",
+          "body": "It is matched against the celebrity reference library right there in your browser."
+        },
+        {
+          "title": "The ranked answer comes back",
+          "body": "You get ranked matches with similarity percentages, usually in seconds. Nothing travels over the network."
+        }
+      ]
     },
     {
       "id": "after-your-result",
@@ -71,7 +89,7 @@
     {
       "id": "your-turn",
       "title": "Your turn",
-      "body": "You have seen how it works and what comes back. Scroll up, upload one selfie, and see what celebrity you look like."
+      "body": "You have seen how it works and what comes back. Choose one clear selfie, run the match, and see what celebrity you look like — the ranked answer takes seconds."
     }
   ],
   "faq": [
