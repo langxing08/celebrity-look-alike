@@ -271,7 +271,10 @@ export default function CelebrityMatchTool({
           geom: cached.geom,
           symmetry: symmetryFromLandmarks(cached.points),
         });
-        setPhase("done");
+        // Let the "working" frame state commit before the demo result lands,
+        // so the tool reports the run (task_start / task_complete) exactly
+        // like a real photo run instead of jumping idle → result in one batch.
+        window.setTimeout(() => { if (!token.cancelled) setPhase("done"); }, 0);
       } catch {
         setErrorCode("runtime");
         setPhase("error");
