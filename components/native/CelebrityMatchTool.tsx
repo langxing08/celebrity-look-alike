@@ -205,27 +205,6 @@ export default function CelebrityMatchTool({
     image.src = url;
   }, []);
 
-  const pickDemo = useCallback((id: string) => {
-    setCancelled(false);
-    setShareMsg("");
-    if (!id || id === "none") {
-      setDemoId("");
-      setPhoto((current) => {
-        if (current && current.url === "") return null;
-        return current;
-      });
-      setPhase((p) => (p === "working" || p === "done" ? p : "empty"));
-      return;
-    }
-    const canvas = drawDemoFace(id as Parameters<typeof drawDemoFace>[0]);
-    pointsRef.current = null;
-    setResult(null);
-    setErrorCode(null);
-    setPhoto({ canvas, url: "" });
-    setDemoId(id);
-    setPhase("ready");
-  }, []);
-
   const runMatch = useCallback((shot: LoadedPhoto, demoKey?: string) => {
     setPhase("working");
     setReadouts({});
@@ -301,6 +280,34 @@ export default function CelebrityMatchTool({
     };
     void finish();
   }, []);
+
+  // Choosing a demo face IS choosing the input, so the match runs on the
+  // choice itself: no second button press, and a selection made before React
+  // attaches (probe harnesses, a fast visitor) still produces the result.
+  const pickDemo = useCallback(
+    (id: string) => {
+      setCancelled(false);
+      setShareMsg("");
+      if (!id || id === "none") {
+        setDemoId("");
+        setPhoto((current) => {
+          if (current && current.url === "") return null;
+          return current;
+        });
+        setPhase((p) => (p === "working" || p === "done" ? p : "empty"));
+        return;
+      }
+      const canvas = drawDemoFace(id as Parameters<typeof drawDemoFace>[0]);
+      const shot = { canvas, url: "" };
+      pointsRef.current = null;
+      setResult(null);
+      setErrorCode(null);
+      setPhoto(shot);
+      setDemoId(id);
+      runMatch(shot, id);
+    },
+    [runMatch],
+  );
 
   // A probe or a fast visitor can choose a demo face or a file before React
   // attaches (the controlled select would silently drop it): the run button
