@@ -165,6 +165,17 @@
       "navLabel": "Face Similarity Test",
       "lastModified": "2026-12-13",
       "canonical": "/face-similarity-test/"
+    },
+    {
+      "path": "/what-celebrity-do-i-look-like/",
+      "contentKey": "what-celebrity-do-i-look-like",
+      "role": "tool_variant",
+      "title": "What Celebrity Do I Look Like? Free Selfie Matcher",
+      "description": "Upload one selfie and see what celebrity you look like — ranked matches with a similarity percentage, free, processed in your browser, never uploaded.",
+      "index": true,
+      "navLabel": "What celebrity do I look like?",
+      "lastModified": "2026-12-13",
+      "canonical": "/what-celebrity-do-i-look-like/"
     }
   ],
   "nav": [
@@ -175,6 +186,10 @@
     {
       "label": "Face Similarity Test",
       "href": "/face-similarity-test/"
+    },
+    {
+      "label": "What celebrity do I look like?",
+      "href": "/what-celebrity-do-i-look-like/"
     }
   ],
   "navGroups": [],
@@ -1001,6 +1016,10 @@
         {
           "label": "Face Similarity Test",
           "href": "/face-similarity-test/"
+        },
+        {
+          "label": "What Celebrity Do I Look Like?",
+          "href": "/what-celebrity-do-i-look-like/"
         }
       ]
     },
