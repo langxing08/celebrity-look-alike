@@ -1,6 +1,6 @@
 {
   "title": "Celebrity Look Alike — Find Which Star You Look Like",
-  "description": "Free celebrity look alike finder: upload a selfie, get your closest celebrity matches in seconds. Runs in your browser — your photo never leaves your device.",
+  "description": "Free celebrity look alike generator: wondering what celebrity you look like? Upload a selfie, get your closest celebrity matches in seconds. Runs in your browser — your photo never leaves your device.",
   "brandName": "Celebrity Look Alike",
   "domain": "celebrity-look-alike.shipsite-preview.dev",
   "language": "en",
@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Celebrity Look Alike — Find Your Celebrity Twin Free",
-      "description": "Upload a selfie and this free celebrity look alike tool finds your celebrity twin right in your browser. Ranked matches, no sign-up, and your photo never leaves your device.",
+      "description": "Wondering what celebrity you look like? Upload a selfie and this free celebrity lookalike finder scores your celebrity twin right in your browser. Ranked matches, no sign-up, and your photo never leaves your device.",
       "index": true,
       "canonical": "/",
       "navLabel": "Find Your Look Alike",

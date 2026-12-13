@@ -1,11 +1,11 @@
 {
   "title": "Celebrity Look Alike — Find Your Celebrity Twin Free",
-  "description": "Upload a selfie and this free celebrity look alike tool finds your celebrity twin right in your browser. Ranked matches, no sign-up, and your photo never leaves your device.",
+  "description": "Wondering what celebrity you look like? Upload a selfie and this free celebrity lookalike finder scores your celebrity twin right in your browser. Ranked matches, no sign-up, and your photo never leaves your device.",
   "h1": "Celebrity Look Alike — Find Your Celebrity Twin",
-  "heroText": "Upload one clear selfie and Celebrity Look Alike finds the famous faces your features come closest to. The match runs entirely in your browser: ranked results with a similarity percentage for each, plus a result card you can post. It's free, there is no sign-up, and your photo never leaves your device.",
+  "heroText": "Ever wondered what celebrity you look like? Upload one clear selfie and Celebrity Look Alike finds the famous faces your features come closest to. The match runs entirely in your browser: ranked results with a similarity percentage for each, plus a result card you can post. It's free, there is no sign-up, and your photo never leaves your device.",
   "ctas": [
     {
-      "label": "Find my celebrity twin",
+      "label": "Choose a selfie",
       "href": "/",
       "primary": true
     },
@@ -71,7 +71,7 @@
     {
       "id": "reading-your-score",
       "title": "What the similarity percentage means",
-      "body": "The score compares face geometry, not style. It reads the distances and angles between facial landmarks, so it measures structure: how close your bone layout sits to a celebrity twin's. Hair, makeup and expression barely register; the shape underneath them is the signal."
+      "body": "The score compares face geometry, not style. So when you ask who you look like, it answers with measurements rather than flattery: it reads the distances and angles between facial landmarks, and measures how close your bone layout sits to a celebrity twin's. Hair, makeup and expression barely register; the shape underneath them is the signal."
     },
     {
       "id": "what-a-match-does-not-mean",
@@ -86,7 +86,7 @@
     {
       "id": "start",
       "title": "Ready when you are",
-      "body": "Scroll back up, drop in a selfie, and have your matches in seconds."
+      "body": "Scroll back up, choose a selfie, and find your doppelganger in seconds."
     }
   ],
   "faq": [
@@ -121,7 +121,7 @@
     "name": "Celebrity Look Alike",
     "applicationCategory": "EntertainmentApplication",
     "operatingSystem": "Any modern browser",
-    "description": "A free browser-based celebrity look alike tool: upload a selfie, get ranked celebrity matches with similarity percentages and a shareable result card. The photo never leaves your device.",
+    "description": "A free browser-based celebrity look alike generator: upload a selfie, get ranked celebrity matches with similarity percentages and a shareable result card. The photo never leaves your device.",
     "offers": {
       "@type": "Offer",
       "price": "0",
