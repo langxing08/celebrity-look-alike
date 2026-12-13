@@ -1,0 +1,16 @@
+# Build output, caches and tooling state
+node_modules/
+dist/
+.cache/
+tsconfig.tsbuildinfo
+
+# Model weights are runtime assets, fetched into dist/models/ by the
+# postbuild step (scripts/fetch-models.mjs) with a pinned sha256 — never
+# part of the source tree.
+public/models/
+
+# Working screenshots and scratch files, never part of the source
+shots/
+
+# Platform-owned runtime delegate, written by the build every time
+lib/shipsite-funnel.js
