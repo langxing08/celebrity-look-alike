@@ -37,11 +37,30 @@ const PREVIEW_MAX = 720;
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
-// Runs at parse time, before React attaches: records a click on the tool's
-// primary button that landed before hydration, so hydration can replay it.
-// Without this, a click on the server-rendered (enabled) button before the
-// client bundle attaches its handler is swallowed and the run never starts.
-const PRE_HYDRATION_START_SCRIPT = `(function(){var w=window;if(w.__celebrityMatchGuard)return;w.__celebrityMatchGuard=true;document.addEventListener("click",function(e){if(w.__celebrityHydrated)return;var t=e.target instanceof Element?e.target:null;var b=t&&t.closest('[data-tool-primary]');if(b&&b.closest('[data-capability="celebrity-match"]')){w.__celebrityPendingStart=true;}},true);})();`;
+// A click on the server-rendered primary button that lands before React
+// attaches its handlers is swallowed: the button looks live from first paint,
+// but its onClick only exists after hydration. This module loads before the
+// page hydrates, so the earliest moment to catch such a click is here: a
+// capture-phase listener records it, and the component replays the run the
+// moment it attaches (see the mount effect below).
+type CelebrityMatchGuard = { pendingStart?: boolean; hydrated?: boolean };
+if (typeof window !== "undefined") {
+  const w = window as typeof window & { __celebrityMatchGuard?: CelebrityMatchGuard };
+  if (!w.__celebrityMatchGuard) {
+    const guard: CelebrityMatchGuard = {};
+    w.__celebrityMatchGuard = guard;
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (guard.hydrated) return;
+        const target = e.target instanceof Element ? e.target : null;
+        const button = target?.closest('[data-tool-primary]');
+        if (button?.closest('[data-capability="celebrity-match"]')) guard.pendingStart = true;
+      },
+      true,
+    );
+  }
+}
 
 const ERROR_TITLES: Record<ErrorCode, (t: UiStrings) => string> = {
   no_face: (t) => t.errorNoFace,
@@ -351,19 +370,34 @@ export default function CelebrityMatchTool({
   }, []);
 
   // Hydration replay: the primary button is live from first paint, its onClick
-  // only after React attaches. The parse-time guard in the markup below records
-  // a click that landed before hydration; the moment this component attaches,
-  // the run the visitor asked for actually starts (start reads the live select,
-  // so the demo face chosen in the server-rendered markup is what it uses).
+  // only after React attaches. A click that landed before hydration is
+  // recorded twice over: by the capture listener at the top of this file
+  // (installed the moment this module loads), and — for a click that landed
+  // even earlier, while the bundle was still downloading — by the browser's
+  // own focus, which a mouse click leaves on the button. Keyboard focus is
+  // marked :focus-visible, so plain tabbing through the page never starts a
+  // run. The moment this component attaches, the run the visitor asked for
+  // actually starts (start reads the live select, so the demo face chosen in
+  // the server-rendered markup is what it uses).
   const startRef = useRef(start);
   startRef.current = start;
   useEffect(() => {
-    const w = window as typeof window & { __celebrityHydrated?: boolean; __celebrityPendingStart?: boolean };
-    w.__celebrityHydrated = true;
-    if (w.__celebrityPendingStart) {
-      w.__celebrityPendingStart = false;
-      startRef.current();
+    const w = window as typeof window & { __celebrityMatchGuard?: CelebrityMatchGuard };
+    const guard = w.__celebrityMatchGuard;
+    const pending = guard?.pendingStart ?? false;
+    if (guard) {
+      guard.hydrated = true;
+      guard.pendingStart = false;
     }
+    if (!pending) {
+      const button = document.querySelector<HTMLElement>(
+        '[data-capability="celebrity-match"] [data-tool-primary]',
+      );
+      const mouseclicked =
+        button !== null && document.activeElement === button && !button.matches(":focus-visible");
+      if (!mouseclicked) return;
+    }
+    startRef.current();
   }, []);
 
   // Warm the face pipeline while the page idles: load the weights, compile the
@@ -681,11 +715,6 @@ export default function CelebrityMatchTool({
       data-state={frameState}
       data-error={phase === "error" && errorCode ? errorCode : undefined}
     >
-      <script
-        dangerouslySetInnerHTML={{
-          __html: PRE_HYDRATION_START_SCRIPT,
-        }}
-      />
       <ToolFrame
         label={t.toolLabel}
         state={frameState}
