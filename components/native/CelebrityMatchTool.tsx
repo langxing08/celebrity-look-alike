@@ -481,6 +481,7 @@ export default function CelebrityMatchTool({
               hint={photo ? undefined : t.primaryNotReady}
         aria-disabled={!photo || undefined}
         aria-busy={phase === "working" || undefined}
+        data-tool-primary=""
         onClick={start}
       >
         {phase === "working" ? t.primaryWorking : photo ? t.primaryReady : t.primaryNotReady}
