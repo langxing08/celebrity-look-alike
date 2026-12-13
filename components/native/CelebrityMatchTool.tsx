@@ -192,7 +192,7 @@ export default function CelebrityMatchTool({
       pointsRef.current = null;
       setResult(null);
       setDemoId("");
-      if (selectRef.current) selectRef.current.value = "";
+      if (selectRef.current) selectRef.current.value = "none";
       setErrorCode(null);
       setPhoto({ canvas, url: "" });
       setPhase("ready");
@@ -208,7 +208,7 @@ export default function CelebrityMatchTool({
   const pickDemo = useCallback((id: string) => {
     setCancelled(false);
     setShareMsg("");
-    if (!id) {
+    if (!id || id === "none") {
       setDemoId("");
       setPhoto((current) => {
         if (current && current.url === "") return null;
@@ -329,7 +329,7 @@ export default function CelebrityMatchTool({
         const canvas = photoCanvas(image);
         URL.revokeObjectURL(url);
         const shot = { canvas, url: "" };
-        if (selectRef.current) selectRef.current.value = "";
+        if (selectRef.current) selectRef.current.value = "none";
         setDemoId("");
         setErrorCode(null);
         setResult(null);
@@ -344,7 +344,8 @@ export default function CelebrityMatchTool({
       image.src = url;
       return;
     }
-    const demo = selectRef.current?.value ?? "";
+    const raw = selectRef.current?.value ?? "";
+    const demo = raw === "none" ? "" : raw;
     if (demo) {
       const canvas = drawDemoFace(demo as Parameters<typeof drawDemoFace>[0]);
       const shot = { canvas, url: "" };
@@ -363,7 +364,8 @@ export default function CelebrityMatchTool({
   // The same recovery on load: an input chosen before hydration still shows
   // as chosen and ready, instead of the page appearing to have dropped it.
   useEffect(() => {
-    const demo = selectRef.current?.value ?? "";
+    const raw = selectRef.current?.value ?? "";
+    const demo = raw === "none" ? "" : raw;
     if (demo) pickDemo(demo);
     const file = fileRef.current?.files?.[0];
     if (file) acceptFile(file);
@@ -617,7 +619,8 @@ export default function CelebrityMatchTool({
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) acceptFile(file);
-            e.target.value = "";
+            // The chosen file stays in the input (start() re-reads it and
+            // probes measure it); only reset() clears the input.
           }}
         />
       </div>
@@ -679,7 +682,7 @@ export default function CelebrityMatchTool({
           // and the live select is the source of truth.
           onChange={(e) => pickDemo(e.target.value)}
         >
-          <option value="">{t.demoNone}</option>
+          <option value="none">{t.demoNone}</option>
           {DEMO_FACES.map((d) => (
             <option key={d.id} value={d.id}>{fill(t.demoOption, { name: d.name })}</option>
           ))}

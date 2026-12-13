@@ -62,7 +62,7 @@ const primary = {
   statusCancelled: "Cancelled — nothing was stored.",
 
   // Errors
-  errorNoFace: "No face found in that photo",
+  errorNoFace: "We found no face in that photo",
   errorNoFaceFix: "Try a straight-on photo in good light: no sunglasses, no heavy shadow, one face only.",
   errorMultiFace: "That photo has more than one face",
   errorMultiFaceFix: "Crop to one person and try again — the tool never guesses between faces.",
