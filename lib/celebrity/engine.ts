@@ -69,6 +69,54 @@ export function createCancelToken(): CancelToken {
 }
 
 const MODEL_BASE = "/models";
+// The wasm backend binaries copied by scripts/fetch-models.mjs. face-api
+// bundles tfjs 4.22.0 whose wasm backend otherwise derives its .wasm path
+// from the bundler chunk URL (/_next/static/chunks/…) and 404s in production,
+// which silently killed every face run. Pointed at a served directory instead.
+const WASM_BASE = "/models/tfjs/";
+// Backend priority: GPU when it works, the now-served wasm binaries next,
+// and plain CPU as the last resort so a run still finishes with a ranked
+// result panel instead of hanging in the working phase.
+const BACKENDS = ["webgl", "wasm", "cpu"] as const;
+
+/** Picks the first backend that actually initializes, with the CPU fallback.
+ * Returns the backend name, or null when nothing registered (never seen on a
+ * browser: the CPU backend is compiled in). */
+export async function ensureBackend(faceapi: FaceApiModule): Promise<string | null> {
+  // face-api's bundled .d.ts narrows tf; the runtime export carries the full
+  // tfjs surface (getBackend/ready/setBackend/setWasmPaths in tfjs 4.22.0).
+  const tf = faceapi.tf as unknown as {
+    getBackend?: () => string;
+    ready?: () => Promise<boolean>;
+    setBackend?: (name: string) => Promise<boolean>;
+    setWasmPaths?: (base: string) => void;
+  };
+  try {
+    tf.setWasmPaths?.(WASM_BASE);
+  } catch {
+    /* the wasm backend may be absent from this build; the fallback covers it */
+  }
+  const current = tf.getBackend?.();
+  if (current) {
+    try {
+      await tf.ready?.();
+      return current;
+    } catch {
+      /* the auto-selected backend cannot initialize (e.g. a stale wasm 404);
+         fall through to explicit selection */
+    }
+  }
+  for (const name of BACKENDS) {
+    try {
+      if (tf.setBackend && !(await tf.setBackend(name))) continue;
+      await tf.ready?.();
+      return name;
+    } catch {
+      /* try the next backend down the list */
+    }
+  }
+  return null;
+}
 // Score calibration: distance 0.35 → ~96, 0.60 → ~76, 0.80 → ~46, floor 20.
 const SCORE_SLOPE = 150;
 const SCORE_OFFSET = 0.35;
@@ -98,6 +146,13 @@ export async function loadFaceModel(
 ): Promise<FaceApiModule | null> {
   const faceapi = await import("@vladmandic/face-api");
   if (token.cancelled) return null;
+  // Pick a working backend before any net or tensor runs: wasm with the
+  // binaries served from /models/tfjs/, CPU as the last resort. Throwing here
+  // (instead of returning null) surfaces a visible error state rather than a
+  // hang — the component maps it to its "runtime" error phase.
+  const backend = await ensureBackend(faceapi);
+  if (token.cancelled) return null;
+  if (!backend) throw new Error("celebrity-match: no TensorFlow.js backend could be initialized");
   const nets = [
     { net: faceapi.nets.tinyFaceDetector, start: 0.02, to: 0.14 },
     { net: faceapi.nets.faceLandmark68Net, start: 0.14, to: 0.3 },
