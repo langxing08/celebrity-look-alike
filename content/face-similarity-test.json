@@ -1,0 +1,67 @@
+{
+  "title": "Face Similarity Test — Free, In Your Browser",
+  "description": "Run a free face similarity test right in your browser. Upload one photo, get a similarity percentage against celebrity faces — no account, no upload to any server.",
+  "h1": "Face Similarity Test",
+  "heroText": "Upload one photo, get a similarity percentage against celebrity faces — free, no account, entirely in your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-test",
+      "title": "Take the face similarity test",
+      "body": "This page runs the same in-browser engine as the homepage's celebrity look alike tool, set up for one job: drop in a single photo, and the face similarity test returns a similarity percentage against celebrity reference faces. There is nothing new to learn and no second upload slot — use the tool above, and your result appears in seconds."
+    },
+    {
+      "id": "what-it-measures",
+      "title": "What the test measures",
+      "body": "In plain words: the engine first runs face detection to find the face in your photo, then facial feature detection to read the shape and spacing of your features. It compares those against each celebrity reference face and turns the closeness into a similarity percentage — how near your features sit to theirs. Every step of this runs on your own device, inside your browser tab."
+    },
+    {
+      "id": "privacy",
+      "title": "Your photo never leaves your browser",
+      "body": "This page carries the same audited zero-upload promise the [privacy policy](/privacy/) describes: the photo is processed in memory on your device and never sent to any server. Nothing is stored once you close the tab."
+    },
+    {
+      "id": "photo-tips",
+      "title": "Photo tips for a valid test",
+      "body": "The engine checks your photo before matching. These are the site's existing photo guidelines — meet them and the test reads your face properly:",
+      "items": [
+        {
+          "title": "Face the camera",
+          "body": "Use a frontal photo rather than a profile or angled shot, so facial feature detection sees the same geometry the reference faces show."
+        },
+        {
+          "title": "Light your face evenly",
+          "body": "Good, even lighting helps face detection find your features; heavy shadows across the face can make the test fail to read one."
+        },
+        {
+          "title": "One face in frame",
+          "body": "Keep a single face in the photo, without others crowding the frame, so the engine matches the right person."
+        }
+      ]
+    },
+    {
+      "id": "your-result",
+      "title": "What you get",
+      "body": "Your result is the tool's own output, nothing added: a list of top celebrity matches, each with a similarity percentage, plus the shareable result card the engine renders for every match. Save the card or share it straight to your social feed."
+    },
+    {
+      "id": "try-it",
+      "title": "Ready to run it?",
+      "body": "Scroll up and drop your photo into the tool above to run your face similarity test. If you landed here from search, the [homepage celebrity look alike tool](/) is the site's main entry point — same engine, one click away. And if your question is the broader one — which celebrity you resemble overall — the [what celebrity do I look like](/what-celebrity-do-i-look-like/) page runs the same engine preset for exactly that. And if your question is the other one — what your face's symmetry and proportions say on their own, beyond who you resemble — the [face attractiveness test](/face-attractiveness-test/) runs the same engine as a reading, not a ranking."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a face similarity test?",
+      "answer": "It compares the facial features in your photo against celebrity reference faces and shows, as a similarity percentage, how close your features are to each one — so you get a celebrity twin to share."
+    },
+    {
+      "question": "Is the similarity percentage a scientific measure?",
+      "answer": "No. It's a fun estimate for entertainment, not a scientific or biometric identity measure — treat the result as a conversation starter, not a verdict."
+    },
+    {
+      "question": "What happens to my photo?",
+      "answer": "Nothing leaves your device — the privacy section above covers it in full, and the [privacy policy](/privacy/) describes the zero-upload promise in detail."
+    }
+  ]
+}
