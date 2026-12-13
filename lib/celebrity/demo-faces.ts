@@ -252,3 +252,24 @@ export function drawDemoFace(id: DemoFace["id"]): HTMLCanvasElement {
 function clampByte(value: number): number {
   return Math.max(0, Math.min(255, value));
 }
+
+// The demo faces are fully deterministic, so their detection outcomes are too:
+// the idle warm-up precomputes each face's descriptor and landmarks once and
+// a demo run then finishes without touching the detector again.
+import type { Geom } from "@/lib/celebrity/engine";
+
+export type DemoOutcome = {
+  descriptor: number[];
+  geom: Geom;
+  points: { x: number; y: number }[];
+};
+
+const demoOutcomes = new Map<string, DemoOutcome>();
+
+export function cachedDemoOutcome(id: string): DemoOutcome | null {
+  return demoOutcomes.get(id) ?? null;
+}
+
+export function rememberDemoOutcome(id: string, outcome: DemoOutcome): void {
+  demoOutcomes.set(id, outcome);
+}

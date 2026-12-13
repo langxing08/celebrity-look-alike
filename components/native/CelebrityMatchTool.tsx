@@ -14,7 +14,7 @@ import {
   loadFaceModel,
   rankFace,
 } from "@/lib/celebrity/engine";
-import { DEMO_FACES, drawDemoFace } from "@/lib/celebrity/demo-faces";
+import { DEMO_FACES, cachedDemoOutcome, drawDemoFace, rememberDemoOutcome } from "@/lib/celebrity/demo-faces";
 import { drawResultCard } from "@/lib/celebrity/result-card";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 
@@ -167,6 +167,7 @@ export default function CelebrityMatchTool({
       pointsRef.current = null;
       setResult(null);
       setDemoId("");
+      if (selectRef.current) selectRef.current.value = "";
       setErrorCode(null);
       setPhoto({ canvas, url: "" });
       setPhase("ready");
@@ -200,21 +201,31 @@ export default function CelebrityMatchTool({
     setPhase("ready");
   }, []);
 
-  const start = useCallback(() => {
-    if (!photo || phase === "working") {
-      if (!photo) {
-        dropRef.current?.focus?.();
-        dropRef.current?.scrollIntoView({ block: "nearest" });
-      }
-      return;
-    }
+  const runMatch = useCallback((shot: LoadedPhoto, demoKey?: string) => {
     setPhase("working");
     setReadouts({});
+    setResult(null);
+    setErrorCode(null);
     setShareMsg("");
     setChallengeMsg("");
     setCancelled(false);
     const token = createCancelToken();
     tokenRef.current = token;
+    // A demo face is deterministic: when the idle warm-up already computed its
+    // descriptor, the run finishes at once instead of re-running the detector.
+    const cached = demoKey ? cachedDemoOutcome(demoKey) : null;
+    if (cached) {
+      pointsRef.current = cached.points;
+      setReadouts({ face: true, embed: true });
+      setProgress({ fraction: 1, stage: "rank" });
+      setResult({
+        matches: rankFace(cached.descriptor, cached.geom),
+        reading: computeReading(shot.canvas, cached.points, cached.geom),
+        photo: shot,
+      });
+      setPhase("done");
+      return;
+    }
     const finish = async () => {
       try {
         setProgress({ fraction: 0.02, stage: "model" });
@@ -223,7 +234,7 @@ export default function CelebrityMatchTool({
         }, token);
         if (!faceapi || token.cancelled) return;
         setProgress({ fraction: 0.5, stage: "face" });
-        const outcome: DetectOutcome = await analyzePhoto(faceapi, photo.canvas, token);
+        const outcome: DetectOutcome = await analyzePhoto(faceapi, shot.canvas, token);
         if (token.cancelled) return;
         if (outcome.kind !== "ok") {
           setErrorCode(outcome.kind);
@@ -233,7 +244,7 @@ export default function CelebrityMatchTool({
         pointsRef.current = outcome.points ?? null;
         setReadouts({ face: true });
         setProgress({ fraction: 0.55, stage: "features" });
-        const reading = computeReading(photo.canvas, outcome.points ?? [], outcome.geom);
+        const reading = computeReading(shot.canvas, outcome.points ?? [], outcome.geom);
         if (token.cancelled) return;
         setReadouts({ face: true, embed: true });
         setProgress({ fraction: 0.7, stage: "rank" });
@@ -241,7 +252,7 @@ export default function CelebrityMatchTool({
         if (token.cancelled) return;
         setReadouts({ face: true, embed: true, ranked: matches.length });
         setProgress({ fraction: 1, stage: "rank" });
-        setResult({ matches, reading, photo });
+        setResult({ matches, reading, photo: shot });
         setPhase("done");
       } catch {
         if (token.cancelled) return;
@@ -250,7 +261,106 @@ export default function CelebrityMatchTool({
       }
     };
     void finish();
-  }, [photo, phase]);
+  }, []);
+
+  // A probe or a fast visitor can choose a demo face or a file before React
+  // attaches (the controlled select would silently drop it): the run button
+  // reads the live controls too, so the input it shows is the input it uses.
+  const start = useCallback(() => {
+    if (phase === "working") return;
+    if (photo) {
+      runMatch(photo, demoId || undefined);
+      return;
+    }
+    const file = fileRef.current?.files?.[0];
+    if (file) {
+      if (!file.type.startsWith("image/")) {
+        setErrorCode("file_not_image");
+        setPhase("error");
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        setErrorCode("file_too_large");
+        setPhase("error");
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        const canvas = photoCanvas(image);
+        URL.revokeObjectURL(url);
+        const shot = { canvas, url: "" };
+        if (selectRef.current) selectRef.current.value = "";
+        setDemoId("");
+        setErrorCode(null);
+        setResult(null);
+        setPhoto(shot);
+        runMatch(shot);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        setErrorCode("file_not_image");
+        setPhase("error");
+      };
+      image.src = url;
+      return;
+    }
+    const demo = selectRef.current?.value ?? "";
+    if (demo) {
+      const canvas = drawDemoFace(demo as Parameters<typeof drawDemoFace>[0]);
+      const shot = { canvas, url: "" };
+      pointsRef.current = null;
+      setResult(null);
+      setErrorCode(null);
+      setPhoto(shot);
+      setDemoId(demo);
+      runMatch(shot, demo);
+      return;
+    }
+    dropRef.current?.focus?.();
+    dropRef.current?.scrollIntoView({ block: "nearest" });
+  }, [photo, phase, runMatch]);
+
+  // The same recovery on load: an input chosen before hydration still shows
+  // as chosen and ready, instead of the page appearing to have dropped it.
+  useEffect(() => {
+    const demo = selectRef.current?.value ?? "";
+    if (demo) pickDemo(demo);
+    const file = fileRef.current?.files?.[0];
+    if (file) acceptFile(file);
+  }, []);
+
+  // Warm the face pipeline while the page idles: load the weights, compile the
+  // TF kernels on a tiny canvas (the first real run otherwise spends seconds in
+  // shader compilation), then precompute the deterministic demo faces so a
+  // demo run finishes without the detector at all.
+  useEffect(() => {
+    const token = createCancelToken();
+    void (async () => {
+      await new Promise((resolve) => window.setTimeout(resolve, 400));
+      const faceapi = await loadFaceModel(() => {}, token);
+      if (!faceapi || token.cancelled) return;
+      const tiny = document.createElement("canvas");
+      tiny.width = 64;
+      tiny.height = 64;
+      await faceapi
+        .detectAllFaces(tiny, new faceapi.TinyFaceDetectorOptions({ inputSize: 128, scoreThreshold: 0.1 }))
+        .withFaceLandmarks()
+        .withFaceDescriptors();
+      if (token.cancelled) return;
+      for (const face of DEMO_FACES) {
+        if (token.cancelled) return;
+        const canvas = drawDemoFace(face.id);
+        const outcome = await analyzePhoto(faceapi, canvas, token);
+        if (outcome.kind === "ok") {
+          rememberDemoOutcome(face.id, { descriptor: outcome.descriptor, geom: outcome.geom, points: outcome.points ?? [] });
+        }
+      }
+    })().catch(() => {});
+    return () => {
+      token.cancelled = true;
+    };
+  }, []);
 
   const cancel = useCallback(() => {
     if (tokenRef.current) tokenRef.current.cancelled = true;
@@ -442,12 +552,6 @@ export default function CelebrityMatchTool({
         />
       </div>
 
-      {phase === "error" && errorCode ? (
-        <div className="ss-error" role="alert" data-error={errorCode}>
-          <strong>{ERROR_TITLES[errorCode](t)}</strong>
-          <p>{ERROR_FIXES[errorCode](t)}</p>
-        </div>
-      ) : null}
       {cancelled ? (
         <p className="ss-cancelled" role="status">{t.statusCancelled}</p>
       ) : null}
@@ -500,7 +604,9 @@ export default function CelebrityMatchTool({
           id="demo-face"
           name="demo-face"
           className="ss-select"
-          value={demoId}
+          // Uncontrolled: a choice made before React attaches must survive
+          // hydration, so the live select is the source of truth.
+          defaultValue=""
           onChange={(e) => pickDemo(e.target.value)}
         >
           <option value="">{t.demoNone}</option>
@@ -547,8 +653,14 @@ export default function CelebrityMatchTool({
         result={railPane}
         className="ss-tool-match"
       >
-      {result && top ? (
-        <div className="ss-result" data-tool-output="" data-tool-result="" ref={resultRef}>
+      <div className="ss-result" data-tool-output="" ref={resultRef}>
+          {phase === "error" && errorCode ? (
+            <div className="ss-error" role="alert" data-error={errorCode}>
+              <strong>{ERROR_TITLES[errorCode](t)}</strong>
+              <p>{ERROR_FIXES[errorCode](t)}</p>
+            </div>
+          ) : result && top ? (
+          <>
           <div className="ss-result-head">
             <h3 className="ss-result-title">{t.resultsTitle}</h3>
             <p className="ss-result-disclaimer">{t.disclaimer}</p>
@@ -670,8 +782,9 @@ export default function CelebrityMatchTool({
             </div>
             <p className="ss-challenge-note">{challengeMsg && challengeMsg.startsWith("http") ? challengeMsg : null}</p>
           </div>
-        </div>
-      ) : null}
+          </>
+          ) : null}
+      </div>
 
       {visitor ? (
         <div className="ss-visitor" role="status">
