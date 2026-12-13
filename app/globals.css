@@ -640,7 +640,8 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 
 /* Reading measures: a paragraph or list line never runs past a comfortable
    column, whatever its container's width. */
-main p, main li { max-inline-size: 76ch; }
+main p, main li { max-inline-size: 66ch; }
+.ss-updated { margin-block-start: var(--space-s, 12px); color: var(--text-muted); font-size: 0.875rem; }
 
 /* FAQ separates by space, not hairlines (the kit's default draws borders). */
 main .ss-faq { border-block-start: 0; }

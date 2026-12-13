@@ -1,6 +1,7 @@
 // The home page: the tool is the first screen (the approved comp), the
-// page's own copy follows it in content order. The how-it-works section
-// lives inside the tool's rail, as the route composition places it.
+// page's own copy follows it in content order. How-it-works sits below the
+// tool as its own section: the tool's first screen stays the decision
+// (add a photo, run), not a wall of explanation beside it.
 
 import { Closing, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
@@ -22,6 +23,8 @@ type SectionRow = {
 type HomeContent = {
   h1: string;
   heroText: string;
+  /** The date the page's own copy was last reviewed, shown near the page's end. */
+  updated?: string;
   ctas: { label: string; href: string; primary?: boolean }[];
   sections: SectionRow[];
   faq: { question: string; answer: string }[];
@@ -169,27 +172,21 @@ export default function HomePage() {
             </>
           }
         >
-          <CelebrityMatchTool
-            t={t}
-            siteName="Celebrity Look Alike"
-            siteUrl={SITE_URL}
-            rail={
-              how ? (
-                <div className="ss-rail-steps" id={how.id}>
-                  <h3 className="ss-rail-title">{how.title}</h3>
-                  <ol className="ss-steps">
-                    {how.steps?.map((s) => (
-                      <li key={s.title}>
-                        <span className="ss-step-title">{s.title}</span>
-                        <p className="ss-step-body">{s.body}</p>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ) : null
-            }
-          />
+          <CelebrityMatchTool t={t} siteName="Celebrity Look Alike" siteUrl={SITE_URL} />
         </HeroTool>
+
+        {how ? (
+          <Section id={how.id} title={how.title} lead={how.body}>
+            <ol className="ss-steps">
+              {how.steps?.map((s) => (
+                <li key={s.title}>
+                  <span className="ss-step-title">{s.title}</span>
+                  <p className="ss-step-body">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </Section>
+        ) : null}
 
         {body.map((section) => (
           <Section
@@ -209,6 +206,7 @@ export default function HomePage() {
         {faqSection ? (
           <Section id="faq" title={faqSection.title} lead={faqSection.body}>
             <Faq items={content.faq} />
+            {content.updated ? <p className="ss-updated">Last updated: {content.updated}.</p> : null}
           </Section>
         ) : null}
 
