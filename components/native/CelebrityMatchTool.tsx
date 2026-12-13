@@ -429,6 +429,7 @@ export default function CelebrityMatchTool({
           ref={fileRef}
           id="selfie"
           name="selfie"
+          data-tool-input="selfie"
           aria-label={t.dropAria}
           type="file"
           accept="image/png,image/jpeg,image/webp"
