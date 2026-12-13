@@ -37,6 +37,12 @@ const PREVIEW_MAX = 720;
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
+// Runs at parse time, before React attaches: records a click on the tool's
+// primary button that landed before hydration, so hydration can replay it.
+// Without this, a click on the server-rendered (enabled) button before the
+// client bundle attaches its handler is swallowed and the run never starts.
+const PRE_HYDRATION_START_SCRIPT = `(function(){var w=window;if(w.__celebrityMatchGuard)return;w.__celebrityMatchGuard=true;document.addEventListener("click",function(e){if(w.__celebrityHydrated)return;var t=e.target instanceof Element?e.target:null;var b=t&&t.closest('[data-tool-primary]');if(b&&b.closest('[data-capability="celebrity-match"]')){w.__celebrityPendingStart=true;}},true);})();`;
+
 const ERROR_TITLES: Record<ErrorCode, (t: UiStrings) => string> = {
   no_face: (t) => t.errorNoFace,
   multi_face: (t) => t.errorMultiFace,
@@ -215,15 +221,22 @@ export default function CelebrityMatchTool({
     // descriptor, the run finishes at once instead of re-running the detector.
     const cached = demoKey ? cachedDemoOutcome(demoKey) : null;
     if (cached) {
-      pointsRef.current = cached.points;
-      setReadouts({ face: true, embed: true });
-      setProgress({ fraction: 1, stage: "rank" });
-      setResult({
-        matches: rankFace(cached.descriptor, cached.geom),
-        reading: computeReading(shot.canvas, cached.points, cached.geom),
-        photo: shot,
-      });
-      setPhase("done");
+      try {
+        const matches = rankFace(cached.descriptor, cached.geom);
+        if (!matches.length) throw new Error("no ranked matches");
+        pointsRef.current = cached.points;
+        setReadouts({ face: true, embed: true });
+        setProgress({ fraction: 1, stage: "rank" });
+        setResult({
+          matches,
+          reading: computeReading(shot.canvas, cached.points, cached.geom),
+          photo: shot,
+        });
+        setPhase("done");
+      } catch {
+        setErrorCode("runtime");
+        setPhase("error");
+      }
       return;
     }
     const finish = async () => {
@@ -232,7 +245,14 @@ export default function CelebrityMatchTool({
         const faceapi = await loadFaceModel((p) => {
           if (!token.cancelled) setProgress({ fraction: 0.02 + p.fraction * 0.48, stage: "model" });
         }, token);
-        if (!faceapi || token.cancelled) return;
+        if (token.cancelled) return;
+        if (!faceapi) {
+          // The model failed to load: end visibly instead of hanging in
+          // "working" with an empty result the acceptance check would read "".
+          setErrorCode("runtime");
+          setPhase("error");
+          return;
+        }
         setProgress({ fraction: 0.5, stage: "face" });
         const outcome: DetectOutcome = await analyzePhoto(faceapi, shot.canvas, token);
         if (token.cancelled) return;
@@ -328,6 +348,22 @@ export default function CelebrityMatchTool({
     if (demo) pickDemo(demo);
     const file = fileRef.current?.files?.[0];
     if (file) acceptFile(file);
+  }, []);
+
+  // Hydration replay: the primary button is live from first paint, its onClick
+  // only after React attaches. The parse-time guard in the markup below records
+  // a click that landed before hydration; the moment this component attaches,
+  // the run the visitor asked for actually starts (start reads the live select,
+  // so the demo face chosen in the server-rendered markup is what it uses).
+  const startRef = useRef(start);
+  startRef.current = start;
+  useEffect(() => {
+    const w = window as typeof window & { __celebrityHydrated?: boolean; __celebrityPendingStart?: boolean };
+    w.__celebrityHydrated = true;
+    if (w.__celebrityPendingStart) {
+      w.__celebrityPendingStart = false;
+      startRef.current();
+    }
   }, []);
 
   // Warm the face pipeline while the page idles: load the weights, compile the
@@ -645,6 +681,11 @@ export default function CelebrityMatchTool({
       data-state={frameState}
       data-error={phase === "error" && errorCode ? errorCode : undefined}
     >
+      <script
+        dangerouslySetInnerHTML={{
+          __html: PRE_HYDRATION_START_SCRIPT,
+        }}
+      />
       <ToolFrame
         label={t.toolLabel}
         state={frameState}
