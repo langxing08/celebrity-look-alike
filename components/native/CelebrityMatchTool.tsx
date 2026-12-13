@@ -604,9 +604,9 @@ export default function CelebrityMatchTool({
           id="demo-face"
           name="demo-face"
           className="ss-select"
-          // Uncontrolled: a choice made before React attaches must survive
-          // hydration, so the live select is the source of truth.
-          defaultValue=""
+          // Uncontrolled with no defaultValue: React must not touch the value
+          // during hydration, so a choice made before React attaches survives
+          // and the live select is the source of truth.
           onChange={(e) => pickDemo(e.target.value)}
         >
           <option value="">{t.demoNone}</option>
