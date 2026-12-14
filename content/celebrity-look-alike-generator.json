@@ -1,0 +1,104 @@
+{
+  "title": "Celebrity Look Alike Generator — Free Selfie Match In Your Browser",
+  "description": "A free celebrity look alike generator: upload one selfie and get ranked celebrity matches with similarity percentages, processed entirely in your browser — no sign-up, no upload.",
+  "h1": "Celebrity Look Alike Generator: Upload a Selfie, Get Ranked Matches",
+  "heroText": "This generator turns one selfie into a ranked list of celebrity look alikes, each with a similarity percentage. The match runs on your device: the photo never leaves your browser, and the tool is free with no sign-up.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-the-generator-works",
+      "title": "How the generator works",
+      "body": "Upload one clear photo of your face — or pick a demo face if you want to see the output first — and the tool compares your features against a reference library of celebrity photos, right in this browser tab. A few seconds later you get your ranked matches. There is no account to create and nothing to pay: the whole run happens between your photo and your screen.",
+      "items": [
+        {
+          "title": "One photo in",
+          "body": "A single clear face shot is all the generator needs. No forms, no email address, no watermark on the answer."
+        },
+        {
+          "title": "The match runs on your device",
+          "body": "Feature detection and the comparison against the celebrity library both happen locally. You can run a match with your Wi-Fi switched off."
+        },
+        {
+          "title": "A ranked answer out",
+          "body": "You get a list of celebrity look alikes ordered by similarity, with the percentage behind each ranking."
+        }
+      ]
+    },
+    {
+      "id": "your-photo-stays-yours",
+      "title": "Your photo never leaves your device",
+      "body": "The generator processes your selfie entirely in this browser tab. Your photo is never sent to a server, never stored anywhere, and disappears from memory when you close the page. That is why the tool keeps working with no connection: there is no upload step to point at."
+    },
+    {
+      "id": "what-your-result-looks-like",
+      "title": "What your result looks like",
+      "body": "The generator answers in three parts:",
+      "items": [
+        {
+          "title": "Your top match",
+          "body": "The celebrity your face most resembles, at the top of the list with the similarity percentage that put them there."
+        },
+        {
+          "title": "The runners-up",
+          "body": "The rest of the ranked matches, so you can see whether the top pick is a runaway or a close field."
+        },
+        {
+          "title": "A result card",
+          "body": "A shareable card with your photo beside your top match, ready to save or send straight from the page."
+        }
+      ]
+    },
+    {
+      "id": "get-a-good-match",
+      "title": "How to get a match that holds up",
+      "body": "The generator reads your facial features, so the photo decides how fair the answer is. Three things matter:",
+      "items": [
+        {
+          "title": "Face the camera straight on",
+          "body": "A frontal shot gives the tool the features it compares. Strong angles and profiles leave it less to work with."
+        },
+        {
+          "title": "One face in frame",
+          "body": "A solo photo, just you. Group shots and background faces muddy which face is being matched."
+        },
+        {
+          "title": "Keep it well lit",
+          "body": "Even, natural light shows your real features; heavy shadows and filters hide them."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "What this generator can and cannot tell you",
+      "body": "It is an entertainment tool, and it is honest about that. The answer reflects who is in the celebrity reference library it compares against, and a different photo can give a different name: lighting, angle and expression all shift the result. Treat your top match as a fun answer to share, not a facial analysis."
+    },
+    {
+      "id": "related-tools",
+      "title": "Other ways to run the same engine",
+      "body": "The generator above is one preset of this site's in-browser face matcher. The [face similarity test](/face-similarity-test/) compares your face against one specific photo instead of the whole celebrity library, and the [face attractiveness test](/face-attractiveness-test/) rates the photo you give it. If you arrived on a different phrasing of the question, [what celebrity do I look like?](/what-celebrity-do-i-look-like/) and [who do I look like](/who-do-i-look-like/) run the same ranked match under those names."
+    },
+    {
+      "id": "your-turn",
+      "title": "Your turn",
+      "body": "You know what goes in and what comes out. Choose one clear selfie, run the generator, and see who your face lines up with."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the celebrity look alike generator really free?",
+      "answer": "Yes. Every match runs in your browser and costs nothing — no account, no email, no trial to cancel."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The tool runs in your browser, so it works the same on a phone as on a computer — take or upload a selfie right from your camera roll and the match still happens on your device."
+    },
+    {
+      "question": "Where do my photo and results go?",
+      "answer": "Nowhere. The photo is processed in the tab you have open, and nothing is uploaded or stored. When you close the page, the session is gone."
+    },
+    {
+      "question": "Are the celebrities in the results connected to this site?",
+      "answer": "No. The matches come from a reference library of celebrity photos used for comparison only. No celebrity is affiliated with, endorsing, or involved in this site."
+    }
+  ]
+}
