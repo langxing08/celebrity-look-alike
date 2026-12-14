@@ -2,7 +2,6 @@
 // homepage and /what-celebrity-do-i-look-like/, preset for the broader
 // "who do I look like" question — tool first, approved copy after.
 
-import { Fragment } from "react";
 import { Closing, Faq, HeroTool, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
@@ -55,9 +54,7 @@ export default function WhoDoILookLikePage() {
                 />
               )
               : null}
-            {section.paras?.map((para, index) => (
-              <Fragment key={index}>{para}</Fragment>
-            ))}
+            {section.paras?.map((para) => para)}
           </Section>
         ))}
 
