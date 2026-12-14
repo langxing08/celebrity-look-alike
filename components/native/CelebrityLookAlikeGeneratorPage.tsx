@@ -9,11 +9,18 @@ import CelebrityMatchTool from "./CelebrityMatchTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import raw from "@/content/celebrity-look-alike-generator.json";
 
+type TableSpec = {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+};
+
 type SectionRow = {
   id: string;
   title: string;
   body?: string;
   items?: { title: string; body: string }[];
+  table?: TableSpec;
 };
 
 type GeneratorContent = {
@@ -46,6 +53,31 @@ export default function CelebrityLookAlikeGeneratorPage() {
 
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            {section.table
+              ? (
+                <div className="ss-scroll">
+                  <table>
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>
+                        {section.table.columns.map((column) => (
+                          <th key={column} scope="col">{column}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row) => (
+                        <tr key={row[0]}>
+                          {row.map((cell, cellIndex) => (
+                            <td key={cellIndex}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )
+              : null}
             {section.items?.length
               ? (
                 <Points
