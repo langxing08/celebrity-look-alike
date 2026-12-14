@@ -2,6 +2,7 @@
 // engine as the homepage and /face-similarity-test/, preset for the
 // "what celebrity do I look like" question — tool first, approved copy after.
 
+import { Fragment } from "react";
 import { Closing, Faq, HeroTool, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
@@ -14,6 +15,7 @@ type SectionRow = {
   title: string;
   body?: string;
   items?: { title: string; body: string }[];
+  paras?: string[];
 };
 
 type WhatCelebrityContent = {
@@ -49,11 +51,13 @@ export default function WhatCelebrityDoILookLikePage() {
             {section.items?.length
               ? (
                 <Points
-                  ordered={section.id === "how-the-match-is-made"}
                   items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))}
                 />
               )
               : null}
+            {section.paras?.map((para, index) => (
+              <Fragment key={index}>{para}</Fragment>
+            ))}
           </Section>
         ))}
 

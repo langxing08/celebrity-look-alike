@@ -174,7 +174,7 @@
       "description": "Upload one selfie and see what celebrity you look like — ranked matches with a similarity percentage, free, processed in your browser, never uploaded.",
       "index": true,
       "navLabel": "What celebrity do I look like?",
-      "lastModified": "2026-12-13",
+      "lastModified": "2026-12-14",
       "canonical": "/what-celebrity-do-i-look-like/"
     },
     {
@@ -196,7 +196,7 @@
       "description": "Upload a selfie or pick a demo face and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
       "index": true,
       "navLabel": "Who Do I Look Like",
-      "lastModified": "2026-12-13",
+      "lastModified": "2026-12-14",
       "canonical": "/who-do-i-look-like/"
     },
     {
