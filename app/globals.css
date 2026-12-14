@@ -653,5 +653,19 @@ main .ss-faq-item { border-block-end: 0; margin-block-end: 4px; }
    overflow, as the kit intends on a narrow screen. */
 main thead th { white-space: nowrap; }
 
+/* Tables inside the kit's .ss-scroll wrapper keep a readable column width on
+   desktop: at 1440px the homepage match-meaning table's first column ("An
+   entertainment result") was squeezed to ~160px, wrapping each word onto its
+   own line. The .ss-scroll wrapper still takes the overflow on narrow
+   screens, as the kit intends. The kit's `.ss-body[data-aside]` asides are
+   hard-capped at a 20rem basis, which squeezes any table beside the prose to
+   ~321px even on a wide screen; an aside that holds one of these tables takes
+   a 30rem basis instead, giving the table room for its label column while
+   prose keeps at least 55% beside it, and the sidebar still wraps below the
+   prose once the two no longer fit. */
+.ss-body[data-aside]:has(> aside .ss-scroll) > :last-child { flex-basis: 30rem; }
+.ss-scroll > table :where(th, td) { min-inline-size: 12rem; }
+.ss-scroll > table :where(th, td):first-child { min-inline-size: 15rem; }
+
 /* Inner-page heads open at display size so the page has one clear lead. */
 .page-head h1 { font-size: clamp(2.35rem, 4.4vw, 3.2rem); }
