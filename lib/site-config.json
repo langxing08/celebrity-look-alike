@@ -198,6 +198,17 @@
       "navLabel": "Who Do I Look Like",
       "lastModified": "2026-12-13",
       "canonical": "/who-do-i-look-like/"
+    },
+    {
+      "path": "/celebrity-look-alike-generator/",
+      "contentKey": "celebrity-look-alike-generator",
+      "role": "tool_variant",
+      "title": "Celebrity Look Alike Generator — Free Selfie Match In Your Browser",
+      "description": "A free celebrity look alike generator: upload one selfie and get ranked celebrity matches with similarity percentages, processed entirely in your browser — no sign-up, no upload.",
+      "index": true,
+      "navLabel": "Look Alike Generator",
+      "lastModified": "2026-12-14",
+      "canonical": "/celebrity-look-alike-generator/"
     }
   ],
   "nav": [
@@ -216,6 +227,10 @@
     {
       "label": "What celebrity do I look like?",
       "href": "/what-celebrity-do-i-look-like/"
+    },
+    {
+      "label": "Look Alike Generator",
+      "href": "/celebrity-look-alike-generator/"
     }
   ],
   "navGroups": [],

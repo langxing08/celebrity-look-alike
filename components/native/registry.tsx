@@ -13,6 +13,7 @@ import FaceSimilarityTestPage from "./FaceSimilarityTestPage";
 import FaceAttractivenessTestPage from "./FaceAttractivenessTestPage";
 import WhatCelebrityDoILookLikePage from "./WhatCelebrityDoILookLikePage";
 import WhoDoILookLikePage from "./WhoDoILookLikePage";
+import CelebrityLookAlikeGeneratorPage from "./CelebrityLookAlikeGeneratorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/face-attractiveness-test/": FaceAttractivenessTestPage,
   "/what-celebrity-do-i-look-like/": WhatCelebrityDoILookLikePage,
   "/who-do-i-look-like/": WhoDoILookLikePage,
+  "/celebrity-look-alike-generator/": CelebrityLookAlikeGeneratorPage,
 };
 
