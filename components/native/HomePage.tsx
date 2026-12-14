@@ -236,7 +236,12 @@ export default function HomePage() {
         {faqSection ? (
           <Section id="faq" title={faqSection.title} lead={faqSection.body}>
             <Faq items={content.faq} />
-            {content.updated ? <p className="ss-updated">Last updated: {content.updated}.</p> : null}
+            {content.updated ? (
+              <p className="ss-updated">
+                Last updated:{" "}
+                <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+              </p>
+            ) : null}
           </Section>
         ) : null}
 

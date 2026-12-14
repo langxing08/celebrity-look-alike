@@ -41,7 +41,7 @@ export default function WhoDoILookLikePage() {
       <SkipLink config={siteConfig} />
       <SiteHeader config={siteConfig} currentPath="/who-do-i-look-like/" />
       <main id="main">
-        <HeroTool id="start" title={content.h1} intro={content.heroText}>
+        <HeroTool id="how-to-start" title={content.h1} intro={content.heroText}>
           <CelebrityMatchTool t={t} siteName={siteConfig.brandName} siteUrl={SITE_URL} />
         </HeroTool>
 
@@ -54,7 +54,11 @@ export default function WhoDoILookLikePage() {
                 />
               )
               : null}
-            {section.paras?.map((para, index) => <p key={index}>{inline(para)}</p>)}
+            {section.paras?.map((para, index) => (
+              <p key={index} id={section.id === "the-ranked-answer" && index === 0 ? "your-photo-stays-yours" : undefined}>
+                {inline(para)}
+              </p>
+            ))}
           </Section>
         ))}
 
@@ -70,7 +74,7 @@ export default function WhoDoILookLikePage() {
             title={closing.title}
             line={closing.body}
             action={
-              <a className="ss-primary ss-primary-link" href="#start">{t.choose}</a>
+              <a className="ss-primary ss-primary-link" href="#how-to-start">{t.choose}</a>
             }
           />
         ) : null}

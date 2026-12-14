@@ -33,15 +33,15 @@ export default function WhatCelebrityDoILookLikePage() {
 
   // "your-turn" is not a reading section: it closes the page after the FAQ
   // with the tool's own verb and a link back to the tool at #start.
-  const closing = content.sections.find((section) => section.id === "your-turn");
-  const sections = content.sections.filter((section) => section.id !== "your-turn");
+  const closing = content.sections.find((section) => section.id === "after-your-result");
+  const sections = content.sections.filter((section) => section.id !== "after-your-result");
 
   return (
     <>
       <SkipLink config={siteConfig} />
       <SiteHeader config={siteConfig} currentPath="/what-celebrity-do-i-look-like/" />
       <main id="main">
-        <HeroTool id="start" title={content.h1} intro={content.heroText}>
+        <HeroTool id="find-your-match" title={content.h1} intro={content.heroText}>
           <CelebrityMatchTool t={t} siteName={siteConfig.brandName} siteUrl={SITE_URL} />
         </HeroTool>
 
@@ -54,7 +54,11 @@ export default function WhatCelebrityDoILookLikePage() {
                 />
               )
               : null}
-            {section.paras?.map((para, index) => <p key={index}>{inline(para)}</p>)}
+            {section.paras?.map((para, index) => (
+              <p key={index} id={section.id === "how-the-match-is-made" && index === 0 ? "your-photo-stays-yours" : undefined}>
+                {inline(para)}
+              </p>
+            ))}
           </Section>
         ))}
 
@@ -70,7 +74,7 @@ export default function WhatCelebrityDoILookLikePage() {
             title={closing.title}
             line={closing.body}
             action={
-              <a className="ss-primary ss-primary-link" href="#start">{t.choose}</a>
+              <a className="ss-primary ss-primary-link" href="#find-your-match">{t.choose}</a>
             }
           />
         ) : null}

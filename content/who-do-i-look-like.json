@@ -6,7 +6,7 @@
   "ctas": [],
   "sections": [
     {
-      "id": "the-ranked-field",
+      "id": "the-ranked-answer",
       "title": "How the ranked field works",
       "body": "\"Who do I look like?\" is a bigger question than any single name, so this page answers it as a field, not a verdict. You give it one photo and it comes back with an ordered list of the celebrities your face most resembles, each holding the similarity percentage that decided its place.",
       "paras": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "id": "demo-first",
+      "id": "go-deeper",
       "title": "Watch the field run before you hand over a face",
       "body": "You do not need your own photo to see the shape of the answer. Pick one of the demo faces and the page runs the full match on it — detection, signature, comparison, ranked list — exactly as it would for your selfie.",
       "paras": [
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "id": "why-percentages-differ",
+      "id": "photo-tips",
       "title": "Why your percentages differ from photo to photo",
       "body": "Run two different selfies through the ranking and the order can change. That is not the tool being moody — it is the comparison doing its job.",
       "paras": [
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "id": "one-face-many-names",
+      "id": "honest-limits",
       "title": "One face, honestly many answers",
       "body": "This is an entertainment tool, and it keeps its promises modest. It does not identify you — it has no idea who you are — and it does not read your face for anything beyond resemblance. The ranking is only as wide as the celebrity reference library it compares against, so the honest reading of any result is: of these faces, these are the nearest.",
       "paras": [

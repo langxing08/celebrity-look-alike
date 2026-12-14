@@ -6,7 +6,7 @@
   "ctas": [],
   "sections": [
     {
-      "id": "what-the-tool-matches",
+      "id": "how-the-match-is-made",
       "title": "What the tool matches against",
       "body": "Ask \"what celebrity do I look like?\" and this page gives you one direct answer: upload a single selfie, and a few seconds later your celebrity matches appear, ranked, with a similarity percentage on each. Free, no sign-up, and the photo never leaves this tab.",
       "paras": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "id": "better-selfie",
+      "id": "photo-tips",
       "title": "How to take a better selfie",
       "body": "The matcher can only score the face your photo shows, so a better photo literally produces a fairer answer. Four habits cover almost everything:",
       "items": [
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "id": "understanding-top-match",
+      "id": "what-your-result-looks-like",
       "title": "Understanding your top match",
       "body": "Your result comes back in two parts: the ranked list of celebrity matches, and a result card built for the top one. The list is the full answer; the card is the headline.",
       "items": [
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "id": "fun-answer",
+      "id": "honest-limits",
       "title": "A celebrity answer, with its limits said out loud",
       "body": "This is an entertainment tool. It does not know who you are and never tries to find out; it compares one photo against a celebrity reference library, and no celebrity in that library is affiliated with or endorsing this site. Take your top match as a great answer for your feed, not a facial analysis.",
       "paras": [
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "id": "your-turn",
+      "id": "after-your-result",
       "title": "Get your celebrity answer",
       "body": "One clear selfie is all it takes. Choose your photo — or start with a demo face — and meet your celebrity match."
     }
