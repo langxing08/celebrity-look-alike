@@ -1,0 +1,67 @@
+{
+  "title": "Face Attractiveness Test — What It Can and Cannot Tell You",
+  "description": "An honest look at face attractiveness tests: what symmetry and proportion can measure, what they can't, and how our free in-browser test works with no upload.",
+  "h1": "Face Attractiveness Test: What Symmetry and Proportion Can Honestly Tell You",
+  "heroText": "This page will not tell you how attractive you are — no tool honestly can. What it does tell you is what your face's symmetry and proportion actually measure. The site does not score faces, and nothing here is medical or cosmetic advice: the measurement is entertainment framing, full stop.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "run-the-test",
+      "title": "Run the face attractiveness test",
+      "body": "The tool at the top of this page is the site's own in-browser engine, set up for one job: drop in a photo and it reads your facial geometry — the symmetry and proportion readings this page explains. It is the same engine the [homepage celebrity look alike matcher](/) runs, where these readings are computed as part of its matching; here the page hands the readings to you directly. What you get is a measurement readout, not a verdict on how good you look."
+    },
+    {
+      "id": "what-it-measures",
+      "title": "What the symmetry measurement actually reads",
+      "body": "In plain words, the engine works through your photo in steps, entirely on your own device:",
+      "items": [
+        {
+          "title": "It finds your face and its landmarks",
+          "body": "Face detection locates the face in the frame, then facial landmark detection places points on your features — the corners of your eyes and mouth, the edges of your face, and so on."
+        },
+        {
+          "title": "It compares left and right",
+          "body": "From those landmarks it checks how closely the left side of your face mirrors the right — the alignment of paired features across the face's centre line."
+        },
+        {
+          "title": "It reads spacing and proportion",
+          "body": "It measures the spacing between your eyes and around your mouth, and computes proportion ratios — how the sizes and distances between your features relate to each other."
+        }
+      ]
+    },
+    {
+      "id": "what-it-cannot-tell",
+      "title": "What it cannot tell you",
+      "body": "Symmetry and proportion are far from the whole of attractiveness. Expression, style, and character — the things people actually respond to in a face — are not in the numbers, and no score from any test predicts how anyone actually looks to others. A reading that your left and right sides are well aligned tells you one geometric fact about one photo. That is all it ever tells you."
+    },
+    {
+      "id": "privacy",
+      "title": "Your photo never leaves your browser",
+      "body": "The measurement runs entirely inside your browser tab: the photo is processed in memory on your device and is never sent to any server. The [privacy policy](/privacy/) describes this zero-upload promise in detail — nothing is stored once you close the tab."
+    },
+    {
+      "id": "related-tests",
+      "title": "If you're after a different answer",
+      "body": "This page answers the symmetry and proportion question. If your question is different, the site runs the same engine preset for those too: the [face similarity test](/face-similarity-test/) returns a similarity percentage against celebrity faces, and the [what celebrity do I look like](/what-celebrity-do-i-look-like/) page is the celebrity matcher variant that names your look alike."
+    },
+    {
+      "id": "try-it",
+      "title": "Ready to run it?",
+      "body": "Scroll up and run your photo through the test above to see your own symmetry and proportion readings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will I get an attractiveness score?",
+      "answer": "No. The site does not score faces — the tool produces geometric readings, as the sections above describe, never a number for how attractive you are."
+    },
+    {
+      "question": "Is the test free, and do I need an account?",
+      "answer": "It's free and there is no account — open the page, drop in a photo, and the reading appears in seconds."
+    },
+    {
+      "question": "Should I take the results seriously?",
+      "answer": "No — results are for fun only. The honest position at the top of this page is the whole story, and nothing here is medical or cosmetic advice."
+    }
+  ]
+}
