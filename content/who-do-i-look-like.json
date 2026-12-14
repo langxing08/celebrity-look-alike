@@ -1,0 +1,84 @@
+{
+  "title": "Who Do I Look Like? Free Face Match With Similarity Scores",
+  "description": "Upload a selfie or pick a demo face and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
+  "h1": "Who Do I Look Like?",
+  "heroText": "If you have ever been told you resemble someone famous, here is the ranked answer. Upload one selfie — or borrow a demo face — and a few seconds later you get the celebrities your face most resembles, each with a similarity percentage. The whole match runs in your browser: the photo is never uploaded.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-ranked-field",
+      "title": "How the ranked field works",
+      "body": "\"Who do I look like?\" is a bigger question than any single name, so this page answers it as a field, not a verdict. You give it one photo and it comes back with an ordered list of the celebrities your face most resembles, each holding the similarity percentage that decided its place.",
+      "paras": [
+        "The engine under this page is the same in-browser matcher our [celebrity look alike generator](/) runs. When you start a match, it finds the face in your photo, turns its measurements into a face signature — a string of numbers, not a picture — and scores that signature against a reference library of celebrity faces the page carries with it. Every comparison happens inside this tab: no account, no email, and no upload, because there is no server at the other end. When you close the page, the run is gone.",
+        "Because the question is open-ended, the answer is built to be judged rather than obeyed. A single name would flatten the comparison; the ranking shows you the whole neighbourhood of your face — who leads, who is close behind, and where the field falls away — so you can see how strong the resemblance claim actually is before you repeat it."
+      ]
+    },
+    {
+      "id": "demo-first",
+      "title": "Watch the field run before you hand over a face",
+      "body": "You do not need your own photo to see the shape of the answer. Pick one of the demo faces and the page runs the full match on it — detection, signature, comparison, ranked list — exactly as it would for your selfie.",
+      "paras": [
+        "The demo faces are portraits the page draws itself, so nothing real is borrowed to show you the mechanism. Watching one run tells you two things before you commit: how long a match takes on your device, and what a ranked field actually looks like when it comes back. When you are ready, put your photo in its place and the same run becomes yours."
+      ]
+    },
+    {
+      "id": "why-percentages-differ",
+      "title": "Why your percentages differ from photo to photo",
+      "body": "Run two different selfies through the ranking and the order can change. That is not the tool being moody — it is the comparison doing its job.",
+      "paras": [
+        "The signature the matcher scores is built from the face your photo actually shows. Lighting changes how strongly your features read; an angle hides some measurements and exaggerates others; an expression moves the very landmarks being measured. Each photo is a slightly different face on paper, so each photo earns its own honest scores.",
+        "Treat the movement as information, not noise. A name that stays near the top across several photos is the closest thing this tool can give you to a stable look alike; a name that only surfaces on one photo was riding on that photo's conditions. If you want a fairer field, take a couple of clean, evenly lit shots and compare the rankings side by side."
+      ]
+    },
+    {
+      "id": "reading-your-ranking",
+      "title": "Reading your ranking",
+      "body": "The result is a list, and the list has a grammar. Here is how to read yours:",
+      "items": [
+        {
+          "title": "The leader",
+          "body": "Your top match is the celebrity your photo's signature came closest to. It is the answer to quote — with its percentage next to it, so nobody overclaims."
+        },
+        {
+          "title": "The close field",
+          "body": "Names bunched just below the leader mean several celebrities sit nearly as near. When the field is tight, the fun answer is \"a mix\", and the top name is the tie-breaker, not a verdict."
+        },
+        {
+          "title": "The gap",
+          "body": "Where the percentages drop away marks the edge of your look alike neighbourhood. Names below the gap are distant resemblances at best."
+        }
+      ],
+      "paras": [
+        "The run also produces a result card: your photo beside your top match with the percentage, ready to save or share from the page. Post the card with the number attached — the ranking is at its best as a conversation starter, and the percentage keeps the conversation honest."
+      ]
+    },
+    {
+      "id": "one-face-many-names",
+      "title": "One face, honestly many answers",
+      "body": "This is an entertainment tool, and it keeps its promises modest. It does not identify you — it has no idea who you are — and it does not read your face for anything beyond resemblance. The ranking is only as wide as the celebrity reference library it compares against, so the honest reading of any result is: of these faces, these are the nearest.",
+      "paras": [
+        "If what you actually want is a verdict on one specific comparison — a friend's claim, a comment under your photo — the ranking is the wrong instrument, and the [face similarity test](/face-similarity-test/) is the right one: it measures your face against a single photo you choose and gives that pair its own score."
+      ]
+    },
+    {
+      "id": "your-turn",
+      "title": "Run your own ranking",
+      "body": "The field is one photo away. Drop in your selfie — or borrow a demo face first — and read who your face most resembles."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this work on my phone?",
+      "answer": "Yes. The tool runs in your browser, so it works the same on a phone as on a computer — take or choose a selfie from your camera roll and the match still happens on your device."
+    },
+    {
+      "question": "Can the tool identify who I actually am?",
+      "answer": "No. It has no idea who you are and does not try to find out. It only compares the face in your photo against a reference library of celebrity photos to produce matches, and no celebrity in that library is affiliated with or endorsing this site."
+    },
+    {
+      "question": "Why did a second photo give me a different top match?",
+      "answer": "Because the ranking follows the photo, not a stored idea of you. Lighting, angle and expression change the measurements your face signature is built from, so each photo gets its own honest scores — a name that stays near the top across runs is your steadiest look alike."
+    }
+  ]
+}
