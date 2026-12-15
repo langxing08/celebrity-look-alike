@@ -1,8 +1,8 @@
 {
   "title": "Who Do I Look Like? Free Face Match With Similarity Scores",
-  "description": "Upload a selfie or pick a demo face and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
+  "description": "Upload a selfie and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
   "h1": "Who Do I Look Like?",
-  "heroText": "If you have ever been told you resemble someone famous, here is the ranked answer. Upload one selfie — or borrow a demo face — and a few seconds later you get the celebrities your face most resembles, each with a similarity percentage. The whole match runs in your browser: the photo is never uploaded.",
+  "heroText": "If you have ever been told you resemble someone famous, here is the ranked answer. Upload one selfie and a few seconds later you get the celebrities your face most resembles, each with a similarity percentage. The whole match runs in your browser: the photo is never uploaded.",
   "ctas": [],
   "sections": [
     {
@@ -16,10 +16,10 @@
     },
     {
       "id": "go-deeper",
-      "title": "Watch the field run before you hand over a face",
-      "body": "You do not need your own photo to see the shape of the answer. Pick one of the demo faces and the page runs the full match on it — detection, signature, comparison, ranked list — exactly as it would for your selfie.",
+      "title": "One clear selfie is all the engine needs",
+      "body": "The whole match runs on the photo you give it: detection finds the face, the signature encodes it, the comparison ranks it against the roster — the same steps, whoever the face belongs to.",
       "paras": [
-        "The demo faces are portraits the page draws itself, so nothing real is borrowed to show you the mechanism. Watching one run tells you two things before you commit: how long a match takes on your device, and what a ranked field actually looks like when it comes back. When you are ready, put your photo in its place and the same run becomes yours."
+        "That also makes the answer only as good as the input. A clear, front-facing shot with good light and no sunglasses gives the detector its best look — the photo tips below cover exactly what to avoid. Once the photo is in, the ranked field usually comes back in a few seconds."
       ]
     },
     {
@@ -64,7 +64,7 @@
     {
       "id": "your-turn",
       "title": "Run your own ranking",
-      "body": "The field is one photo away. Drop in your selfie — or borrow a demo face first — and read who your face most resembles."
+      "body": "The field is one photo away. Drop in your selfie and read who your face most resembles."
     }
   ],
   "faq": [

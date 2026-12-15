@@ -1,7 +1,7 @@
 "use client";
 
 // The celebrity-match tool, the home page's first screen. Everything a
-// visitor does happens here: choose a photo (or a demo face), watch the
+// visitor does happens here: choose a photo, watch the
 // named stages, read the ranked result, take the card, start over. The
 // whole job runs in this tab — no request carries the photo anywhere.
 
@@ -16,7 +16,6 @@ import {
   symmetryFromLandmarks,
   type Geom,
 } from "@/lib/celebrity/engine";
-import { DEMO_FACES, cachedDemoOutcome, drawDemoFace, rememberDemoOutcome } from "@/lib/celebrity/demo-faces";
 import { drawResultCard } from "@/lib/celebrity/result-card";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
@@ -121,7 +120,6 @@ export default function CelebrityMatchTool({
   const [phase, setPhase] = useState<Phase>("empty");
   const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
   const [photo, setPhoto] = useState<LoadedPhoto | null>(null);
-  const [demoId, setDemoId] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [cancelled, setCancelled] = useState(false);
   const [progress, setProgress] = useState({ fraction: 0, stage: "" });
@@ -135,7 +133,6 @@ export default function CelebrityMatchTool({
 
   const fileRef = useRef<HTMLInputElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
-  const selectRef = useRef<HTMLSelectElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLCanvasElement>(null);
   const billingRef = useRef<HTMLCanvasElement>(null);
@@ -209,8 +206,6 @@ export default function CelebrityMatchTool({
       URL.revokeObjectURL(url);
       pointsRef.current = null;
       setResult(null);
-      setDemoId("");
-      if (selectRef.current) selectRef.current.value = "";
       setErrorCode(null);
       setPhoto({ canvas, url: "" });
       setPhase("ready");
@@ -223,29 +218,7 @@ export default function CelebrityMatchTool({
     image.src = url;
   }, []);
 
-  const pickDemo = useCallback((id: string) => {
-    setCancelled(false);
-    setShareMsg("");
-    if (!id) {
-      setDemoId("");
-      setPhoto((current) => {
-        if (current && current.url === "") return null;
-        return current;
-      });
-      setPhase((p) => (p === "working" || p === "done" ? p : "empty"));
-      return;
-    }
-    startWarmup();
-    const canvas = drawDemoFace(id as Parameters<typeof drawDemoFace>[0]);
-    pointsRef.current = null;
-    setResult(null);
-    setErrorCode(null);
-    setPhoto({ canvas, url: "" });
-    setDemoId(id);
-    setPhase("ready");
-  }, []);
-
-  const runMatch = useCallback((shot: LoadedPhoto, demoKey?: string) => {
+  const runMatch = useCallback((shot: LoadedPhoto) => {
     setPhase("working");
     setReadouts({});
     setResult(null);
@@ -255,33 +228,6 @@ export default function CelebrityMatchTool({
     setCancelled(false);
     const token = createCancelToken();
     tokenRef.current = token;
-    // A demo face is deterministic: when the idle warm-up already computed its
-    // descriptor, the run finishes at once instead of re-running the detector.
-    const cached = demoKey ? cachedDemoOutcome(demoKey) : null;
-    if (cached) {
-      try {
-        const matches = rankFace(cached.descriptor, cached.geom);
-        if (!matches.length) throw new Error("no ranked matches");
-        pointsRef.current = cached.points;
-        setReadouts({ face: true, embed: true });
-        setProgress({ fraction: 1, stage: "rank" });
-        setResult({
-          matches,
-          reading: computeReading(shot.canvas, cached.points, cached.geom),
-          photo: shot,
-          geom: cached.geom,
-          symmetry: symmetryFromLandmarks(cached.points),
-        });
-        // Let the "working" frame state commit before the demo result lands,
-        // so the tool reports the run (task_start / task_complete) exactly
-        // like a real photo run instead of jumping idle → result in one batch.
-        window.setTimeout(() => { if (!token.cancelled) setPhase("done"); }, 0);
-      } catch {
-        setErrorCode("runtime");
-        setPhase("error");
-      }
-      return;
-    }
     const finish = async () => {
       try {
         setProgress({ fraction: 0.02, stage: "model" });
@@ -332,13 +278,13 @@ export default function CelebrityMatchTool({
     void finish();
   }, []);
 
-  // A probe or a fast visitor can choose a demo face or a file before React
-  // attaches (the controlled select would silently drop it): the run button
-  // reads the live controls too, so the input it shows is the input it uses.
+  // A probe or a fast visitor can choose a file before React attaches (the
+  // browser would silently drop it): the run button reads the live file
+  // input too, so the input it shows is the input it uses.
   const start = useCallback(() => {
     if (phase === "working") return;
     if (photo) {
-      runMatch(photo, demoId || undefined);
+      runMatch(photo);
       return;
     }
     const file = fileRef.current?.files?.[0];
@@ -359,8 +305,6 @@ export default function CelebrityMatchTool({
         const canvas = photoCanvas(image);
         URL.revokeObjectURL(url);
         const shot = { canvas, url: "" };
-        if (selectRef.current) selectRef.current.value = "";
-        setDemoId("");
         setErrorCode(null);
         setResult(null);
         setPhoto(shot);
@@ -374,18 +318,6 @@ export default function CelebrityMatchTool({
       image.src = url;
       return;
     }
-    const demo = selectRef.current?.value ?? "";
-    if (demo) {
-      const canvas = drawDemoFace(demo as Parameters<typeof drawDemoFace>[0]);
-      const shot = { canvas, url: "" };
-      pointsRef.current = null;
-      setResult(null);
-      setErrorCode(null);
-      setPhoto(shot);
-      setDemoId(demo);
-      runMatch(shot, demo);
-      return;
-    }
     dropRef.current?.focus?.();
     dropRef.current?.scrollIntoView({ block: "nearest" });
   }, [photo, phase, runMatch]);
@@ -393,8 +325,6 @@ export default function CelebrityMatchTool({
   // The same recovery on load: an input chosen before hydration still shows
   // as chosen and ready, instead of the page appearing to have dropped it.
   useEffect(() => {
-    const demo = selectRef.current?.value ?? "";
-    if (demo) pickDemo(demo);
     const file = fileRef.current?.files?.[0];
     if (file) acceptFile(file);
   }, []);
@@ -407,8 +337,7 @@ export default function CelebrityMatchTool({
   // own focus, which a mouse click leaves on the button. Keyboard focus is
   // marked :focus-visible, so plain tabbing through the page never starts a
   // run. The moment this component attaches, the run the visitor asked for
-  // actually starts (start reads the live select, so the demo face chosen in
-  // the server-rendered markup is what it uses).
+  // actually starts.
   const startRef = useRef(start);
   startRef.current = start;
   useEffect(() => {
@@ -432,11 +361,9 @@ export default function CelebrityMatchTool({
 
   // Warm the face pipeline, but only once the visitor actually uses the tool:
   // loading the ~8 MB of weights on page open (before any interaction) blew the
-  // page-weight budget. The first real action — a photo chosen or a demo
-  // picked — kicks it off: load the weights, compile the TF kernels on a tiny
-  // canvas (the first real run otherwise spends seconds in shader
-  // compilation), then precompute the deterministic demo faces so a demo run
-  // finishes without the detector at all.
+  // page-weight budget. The first real action — a photo chosen — kicks it
+  // off: load the weights and compile the TF kernels on a tiny canvas (the
+  // first real run otherwise spends seconds in shader compilation).
   const startWarmup = useCallback(() => {
     if (warmRef.current) return;
     warmRef.current = true;
@@ -453,14 +380,6 @@ export default function CelebrityMatchTool({
         .withFaceLandmarks()
         .withFaceDescriptors();
       if (token.cancelled) return;
-      for (const face of DEMO_FACES) {
-        if (token.cancelled) return;
-        const canvas = drawDemoFace(face.id);
-        const outcome = await analyzePhoto(faceapi, canvas, token);
-        if (outcome.kind === "ok") {
-          rememberDemoOutcome(face.id, { descriptor: outcome.descriptor, geom: outcome.geom, points: outcome.points ?? [] });
-        }
-      }
     })().catch(() => {});
   }, []);
 
@@ -484,7 +403,6 @@ export default function CelebrityMatchTool({
     pointsRef.current = null;
     setResult(null);
     setPhoto(null);
-    setDemoId("");
     setErrorCode(null);
     setReadouts({});
     setProgress({ fraction: 0, stage: "" });
@@ -715,34 +633,6 @@ export default function CelebrityMatchTool({
 
   const railPane = (
     <div className="ss-rail">
-      <div className="ss-rail-field">
-        <label className="ss-field-label" htmlFor="demo-face">{t.demoIntro}</label>
-        <select
-          ref={selectRef}
-          id="demo-face"
-          name="demo-face"
-          data-tool-input="demo-face"
-          className="ss-select"
-          // Uncontrolled with no defaultValue: React must not touch the value
-          // during hydration, so a choice made before React attaches survives
-          // and the live select is the source of truth.
-          onChange={(e) => pickDemo(e.target.value)}
-        >
-          <option value="">{t.demoNone}</option>
-          {DEMO_FACES.map((d) => (
-            <option key={d.id} value={d.id}>{fill(t.demoOption, { name: d.name })}</option>
-          ))}
-        </select>
-        {phase === "error" && (errorCode === "no_face" || errorCode === "multi_face") ? (
-          <button
-            type="button"
-            className="ss-secondary ss-try-demo"
-            onClick={() => selectRef.current?.focus()}
-          >
-            {t.tryDemo}
-          </button>
-        ) : null}
-      </div>
       <p className={join("ss-status", `is-${phase}`)} aria-live="polite">
         <strong>
           {phase === "working" ? t.statusWorking : phase === "done" ? t.statusDone : t.statusIdle}

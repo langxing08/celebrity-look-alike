@@ -202,7 +202,7 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 .ss-readouts li::before { content: "○"; font-size: 0.8em; }
 .ss-readouts li[data-done] { color: var(--ok); }
 .ss-readouts li[data-done]::before { content: "✓"; }
-.ss-cancel, .ss-replace, .ss-try-demo { justify-self: start; }
+.ss-cancel, .ss-replace { justify-self: start; }
 
 /* Errors and cancellation render next to the control that met them. */
 .ss-error {
@@ -218,7 +218,7 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 .ss-error p { margin: 0; font-size: 0.9375rem; }
 .ss-cancelled { margin: 0; color: var(--text-muted); font-size: 0.9375rem; }
 
-/* The rail: demo faces, the privacy status, the how. */
+/* The rail: the privacy status, the how. */
 .ss-rail { display: flex; flex-direction: column; gap: var(--space-s, 12px); }
 .ss-rail-field { display: flex; flex-direction: column; gap: 6px; }
 .ss-field-label { color: var(--accent-strong); font-weight: 700; font-size: 0.9375rem; }

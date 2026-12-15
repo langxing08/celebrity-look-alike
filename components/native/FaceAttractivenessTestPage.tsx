@@ -33,9 +33,9 @@ const content = raw as unknown as FaceAttractivenessContent;
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 
 // Code-drawn tables for the page's prose run: each one shows what its section
-// says, using only facts already in the tool's own labels and readouts — never
-// a fabricated result. The worked-example figures are real readings captured
-// from an actual demo-face run of this page's tool.
+// says, using only facts already in the tool's own labels and readouts. The
+// worked-example figures are illustrative values showing the panel's layout
+// for one hypothetical selfie, never a captured run.
 function ReadingsTable() {
   return (
     <div className="ss-scroll">
@@ -74,15 +74,15 @@ function ReadingsTable() {
   );
 }
 
-function AvaReadingsTable() {
+function WorkedExampleTable() {
   return (
     <div className="ss-scroll">
       <table>
-        <caption className="ss-small">Ava&apos;s readings from an actual run of the tool above</caption>
+        <caption className="ss-small">A worked reading for one hypothetical selfie — figures illustrative, not a measured run</caption>
         <thead>
           <tr>
             <th scope="col">Reading</th>
-            <th scope="col">Ava&apos;s reading</th>
+            <th scope="col">The worked example</th>
             <th scope="col">What it measures</th>
           </tr>
         </thead>
@@ -149,7 +149,7 @@ function FaqGlanceTable() {
 
 function sectionAside(id: string) {
   if (id === "reading-your-numbers") return <ReadingsTable />;
-  if (id === "worked-example") return <AvaReadingsTable />;
+  if (id === "worked-example") return <WorkedExampleTable />;
   return undefined;
 }
 

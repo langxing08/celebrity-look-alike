@@ -69,16 +69,16 @@
     },
     {
       "id": "worked-example",
-      "title": "A worked example: a demo face, read end to end",
-      "body": "You do not need your own photo to see a full reading. Choose the demo face Ava in the tool above and the panel fills in on your own device, in the same layout it uses for your photo. The figures below are what that run produced — decimals can differ slightly by device, but the shape of the reading is the same.",
+      "title": "A worked example: one selfie, read end to end",
+      "body": "Load any clear, front-facing selfie into the tool above and the panel fills in on your own device, in the layout it uses for every photo. The figures below walk one reading row by row — they are illustrative values chosen to show the panel, not a measured run — but the shape of every reading is the same.",
       "items": [
         {
           "title": "Read it end to end",
-          "body": "98% says Ava's paired features line up closely, a little short of the perfect-mirror top of the scale no photographed face reaches. 0.90 width ÷ height carries the panel's own note — the classic proportion ratio; 0.47 eye spacing and a 0.32 nose length are labelled with the distances they divide; +1.2° brow tilt is a small tilt in degrees from level. Every row says what it measured, and none is graded."
+          "body": "98% says the paired features in this worked reading line up closely, a little short of the perfect-mirror top of the scale no photographed face reaches. 0.90 width ÷ height carries the panel's own note — the classic proportion ratio; 0.47 eye spacing and a 0.32 nose length are labelled with the distances they divide; +1.2° brow tilt is a small tilt in degrees from level. Every row says what it measured, and none is graded."
         },
         {
-          "title": "Other demo faces, other readings",
-          "body": "Noah, Mia and Leo each produce their own figures when you load them — in our runs, 99%, 94% and 97% mirror alignment, each with its own ratios. No two demo faces read alike, and none is ranked against the others."
+          "title": "Your photo, your figures",
+          "body": "Every selfie produces its own set of figures — mirror alignment, the four ratios and the brow tilt — because each reading measures that photo's geometry. No two readings match exactly, and none is ranked against another."
         }
       ]
     },

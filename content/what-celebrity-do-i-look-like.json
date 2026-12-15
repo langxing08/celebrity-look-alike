@@ -12,7 +12,7 @@
       "body": "Ask \"what celebrity do I look like?\" and this page gives you one direct answer: upload a single selfie, and a few seconds later your celebrity matches appear, ranked, with a similarity percentage on each. Free, no sign-up, and the photo never leaves this tab.",
       "paras": [
         "The comparison is against a reference library of celebrity faces that ships with the page itself. Your selfie is measured on your device — the face is found, its features are turned into a face signature, a string of numbers rather than a picture — and that signature is scored against the library right here in your browser. Nothing is uploaded and nothing is stored; you can watch the match still run with your Wi-Fi switched off.",
-        "The engine is the same one our [celebrity look alike generator](/) runs; this page simply holds it to one question. You are not asked to pick categories or fill in a form: one photo in, one ranked celebrity answer out. And if you would rather see the mechanism before using your own face, borrow one of the demo faces — portraits the page draws itself — and the same match runs on it first."
+        "The engine is the same one our [celebrity look alike generator](/) runs; this page simply holds it to one question. You are not asked to pick categories or fill in a form: one photo in, one ranked celebrity answer out."
       ]
     },
     {
@@ -82,7 +82,7 @@
     {
       "id": "your-turn",
       "title": "Get your celebrity answer",
-      "body": "One clear selfie is all it takes. Choose your photo — or start with a demo face — and meet your celebrity match."
+      "body": "One clear selfie is all it takes. Choose your photo and meet your celebrity match."
     }
   ],
   "faq": [
@@ -95,8 +95,8 @@
       "answer": "No. The matches come from a reference library of celebrity photos used for comparison only. No celebrity is affiliated with, endorsing, or involved in this site."
     },
     {
-      "question": "Can I try it without uploading a photo of myself?",
-      "answer": "Yes. Pick one of the demo faces and the page runs the full match on it — the same engine, the same ranked answer — so you can see exactly what your own selfie will get before you use it."
+      "question": "Do I need to sign up or install anything?",
+      "answer": "No. The page loads the face engine alongside the tool, and the whole match runs in your browser — one clear selfie is the only input, and the photo never leaves your device."
     }
   ]
 }

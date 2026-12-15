@@ -31,10 +31,6 @@ const primary = {
   fileChosenOne: "1 photo chosen",
   fileTooLarge: "That file is over 10 MB. Pick a smaller one.",
   fileNotImage: "That file is not a photo. Pick a JPG or PNG.",
-  demoIntro: "No photo handy? Try a demo face",
-  demoAria: "Try the demo face {name}",
-  demoNone: "Choose a demo face (optional)",
-  demoOption: "{name} (demo face)",
   primaryNotReady: "Add a selfie first",
   primaryReady: "Find out who I look like",
   primaryWorking: "Matching…",
@@ -55,8 +51,8 @@ const primary = {
   workingLine: "Working on your photo now — everything stays on this device.",
 
   // Status strip
-  statusIdle: "Your photo stays yours.",
-  statusIdleLine: "The match runs in this tab: nothing is uploaded, stored or sent.",
+  statusIdle: "Your photo stays on your device.",
+  statusIdleLine: "Nothing is uploaded, stored or sent.",
   statusWorking: "Match in progress — nothing leaves this device.",
   statusDone: "Matched. Nothing left this device.",
   statusCancelled: "Cancelled — nothing was stored.",
@@ -67,9 +63,8 @@ const primary = {
   errorMultiFace: "That photo has more than one face",
   errorMultiFaceFix: "Crop to one person and try again — the tool never guesses between faces.",
   errorGeneric: "The match could not finish",
-  errorGenericFix: "Try again, or use one of the demo faces below.",
+  errorGenericFix: "Try again with a different photo.",
   retry: "Try another photo",
-  tryDemo: "Try a demo face instead",
 
   // Results
   resultsTitle: "Your closest celebrity twins",
@@ -127,8 +122,6 @@ const primary = {
   shareCopied: "Copied — paste it anywhere",
   shareUnsupported: "Your browser cannot share files — the card download works instead.",
   cardReady: "Result card built from your run",
-  cardSampleAlt: "Sample result card from a demo-face run, built by this site's own pipeline",
-  cardSampleCredit: "Drawn by this site's own pipeline from the demo face Ava — a synthetic portrait, not a real person.",
   challengeIntro: "Post your score without the photo",
   challengeCopy: "Copy challenge link",
   challengeCopied: "Challenge link copied",
