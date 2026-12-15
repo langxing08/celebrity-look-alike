@@ -1,0 +1,16 @@
+{
+  "name": "Celebrity Look Alike",
+  "short_name": "Celebrity Look Alike",
+  "description": "Free celebrity look alike finder: upload a selfie, get your closest celebrity matches in seconds. Runs in your browser — your photo never leaves your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#12241e",
+  "theme_color": "#12241e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
