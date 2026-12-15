@@ -72,7 +72,17 @@
     {
       "id": "different-ranking",
       "title": "Why everyone gets a different ranked list",
-      "body": "Two things move the ranking from run to run. The first is you: the signature is read from the photo you give it, so lighting, angle, expression and even a haircut change the numbers. A different selfie can put a different celebrity on top — both answers are real measurements, not a mistake. The second is the reference library: the generator can only name celebrities it actually compares against, so your top match says who in the library your face sits closest to, not who you are related to. Treat the result as a fun answer to share, not a facial analysis."
+      "body": "Two things move the ranking from run to run.",
+      "items": [
+        {
+          "title": "The first is you",
+          "body": "The signature is read from the photo you give it, so lighting, angle, expression and even a haircut change the numbers. A different selfie can put a different celebrity on top — both answers are real measurements, not a mistake."
+        },
+        {
+          "title": "The second is the reference library",
+          "body": "The generator can only name celebrities it actually compares against, so your top match says who in the library your face sits closest to, not who you are related to. Treat the result as a fun answer to share, not a facial analysis."
+        }
+      ]
     },
     {
       "id": "photo-local",

@@ -207,6 +207,7 @@ export default function FaceAttractivenessTestPage() {
 
         {content.closing ? (
           <Closing
+            id="try-it"
             title={content.closing.title}
             line={content.closing.body}
             action={

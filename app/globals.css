@@ -119,10 +119,12 @@ a:hover { color: var(--accent); }
 
 /* ---------- The first screen (the approved comp) ---------- */
 
-/* One measure for reading text across the site: the same 880px the headings and
-   leads use (post-launch check: 1440 saw paragraphs at 80ch≈855 and leads at
-   880; one token, no per-page widths). */
-:root { --ss-measure: var(--ss-lead); }
+/* One measure for reading text across the site. `ch` scales with the font
+   size: at the 18px body face 80ch was 880px and lines ran 95-108 characters,
+   so the token is 66ch (about 725px at 18px, 605px at 15px) which holds every
+   governed block in the 45-90 characters a line the reading-rhythm checks ask
+   for; headings and leads keep their own width; one token, no per-page widths. */
+:root { --ss-measure: 66ch; }
 main h1, .ss-hero-head h1 { max-width: var(--ss-lead); }
 .ss-hero-intro { max-width: var(--ss-measure); }
 
