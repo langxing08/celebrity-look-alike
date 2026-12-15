@@ -58,7 +58,9 @@
       ]
     }
   ],
+  "updated": "15 December 2026",
   "schema": {
+    "dateModified": "2026-12-15",
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Contact Celebrity Look Alike",

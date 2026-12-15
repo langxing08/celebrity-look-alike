@@ -33,8 +33,8 @@ export default function WhatCelebrityDoILookLikePage() {
 
   // "your-turn" is not a reading section: it closes the page after the FAQ
   // with the tool's own verb and a link back to the tool at #start.
-  const closing = content.sections.find((section) => section.id === "after-your-result");
-  const sections = content.sections.filter((section) => section.id !== "after-your-result");
+  const closing = content.sections.find((section) => section.id === "your-turn");
+  const sections = content.sections.filter((section) => section.id !== "your-turn");
 
   return (
     <>

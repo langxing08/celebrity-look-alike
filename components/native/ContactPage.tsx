@@ -20,6 +20,7 @@ type ContactSection = {
 type ContactContent = {
   h1: string;
   heroText?: string;
+  updated?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections: ContactSection[];
 };
@@ -58,6 +59,12 @@ export default function ContactPage() {
                   ) : null}
                 </section>
               ))}
+              {content.updated ? (
+                <p className="ss-updated">
+                  Last updated:{" "}
+                  <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+                </p>
+              ) : null}
             </div>
             <aside className="contact-form-col" aria-labelledby="contact-form-title">
               <ContactForm t={t} path="/contact/" />
