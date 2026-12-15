@@ -1,0 +1,125 @@
+{
+  "title": "Face Attractiveness Test — What It Can and Cannot Tell You",
+  "description": "An honest look at face attractiveness tests: what symmetry and proportion can measure, what they can't, and how our free in-browser test works with no upload.",
+  "h1": "Face Attractiveness Test: What Symmetry and Proportion Can Honestly Tell You",
+  "heroText": "This page will not tell you how attractive you are — no tool honestly can. What it does tell you is what your face's symmetry and proportion actually measure. The site does not score faces, and nothing here is medical or cosmetic advice: the measurement is entertainment framing, full stop.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "run-the-test",
+      "title": "Run the face attractiveness test",
+      "body": "The tool at the top of this page is the site's own in-browser engine, set up for one job: drop in a photo and it reads your facial geometry — the symmetry and proportion readings this page explains. It is the same engine the [homepage celebrity look alike matcher](/) runs, where these readings are computed as part of its matching; here the page hands the readings to you directly. What you get is a measurement readout, not a verdict on how good you look. First-time readers usually need a few seconds to take the panel in: one large symmetry figure sits at the top, and beneath it a short list of ratios, each labelled with the distance it measured. Nothing there is a grade — every figure arrives with a plain-words note saying what it measures, and the panel closes the way this page does, by pointing you to how to read the numbers rather than telling you what they mean."
+    },
+    {
+      "id": "what-it-measures",
+      "title": "What the symmetry measurement actually reads",
+      "body": "In plain words, the engine works through your photo in steps, entirely on your own device:",
+      "items": [
+        {
+          "title": "It finds your face and its landmarks",
+          "body": "Face detection locates the face in the frame, then facial landmark detection places points on your features — the corners of your eyes and mouth, the edges of your face, and so on."
+        },
+        {
+          "title": "It compares left and right",
+          "body": "From those landmarks it checks how closely the left side of your face mirrors the right — the alignment of paired features across the face's centre line."
+        },
+        {
+          "title": "It reads spacing and proportion",
+          "body": "It measures the spacing between your eyes and around your mouth, and computes proportion ratios — how the sizes and distances between your features relate to each other."
+        },
+        {
+          "title": "It hands you the readings, uninterpreted",
+          "body": "The readout is the raw geometry: a symmetry figure and a set of proportion ratios from one photo. The tool stops there on purpose — the sections below cover what those numbers can and cannot be used for."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-numbers",
+      "title": "How to read your symmetry and proportion numbers",
+      "body": "The readings describe geometry in one photo, nothing else. Read them with this in mind and they say something honest; read them as grades and they say nothing at all.",
+      "items": [
+        {
+          "title": "What the symmetry figure means",
+          "body": "Symmetry is shown as a percentage describing how closely your paired landmarks line up across the centre line — a perfect mirror image would sit at the top of the scale. Real photographed faces never get there: tiny differences between the two sides of a face are the norm, not a defect, so a figure somewhat short of perfect is what an ordinary face looks like in a measurement."
+        },
+        {
+          "title": "What \"asymmetric\" actually means here",
+          "body": "If one eyebrow sits slightly higher, or one eye reads a little larger, the tool reports exactly that: a geometric difference between the two sides of one photo. It is not a diagnosis, a flaw, or a name for anything wrong. Most people have a preferred side in photos precisely because faces are like this, and the people who know you have long stopped noticing."
+        },
+        {
+          "title": "There is no passing score",
+          "body": "The tool sets no threshold that a face passes or fails, and no ideal proportion your ratios are measured against. The symmetry figure and the proportion ratios are measurements, like a height and a wingspan: two faces with different numbers are not ranked by them, and neither number carries a hidden meaning about anyone's looks."
+        },
+        {
+          "title": "Photo quality moves the numbers",
+          "body": "The reading is only as good as the photo. A tilted head turns one side away from the camera, so it lands closer to the frame's edge and reads smaller; heavy shadow shifts where the landmark edges fall; a big smile drags one mouth corner further than the other; a blurry or low-resolution photo makes the landmark points less precise. A low symmetry figure often describes the photo, not the face — retake the shot straight-on, evenly lit, with a neutral expression, before you read anything into a number."
+        },
+        {
+          "title": "One photo, one reading — and no comparison between people",
+          "body": "A reading is a snapshot: the same face photographed twice under different light, from a different angle, or with a different expression will produce two different figures. And because the number measures one photo's geometry rather than a person, it cannot be compared between people — a higher symmetry figure does not make one visitor's face better than another's, in any sense."
+        }
+      ]
+    },
+    {
+      "id": "demo-readouts",
+      "title": "What a readout looks like on the demo faces",
+      "body": "You do not need your own photo to see what a reading looks like. The tool at the top of this page carries the same demo faces as the homepage — Ava, Noah, Mia, and Leo — and choosing one runs the full measurement on that face, right here, on your own device. The panel appears in the same layout it uses for your own photo: a large symmetry figure with its bar across the top, then the proportion ratios underneath, each labelled in plain words with a short note saying what that ratio describes, such as the spacing of the eyes or the length of the nose. Every demo face gets its own reading — one figure and one set of ratios per photo — and none is graded or ranked against the others. We will not quote the demo faces' numbers here, because copying a readout into text is not the same as running it: load a demo face and see your own figures live in the panel. And because a reading describes one photo's conditions, the same demo face under different demo lighting or from a different demo angle would produce a somewhat different figure and slightly different ratios — exactly what the section above says about your own photos."
+    },
+    {
+      "id": "what-it-cannot-tell",
+      "title": "What it cannot tell you",
+      "body": "Symmetry and proportion are far from the whole of attractiveness. Expression, style, and character — the things people actually respond to in a face — are not in the numbers, and no score from any test predicts how anyone actually looks to others. A reading that your left and right sides are well aligned tells you one geometric fact about one photo. That is all it ever tells you.",
+      "items": [
+        {
+          "title": "It is not a beauty verdict",
+          "body": "The tool measures geometry; it does not judge looks. Attractiveness as people experience it lives in expression, movement, grooming, voice, and familiarity — none of which a still photo's landmark points can see, and none of which any symmetry percentage captures."
+        },
+        {
+          "title": "It is one photo, not you",
+          "body": "Angle, lighting, and expression all move the readings, as the section above describes. A single snapshot under one set of conditions is not a stable property of a face, and no conclusion about you should rest on it."
+        },
+        {
+          "title": "It does not compare people",
+          "body": "Two visitors' readings cannot be ranked against each other, and neither can yours against a celebrity's. Each reading describes one photo's geometry on its own terms, which is exactly why this page hands you a measurement instead of a score."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Zero-upload by design: how your photo stays local on this page",
+      "body": "The measurement runs entirely inside your browser tab: the photo is processed in memory on your device and is never sent to any server. There is no upload step to skip or opt out of — the engine cannot reach the network with your image, because nothing in the page is built to send it. Close the tab and nothing remains. The [privacy policy](/privacy/) describes this zero-upload promise in detail."
+    },
+    {
+      "id": "related-tests",
+      "title": "If you're after a different answer",
+      "body": "This page answers the symmetry and proportion question. If your question is different, the site runs the same engine preset for those too: the [face similarity test](/face-similarity-test/) returns a similarity percentage against celebrity faces, and the [what celebrity do I look like](/what-celebrity-do-i-look-like/) page is the celebrity matcher variant that names your look alike."
+    },
+    {
+      "id": "try-it",
+      "title": "Run your symmetry reading now",
+      "body": "Choose a photo in the tool at the top of the page and your symmetry figure and proportion ratios appear in seconds, computed on your own device. A first-time reader should expect a short wait while the engine finds the face and places its landmark points, then a panel with the symmetry figure on top and the labelled ratios below it — nothing to interpret beyond what each label says. If any ratio surprises you, retake the photo straight-on and evenly lit first, because the reading follows the photo. If you would rather not upload anything at all, pick one of the demo faces and watch the same panel fill in. Read the result the way this page suggests: as a description of one photo's geometry, taken for fun — and nothing more."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will I get an attractiveness score?",
+      "answer": "No. The site does not score faces — the tool produces geometric readings, as the sections above describe, never a number for how attractive you are."
+    },
+    {
+      "question": "Is the test free, and do I need an account?",
+      "answer": "It's free and there is no account — open the page, drop in a photo, and the reading appears in seconds."
+    },
+    {
+      "question": "Should I take the results seriously?",
+      "answer": "No — results are for fun only. The honest position at the top of this page is the whole story, and nothing here is medical or cosmetic advice."
+    },
+    {
+      "question": "Why did my numbers change between two photos?",
+      "answer": "Because the readings describe the photo, not a fixed property of your face. Angle, lighting, expression, and photo sharpness all move the landmark points, so two shots of the same face can produce two different figures — neither one is truer about you."
+    },
+    {
+      "question": "Can I compare my symmetry figure with a friend's?",
+      "answer": "It wouldn't mean anything. Each reading measures one photo's geometry on its own, so the figures aren't comparable between people — a higher number isn't a better face, it's just a different measurement of a different photo."
+    }
+  ]
+}
