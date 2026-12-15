@@ -120,13 +120,17 @@ a:hover { color: var(--accent); }
 /* ---------- The first screen (the approved comp) ---------- */
 
 /* One measure for reading text across the site. `ch` scales with the font
-   size: at the 18px body face 80ch was 880px and lines ran 95-108 characters,
-   so the token is 66ch (about 725px at 18px, 605px at 15px) which holds every
-   governed block in the 45-90 characters a line the reading-rhythm checks ask
-   for; headings and leads keep their own width; one token, no per-page widths. */
-:root { --ss-measure: 66ch; }
+   size: at the 18px body face 66ch was 726px and lines ran 92 characters, and
+   at the 22.5px lead face the same token ran wider, so the token is bounded in
+   px — min(60ch, 41.25rem) — and holds prose, leads and section headings on
+   ONE column (about 660px at 1440), every governed block inside the 45-90
+   characters a line the reading-rhythm checks ask for; one token, no
+   per-page widths. */
+:root { --ss-measure: min(60ch, 41.25rem); }
 main h1, .ss-hero-head h1 { max-width: var(--ss-lead); }
 .ss-hero-intro { max-width: var(--ss-measure); }
+main h2, main h3 { max-inline-size: var(--ss-measure); }
+main .ss-lead { max-inline-size: var(--ss-measure); }
 
 /* The stage card: one cinema-green card with a gold-edged upload. */
 .ss-tool-match.ss-tool {
