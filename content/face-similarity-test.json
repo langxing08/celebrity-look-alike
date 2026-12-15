@@ -4,11 +4,12 @@
   "h1": "Face Similarity Test",
   "heroText": "Upload one photo, get a similarity percentage against celebrity faces — free, no account, entirely in your browser.",
   "ctas": [],
+  "updated": "13 December 2026",
   "sections": [
     {
       "id": "the-test",
       "title": "Take the face similarity test",
-      "body": "This page runs the same in-browser engine as the homepage's celebrity look alike tool, set up for one job: drop in a single photo, and the face similarity test returns a similarity percentage against celebrity reference faces. There is nothing new to learn and no second upload slot — use the tool above, and your result appears in seconds."
+      "body": "This page runs the same in-browser engine as the homepage's celebrity look alike tool, set up for one job: drop in a single photo, and the face similarity test returns a similarity percentage against celebrity reference faces. There is nothing new to learn and no second upload slot — your result appears in seconds."
     },
     {
       "id": "what-it-measures",
@@ -47,7 +48,25 @@
     {
       "id": "try-it",
       "title": "Ready to run it?",
-      "body": "Scroll up and drop your photo into the tool above to run your face similarity test. If you landed here from search, the [homepage celebrity look alike tool](/) is the site's main entry point — same engine, one click away. And if your question is the broader one — which celebrity you resemble overall — the [what celebrity do I look like](/what-celebrity-do-i-look-like/) page runs the same engine preset for exactly that, and the [who do I look like](/who-do-i-look-like/) page answers the plainest form of the question with the full ranked field. And if your question is the other one — what your face's symmetry and proportions say on their own, beyond who you resemble — the [face attractiveness test](/face-attractiveness-test/) runs the same engine as a reading, not a ranking."
+      "body": "Scroll up and drop your photo into the tool above to run your face similarity test.",
+      "items": [
+        {
+          "title": "Coming from search?",
+          "body": "The [homepage celebrity look alike tool](/) is the site's main entry point — same engine, one click away."
+        },
+        {
+          "title": "Which celebrity do you resemble overall?",
+          "body": "The [what celebrity do I look like](/what-celebrity-do-i-look-like/) page runs the same engine preset for exactly that."
+        },
+        {
+          "title": "The plainest form of the question",
+          "body": "The [who do I look like](/who-do-i-look-like/) page answers it with the full ranked field."
+        },
+        {
+          "title": "Symmetry and proportions on their own",
+          "body": "The [face attractiveness test](/face-attractiveness-test/) runs the same engine as a reading, not a ranking."
+        }
+      ]
     }
   ],
   "faq": [

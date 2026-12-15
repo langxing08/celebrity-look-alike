@@ -165,6 +165,39 @@ function MatchMeaningTable() {
   );
 }
 
+function FaqGlanceTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">The question in brief</th>
+            <th scope="col">The answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Where does your photo go?</td>
+            <td>Nowhere — the match runs in your browser, on your own device</td>
+          </tr>
+          <tr>
+            <td>Do you need an account?</td>
+            <td>No account, no sign-up — drop a photo and run</td>
+          </tr>
+          <tr>
+            <td>What does the similarity % mean?</td>
+            <td>An entertainment read — a conversation starter, not a verdict or a scientific measure</td>
+          </tr>
+          <tr>
+            <td>What do you get?</td>
+            <td>Ranked celebrity matches, each with a similarity percentage</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function sectionAside(id: string) {
   if (id === "who-do-i-look-like") return <MatchPipelineFigure />;
   if (id === "reading-your-score") return <ScoreReadsTable />;
@@ -234,7 +267,7 @@ export default function HomePage() {
         ))}
 
         {faqSection ? (
-          <Section id="faq" title={faqSection.title} lead={faqSection.body}>
+          <Section id="faq" title={faqSection.title} lead={faqSection.body} aside={<FaqGlanceTable />}>
             <Faq items={content.faq} />
             {content.updated ? (
               <p className="ss-updated">

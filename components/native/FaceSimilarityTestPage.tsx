@@ -21,11 +21,187 @@ type FaceSimilarityContent = {
   heroText: string;
   sections: SectionRow[];
   faq: { question: string; answer: string }[];
+  updated?: string;
 };
 
 const content = raw as unknown as FaceSimilarityContent;
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+
+// Code-drawn visuals for the page's prose run: each one shows what its section
+// says, using only facts already in the approved copy — never a fabricated result.
+
+function TestFlowFigure() {
+  const steps = [
+    "Drop in one photo",
+    "Face detection finds your face",
+    "Feature detection reads shape and spacing",
+    "Compared with each reference face",
+    "A similarity percentage per match",
+  ];
+  const boxH = 34;
+  const gap = 20;
+  const top = 8;
+  const height = top + steps.length * boxH + (steps.length - 1) * gap;
+  return (
+    <svg
+      role="img"
+      aria-label="The face similarity test in five steps: drop in one photo; face detection finds your face; feature detection reads the shape and spacing of your features; the readings are compared with each celebrity reference face; you get a similarity percentage per match."
+      viewBox={`0 0 320 ${height}`}
+      style={{ width: "100%", height: "auto", color: "inherit" }}
+    >
+      {steps.map((step, i) => {
+        const y = top + i * (boxH + gap);
+        return (
+          <g key={step}>
+            <rect x={6} y={y} width={308} height={boxH} rx={8} fill="none" stroke="currentColor" strokeWidth={1.5} />
+            <text x={160} y={y + 22} textAnchor="middle" fontSize={14} fill="currentColor">
+              {step}
+            </text>
+            {i < steps.length - 1 ? (
+              <g fill="currentColor" stroke="none">
+                <rect x={159} y={y + boxH} width={2} height={gap - 8} />
+                <polygon points={`154,${y + boxH + gap - 6} 166,${y + boxH + gap - 6} 160,${y + boxH + gap}`} />
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function EngineStepsTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Engine step</th>
+            <th scope="col">What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Face detection</td>
+            <td>Finds the face in your photo</td>
+          </tr>
+          <tr>
+            <td>Feature detection</td>
+            <td>Reads the shape and spacing of your features</td>
+          </tr>
+          <tr>
+            <td>Comparison</td>
+            <td>Turns the closeness to each celebrity reference face into one reading</td>
+          </tr>
+          <tr>
+            <td>The similarity percentage</td>
+            <td>How near your features sit to theirs</td>
+          </tr>
+          <tr>
+            <td>Where it runs</td>
+            <td>On your own device, inside your browser tab</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PhotoPrivacyTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">This test</th>
+            <th scope="col">Upload-based finders</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Processed in memory, on your own device</td>
+            <td>Your photo is uploaded to their servers</td>
+          </tr>
+          <tr>
+            <td>Never sent to any server</td>
+            <td>A server copy exists while it is processed</td>
+          </tr>
+          <tr>
+            <td>Nothing is stored once you close the tab</td>
+            <td>Deletion depends on the service</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function ResultReadsTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Your result contains</th>
+            <th scope="col">What it is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A list of top celebrity matches</td>
+            <td>Ranked, closest first</td>
+          </tr>
+          <tr>
+            <td>A similarity percentage on every match</td>
+            <td>The tool&apos;s own output, nothing added</td>
+          </tr>
+          <tr>
+            <td>A shareable result card</td>
+            <td>Rendered for every match — save it or share it to your feed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function FaqGlanceTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">The question in brief</th>
+            <th scope="col">The answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>What is a face similarity test?</td>
+            <td>Your features compared against celebrity reference faces, answered with a similarity percentage per one</td>
+          </tr>
+          <tr>
+            <td>Is the percentage scientific?</td>
+            <td>No — a fun estimate for entertainment, a conversation starter, not a verdict</td>
+          </tr>
+          <tr>
+            <td>What happens to your photo?</td>
+            <td>Nothing leaves your device</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function sectionAside(id: string) {
+  if (id === "the-test") return <TestFlowFigure />;
+  if (id === "what-it-measures") return <EngineStepsTable />;
+  if (id === "privacy") return <PhotoPrivacyTable />;
+  if (id === "your-result") return <ResultReadsTable />;
+  return undefined;
+}
 
 export default function FaceSimilarityTestPage() {
   const t = uiStringsFor(siteConfig.language);
@@ -40,7 +216,7 @@ export default function FaceSimilarityTestPage() {
         </HeroTool>
 
         {content.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={sectionAside(section.id)}>
             {section.items?.length
               ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
               : null}
@@ -48,8 +224,14 @@ export default function FaceSimilarityTestPage() {
         ))}
 
         {content.faq.length ? (
-          <Section id="faq" title="Common questions">
+          <Section id="faq" title="Common questions" aside={<FaqGlanceTable />}>
             <Faq items={content.faq} />
+            {content.updated ? (
+              <p className="ss-updated">
+                Last updated:{" "}
+                <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+              </p>
+            ) : null}
           </Section>
         ) : null}
 

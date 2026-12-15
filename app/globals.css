@@ -119,8 +119,12 @@ a:hover { color: var(--accent); }
 
 /* ---------- The first screen (the approved comp) ---------- */
 
-.ss-hero-head h1 { max-width: 26ch; }
-.ss-hero-intro { max-width: 64ch; }
+/* One measure for reading text across the site: the same 880px the headings and
+   leads use (post-launch check: 1440 saw paragraphs at 80ch≈855 and leads at
+   880; one token, no per-page widths). */
+:root { --ss-measure: var(--ss-lead); }
+main h1, .ss-hero-head h1 { max-width: var(--ss-lead); }
+.ss-hero-intro { max-width: var(--ss-measure); }
 
 /* The stage card: one cinema-green card with a gold-edged upload. */
 .ss-tool-match.ss-tool {
@@ -541,7 +545,7 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 
 /* ---------- Document pages ---------- */
 
-.doc-lead { max-inline-size: 60ch; }
+.doc-lead { max-inline-size: var(--ss-measure); text-wrap: balance; }
 
 /* ---------- Motion ---------- */
 
@@ -640,7 +644,15 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 
 /* Reading measures: a paragraph or list line never runs past a comfortable
    column, whatever its container's width. */
-main p, main li { max-inline-size: 66ch; }
+main p, main li { max-inline-size: var(--ss-measure); }
+.ss-lead { text-wrap: balance; }
+
+/* One spacing rhythm across every page: a section sits one --ss-section below
+   the previous one; the hero and the section after it use the same token, and
+   the hero tool adds no margin of its own (post-launch check: 1440 saw a 426px
+   gap above the first section after the hero against a 72px median). */
+main > .ss-hero + .ss-section { padding-block-start: 0; }
+.ss-hero > .ss-hero-tool { margin-block-end: 0; }
 .ss-updated { margin-block-start: var(--space-s, 12px); color: var(--text-muted); font-size: 0.875rem; }
 
 /* FAQ separates by space, not hairlines (the kit's default draws borders). */
