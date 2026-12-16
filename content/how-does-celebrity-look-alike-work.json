@@ -1,0 +1,96 @@
+{
+  "title": "How Does a Celebrity Look Alike Work? Face Match Explained",
+  "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your browser.",
+  "h1": "How Does a Celebrity Look Alike Tool Work?",
+  "heroText": "Every celebrity lookalike tool runs the same basic job: it turns your face into numbers, compares those numbers with a celebrity's, and shows you the closest match. This page walks through exactly what happens when you run the [free celebrity lookalike generator](/celebrity-look-alike-generator/) — and why the whole thing happens inside your browser, never on a server.",
+  "ctas": [
+    {
+      "label": "Try the generator",
+      "href": "/celebrity-look-alike-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-steps",
+      "title": "The four steps, from photo to result",
+      "body": "When you upload a selfie, the tool runs a short pipeline. Every step happens in your browser — there is no upload to a server and no waiting in a queue.",
+      "items": [
+        {
+          "title": "1. Upload",
+          "body": "You pick or snap a photo. It loads straight into the page's memory on your device; nothing is transmitted anywhere."
+        },
+        {
+          "title": "2. Local face detection",
+          "body": "A face detection model runs in your browser, finds the face in the photo and checks it is usable — visible, reasonably frontal, one face."
+        },
+        {
+          "title": "3. Local comparison",
+          "body": "The tool measures your face and compares those measurements against a pre-built library of celebrity reference profiles, all locally on your device."
+        },
+        {
+          "title": "4. Result",
+          "body": "The closest celebrity profiles become your matches, shown as a result card you can save or share."
+        }
+      ]
+    },
+    {
+      "id": "how-detection-works",
+      "title": "How your face gets measured",
+      "body": "Face detection is the model finding the face; measurement is what it does next. Once the face is located, the model places landmarks on it — the corners of the eyes, the nose bridge, the jawline — and from those landmarks computes a face descriptor: a long string of numbers (128 dimensions) that summarizes the geometry of your face. Two faces that look alike produce descriptors that sit close together in that numeric space. All of this — detection, landmarks, descriptor — is computed on your device, with no round-trip to a server, which is why a match takes seconds rather than an upload-and-wait."
+    },
+    {
+      "id": "how-matching-works",
+      "title": "How your measurements are matched to celebrities",
+      "body": "Celebrity faces are prepared the same way ahead of time: each reference photo becomes a pre-computed celebrity descriptor in the tool's library. Matching is then a distance calculation. The tool measures how far your face descriptor sits from each celebrity descriptor — the smaller the distance, the more alike the two faces — and ranks the library by that distance. The profiles at the top of that ranking are the matches you see. Because the library is bundled with the page, this comparison never leaves your browser either."
+    },
+    {
+      "id": "reading-the-score",
+      "title": "What the similarity score means",
+      "body": "The score you see with each match is a closeness measure: how near your face descriptor sits to that celebrity's descriptor in the numeric space the model uses. That is all it is. It is not a beauty rating, not a percentage of how much of your face matches, and not an accuracy figure — no tool can honestly produce one of those, and this one doesn't claim to. A high score means the two faces measure closely by this method; a lower one means the model sees more distance. Read it as a fun comparison, and the higher-ranked match as the model's best guess among the profiles it knows."
+    },
+    {
+      "id": "photo-quality",
+      "title": "Why lighting, angle and photo quality change results",
+      "body": "Because everything starts with detection, the quality of your photo decides how clean the landmarks — and therefore the descriptor — will be. This is the same guidance the generator shows next to the upload area:",
+      "items": [
+        {
+          "title": "Face the camera",
+          "body": "A frontal photo gives the model its landmarks in their most reliable positions. Sharp angles distort the geometry the descriptor is built from."
+        },
+        {
+          "title": "Light your face evenly",
+          "body": "Strong shadow across the face can hide features and shift landmark positions. Soft, even light — near a window, or outdoors in shade — works best."
+        },
+        {
+          "title": "Keep it clear and unobstructed",
+          "body": "A sharp photo with no sunglasses, heavy hair coverage or other faces in frame lets the detector lock onto one face cleanly."
+        },
+        {
+          "title": "Try more than one photo",
+          "body": "Different photos of the same face can produce slightly different descriptors. If your first match feels off, retry with another well-lit frontal shot."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Why your photo never leaves your browser",
+      "body": "Everything described above — detection, measurement, comparison, result — runs in memory on your own device. Your photo is never uploaded, nothing is stored, and no server ever sees it. This is not a promise bolted on top of a server pipeline; it is how the tool is built, and it is audited with a zero-upload network check before every release to confirm the page makes no photo traffic at all. The full detail is in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "limits",
+      "title": "Honest limits — and how to get a better match",
+      "body": "This is entertainment-grade matching: a fun answer to the question the [what celebrity do I look like](/what-celebrity-do-i-look-like/) tool is built for, not a scientific assessment of your face. A few things worth knowing: the reference library has grown over time, so a match is only as good as the celebrities it can compare against; results can vary between photos of the same person, for the photo-quality reasons above; and no tool in this category can honestly quote an accuracy rate — including this one. The practical upside is that a better photo reliably gives a cleaner match. When you're ready, head to the [celebrity lookalike generator](/celebrity-look-alike-generator/) and try it with your best-lit frontal selfie."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything for the face match to run?",
+      "answer": "No. The detection model and celebrity library load with the page, so the match runs in a normal browser on desktop or mobile with nothing to install."
+    },
+    {
+      "question": "Does the tool work offline once the page has loaded?",
+      "answer": "Yes — since detection and comparison both run on your device and the celebrity library is bundled with the page, the match itself needs no further network connection."
+    }
+  ]
+}

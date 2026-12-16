@@ -209,6 +209,17 @@
       "navLabel": "Look Alike Generator",
       "lastModified": "2026-12-14",
       "canonical": "/celebrity-look-alike-generator/"
+    },
+    {
+      "path": "/how-does-celebrity-look-alike-work/",
+      "contentKey": "how-does-celebrity-look-alike-work",
+      "role": "guide",
+      "title": "How Does a Celebrity Look Alike Work? Face Match Explained",
+      "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your browser.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-16",
+      "canonical": "/how-does-celebrity-look-alike-work/"
     }
   ],
   "nav": [
@@ -231,6 +242,10 @@
     {
       "label": "Look Alike Generator",
       "href": "/celebrity-look-alike-generator/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/how-does-celebrity-look-alike-work/"
     }
   ],
   "navGroups": [],
@@ -1042,6 +1057,10 @@
         {
           "label": "Who Do I Look Like",
           "href": "/who-do-i-look-like/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-does-celebrity-look-alike-work/"
         }
       ]
     },

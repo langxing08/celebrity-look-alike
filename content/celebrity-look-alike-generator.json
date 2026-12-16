@@ -92,7 +92,7 @@
     {
       "id": "homepage-matcher",
       "title": "How this generator relates to the homepage matcher",
-      "body": "This page runs the same in-browser engine as the homepage's celebrity look alike tool, set up for one job: one photo in, ranked matches with percentages out. Other pages point the same engine at other questions: the [face similarity test](/face-similarity-test/) compares your face against one specific photo instead of the whole celebrity library, and the [face attractiveness test](/face-attractiveness-test/) rates the photo you give it. If you arrived on a different phrasing of the question, [what celebrity do I look like?](/what-celebrity-do-i-look-like/) and [who do I look like](/who-do-i-look-like/) run the same ranked match under those names."
+      "body": "This page runs the same in-browser engine as the homepage's celebrity look alike tool, set up for one job: one photo in, ranked matches with percentages out. Other pages point the same engine at other questions: the [face similarity test](/face-similarity-test/) compares your face against one specific photo instead of the whole celebrity library, and the [face attractiveness test](/face-attractiveness-test/) rates the photo you give it. If you arrived on a different phrasing of the question, [what celebrity do I look like?](/what-celebrity-do-i-look-like/) and [who do I look like](/who-do-i-look-like/) run the same ranked match under those names. And if you want the method behind the answer before you hand over a selfie, [how does a celebrity look alike tool work](/how-does-celebrity-look-alike-work/) explains the whole pipeline — detection, feature measurement, matching and scoring — step by step."
     },
     {
       "id": "your-turn",

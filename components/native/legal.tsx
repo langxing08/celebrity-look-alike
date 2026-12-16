@@ -4,7 +4,7 @@
 // top — so one function carries that shape and each page stays its own
 // component. Copy comes whole from content/*.json; links inside bodies are
 // rendered by the kit's inline().
-import { Points, Section, inline } from "@/components/Layout";
+import { Faq, Points, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 
@@ -20,6 +20,7 @@ export type LegalContent = {
   heroText?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections: LegalSection[];
+  faq?: { question: string; answer: string }[];
 };
 
 function paragraphs(body: string | undefined) {
@@ -59,6 +60,13 @@ export function LegalPage({ content, route }: { content: LegalContent; route: st
             </Section>
           ))}
         </article>
+        {content.faq?.length ? (
+          <Section id="common-questions" title="Common questions">
+            <Faq
+              items={content.faq.map((item) => ({ key: item.question, question: item.question, answer: item.answer }))}
+            />
+          </Section>
+        ) : null}
       </main>
       <SiteFooter config={siteConfig} />
     </>
