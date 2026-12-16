@@ -65,7 +65,9 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-b6091418-915-celebrity-look.shipsite-preview.dev"
+# No owner domain yet: production's workers.dev address is the site's public
+# address (NEXT_PUBLIC_SITE_URL) until one is chosen and serving.
+NEXT_PUBLIC_SITE_URL = "https://celebrity-look-alike.dennis-donght.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.production.d1_databases]]
