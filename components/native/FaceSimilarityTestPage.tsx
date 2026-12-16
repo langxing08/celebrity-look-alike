@@ -2,7 +2,7 @@
 // as this page's own preset — the tool is the first screen (the page's copy
 // says "use the tool above"), the approved copy follows it in content order.
 
-import { Faq, HeroTool, Points, Section } from "@/components/Layout";
+import { Faq, HeroTool, inline, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import CelebrityMatchTool from "./CelebrityMatchTool";
@@ -14,6 +14,7 @@ type SectionRow = {
   title: string;
   body?: string;
   items?: { title: string; body: string }[];
+  paras?: string[];
 };
 
 type FaceSimilarityContent = {
@@ -189,6 +190,14 @@ function FaqGlanceTable() {
             <td>What happens to your photo?</td>
             <td>Nothing leaves your device</td>
           </tr>
+          <tr>
+            <td>Does the test run locally — is anything uploaded?</td>
+            <td>It runs locally: nothing is uploaded, stored or sent to any server</td>
+          </tr>
+          <tr>
+            <td>Will a different photo change my result?</td>
+            <td>It can — lighting, angle and expression reshape the reading; use your best straight-on, evenly lit shot</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -220,6 +229,9 @@ export default function FaceSimilarityTestPage() {
             {section.items?.length
               ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
               : null}
+            {section.paras?.map((para, index) => (
+              <p key={index}>{inline(para)}</p>
+            ))}
           </Section>
         ))}
 
