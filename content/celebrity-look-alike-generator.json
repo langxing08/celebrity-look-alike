@@ -13,7 +13,7 @@
         "caption": "One run of the generator, stage by stage",
         "columns": ["Stage", "What happens", "What you see"],
         "rows": [
-          ["Upload", "You drop in one clear, front-facing selfie — or borrow a demo face first.", "Your photo loads into the tool."],
+          ["Upload", "You drop in one clear, front-facing selfie.", "Your photo loads into the tool."],
           ["Detect", "The engine finds the face and marks points across eyes, nose, mouth and jaw.", "A progress bar while the face model warms up."],
           ["Measure", "Those points become a face signature: a string of numbers describing the face's geometry.", "Nothing yet — measuring is instant and stays on your device."],
           ["Match", "Your signature is compared with every celebrity in the bundled reference library.", "Ranked matches fill in, closest face first."],
@@ -38,7 +38,7 @@
     {
       "id": "sample-face",
       "title": "See a full round of results first, on a sample face",
-      "body": "Not ready to upload? The tool ships with demo faces — Ava, Noah, Mia and Leo — drawn in your browser, so no real photo of anyone is involved. Picking one runs the same engine end to end and shows all three parts of a full result:",
+      "body": "Your first upload already shows it: one run of the engine, end to end, on the face in your photo — drawn and measured in your browser, so no photo of anyone leaves the device. That one run gives all three parts of a full result:",
       "items": [
         {
           "title": "Your top match",

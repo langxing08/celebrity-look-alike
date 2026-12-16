@@ -193,7 +193,7 @@
       "contentKey": "who-do-i-look-like",
       "role": "tool_variant",
       "title": "Who Do I Look Like? Free Face Match With Similarity Scores",
-      "description": "Upload a selfie or pick a demo face and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
+      "description": "Upload a selfie and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
       "index": true,
       "navLabel": "Who Do I Look Like",
       "lastModified": "2026-12-14",
@@ -914,33 +914,6 @@
             "kind": "photo",
             "profile": "a 12 MP phone JPEG, straight-on, one face, 3-6 MB"
           }
-        },
-        {
-          "id": "demo-face",
-          "kind": "select",
-          "label": "No photo handy? Try a demo face",
-          "options": [
-            {
-              "value": "none",
-              "label": "Choose a demo face (optional)"
-            },
-            {
-              "value": "ava",
-              "label": "Ava (demo face)"
-            },
-            {
-              "value": "noah",
-              "label": "Noah (demo face)"
-            },
-            {
-              "value": "mia",
-              "label": "Mia (demo face)"
-            },
-            {
-              "value": "leo",
-              "label": "Leo (demo face)"
-            }
-          ]
         }
       ],
       "output": {
@@ -949,10 +922,8 @@
       },
       "acceptance": [
         {
-          "id": "demo-match",
-          "given": {
-            "demo-face": "ava"
-          },
+          "id": "photo-match",
+          "given": {},
           "expect": [
             {
               "kind": "contains",
@@ -964,6 +935,11 @@
             }
           ],
           "actions": [
+            {
+              "do": "upload",
+              "target": "selfie",
+              "fixture": "/avatars/emma-watson.jpg"
+            },
             {
               "do": "click",
               "target": "@primary"
@@ -981,9 +957,6 @@
         },
         {
           "id": "flat-image-error",
-          "given": {
-            "demo-face": "none"
-          },
           "expect": [
             {
               "kind": "contains",
@@ -1010,7 +983,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The selfie is decoded and matched with face-api.js (or @vladmandic/face-api, ev_010, ev_011) loaded from the page itself; the photo is never sent anywhere. Demo faces are synthetic, generated determin"
+      "privacyNote": "The selfie is decoded and matched with face-api.js (or @vladmandic/face-api, ev_010, ev_011) loaded from the page itself; the photo is never sent anywhere."
     }
   ],
   "runtimeRequirements": {

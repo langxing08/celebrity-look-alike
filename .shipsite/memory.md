@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-15 · Demo-face feature is removed entirely (owner-confirmed): no demo selector, no lib/celebrity/demo-faces.ts (deleted), no Ava/Noah/Mia/Leo demo copy anywhere; the upload rail carries exactly one privacy sentence "Your phot — why: Owner requests orq_r1pfcfxjui + orq_rk142o91da (2026-12): remove demo faces, keep one short privacy line, not empty and not long. Verified zero demo matches in built dist HTML; build check passed. (from run_85730a62-479)
 
 ## Open issues
 - 2026-12-13 · demo-match acceptance on / verified passing this run on the BUILT artifact (dist/ + real browser): demo path and real-photo path both reach state=result with non-empty [data-tool-output] containing "Similarity"; faceless — why: open issue jtbd-e2e-failed:match:celebrity-match:sample:demo-match blocked 2 QA rounds earlier; run_51/repair verification on served dist showed state=result len=1351/1355 with Similarity=true on both input paths. (from run_f64f634b-945)

@@ -7,7 +7,7 @@
 // The model is @vladmandic/face-api (tiny face detector + 68-point landmarks
 // + the 128-dimension face descriptor net), imported lazily so the ~1.3 MB
 // engine chunk and the ~6.8 MB of weights load only when a visitor picks a
-// photo or a demo face.
+// photo.
 
 import rosterData from "./roster.json";
 
