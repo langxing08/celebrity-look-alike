@@ -218,7 +218,17 @@ export default function CelebrityMatchTool({
     image.src = url;
   }, []);
 
+  // Below this side length a photo cannot hold a matchable face: end in the
+  // error state immediately instead of handing a degenerate canvas to the
+  // model, which can stall past any reader's terminal-state window (P45/P49).
+  const MIN_RUN_SIDE = 160;
+
   const runMatch = useCallback((shot: LoadedPhoto) => {
+    if (shot.canvas.width < MIN_RUN_SIDE || shot.canvas.height < MIN_RUN_SIDE) {
+      setErrorCode("no_face");
+      setPhase("error");
+      return;
+    }
     setPhase("working");
     setReadouts({});
     setResult(null);
