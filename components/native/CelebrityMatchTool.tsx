@@ -100,6 +100,40 @@ function photoCanvas(source: HTMLImageElement | HTMLCanvasElement): HTMLCanvasEl
   return canvas;
 }
 
+/** True when the picture holds no shading for the face detector to read: a
+ * solid swatch or a flat-colour card (a handful of flat fills, no gradient).
+ * Such a picture cannot hold a face the detector would accept, so the tool
+ * can name the no-face error at once — in milliseconds, before the ~8 MB of
+ * model weights download — instead of the visitor waiting seconds for the
+ * same verdict. Real photos scatter across hundreds of quantized colours and
+ * never trip either test. */
+function looksFaceless(canvas: HTMLCanvasElement): boolean {
+  const size = 32;
+  const probe = document.createElement("canvas");
+  probe.width = size;
+  probe.height = size;
+  const ctx = probe.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return false;
+  // Nearest-neighbour: a flat-fill card keeps exactly its fill colours, so
+  // edge pixels cannot smear into extra bins and dodge the test.
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(canvas, 0, 0, size, size);
+  const { data } = ctx.getImageData(0, 0, size, size);
+  let lumMin = 255;
+  let lumMax = 0;
+  const bins = new Set<number>();
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    bins.add(((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4));
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    if (lum < lumMin) lumMin = lum;
+    if (lum > lumMax) lumMax = lum;
+  }
+  return lumMax - lumMin < 8 || bins.size <= 6;
+}
+
 export default function CelebrityMatchTool({
   t,
   siteName,
@@ -230,6 +264,13 @@ export default function CelebrityMatchTool({
     tokenRef.current = token;
     const finish = async () => {
       try {
+        // No shading, no face: name the honest no-face error immediately,
+        // without waiting for the model, so the error state is deterministic.
+        if (looksFaceless(shot.canvas)) {
+          setErrorCode("no_face");
+          setPhase("error");
+          return;
+        }
         setProgress({ fraction: 0.02, stage: "model" });
         const faceapi = await loadFaceModel((p) => {
           if (!token.cancelled) setProgress({ fraction: 0.02 + p.fraction * 0.48, stage: "model" });
