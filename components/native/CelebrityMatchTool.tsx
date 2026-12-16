@@ -643,12 +643,11 @@ export default function CelebrityMatchTool({
 
   const railPane = (
     <div className="ss-rail">
-      <p className={join("ss-status", `is-${phase}`)} aria-live="polite">
-        <strong>
-          {phase === "working" ? t.statusWorking : phase === "done" ? t.statusDone : t.statusIdle}
-        </strong>
-        {phase === "working" || phase === "done" ? null : <span>{t.statusIdleLine}</span>}
-      </p>
+      {phase === "working" || phase === "done" ? (
+        <p className={join("ss-status", `is-${phase}`)} aria-live="polite">
+          <strong>{phase === "working" ? t.statusWorking : t.statusDone}</strong>
+        </p>
+      ) : null}
       {rail}
     </div>
   );

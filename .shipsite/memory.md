@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-16 · Upload rail shows no privacy sentence (owner request overrides the earlier keep-one-sentence decision orq_rk142o91da): statusIdle/statusIdleLine removed; the only privacy text near the tool is the hero dropHint "Your pho — why: Owner asked (this repair) to delete "Your photo stays on your device. Nothing is uploaded, stored or sent." from the upload card in CelebrityMatchTool.tsx; verified 0 matches in dist/, hero dropHint kept. (from run_1746caf0-e3c)
 - 2026-12-15 · Demo-face feature is removed entirely (owner-confirmed): no demo selector, no lib/celebrity/demo-faces.ts (deleted), no Ava/Noah/Mia/Leo demo copy anywhere; the upload rail carries exactly one privacy sentence "Your phot — why: Owner requests orq_r1pfcfxjui + orq_rk142o91da (2026-12): remove demo faces, keep one short privacy line, not empty and not long. Verified zero demo matches in built dist HTML; build check passed. (from run_85730a62-479)
 
 ## Open issues
