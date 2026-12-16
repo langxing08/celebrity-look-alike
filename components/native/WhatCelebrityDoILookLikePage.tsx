@@ -1,0 +1,201 @@
+// The what-celebrity-do-i-look-like page: the same shipped celebrity-match
+// engine as the homepage and /face-similarity-test/, preset for the
+// "what celebrity do I look like" question — tool first, approved copy after.
+
+import { Closing, Faq, HeroTool, inline, Points, Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
+import CelebrityMatchTool from "./CelebrityMatchTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import raw from "@/content/what-celebrity-do-i-look-like.json";
+
+type SectionRow = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: { title: string; body: string }[];
+  paras?: string[];
+};
+
+type WhatCelebrityContent = {
+  h1: string;
+  heroText: string;
+  /** The date the page's own copy was last reviewed, shown near the page's end. */
+  updated?: string;
+  sections: SectionRow[];
+  faq: { question: string; answer: string }[];
+};
+
+const content = raw as unknown as WhatCelebrityContent;
+
+// Code-drawn landings for the page's long prose run: each one shows what its
+// section says, using only facts already in the approved copy — never a
+// fabricated result.
+
+function MatchRunFigure() {
+  const steps = [
+    "One selfie in",
+    "Face signature — numbers, not a picture",
+    "Scored against the celebrity library, on your device",
+    "Ranked matches, each with a similarity %",
+  ];
+  const boxH = 34;
+  const gap = 20;
+  const top = 8;
+  const height = top + steps.length * boxH + (steps.length - 1) * gap;
+  return (
+    <svg
+      role="img"
+      aria-label="How the match runs: one selfie is turned into a numeric face signature on your device, that signature is scored against the bundled celebrity library, and the page answers with ranked matches and a similarity percentage."
+      viewBox={`0 0 320 ${height}`}
+      style={{ width: "100%", height: "auto", color: "inherit" }}
+    >
+      {steps.map((step, i) => {
+        const y = top + i * (boxH + gap);
+        return (
+          <g key={step}>
+            <rect x={6} y={y} width={308} height={boxH} rx={8} fill="none" stroke="currentColor" strokeWidth={1.5} />
+            <text x={160} y={y + 22} textAnchor="middle" fontSize={14} fill="currentColor">
+              {step}
+            </text>
+            {i < steps.length - 1 ? (
+              <g fill="currentColor" stroke="none">
+                <rect x={159} y={y + boxH} width={2} height={gap - 8} />
+                <polygon points={`154,${y + boxH + gap - 6} 166,${y + boxH + gap - 6} 160,${y + boxH + gap}`} />
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function ResultPartsTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part of your result</th>
+            <th scope="col">What it is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The percentage</td>
+            <td>How close your photo&apos;s face signature came to that celebrity&apos;s</td>
+          </tr>
+          <tr>
+            <td>The runners-up</td>
+            <td>One clear double, or a close field of stars sharing your look</td>
+          </tr>
+          <tr>
+            <td>The result card</td>
+            <td>Your photo beside your top match, ready to download or share</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function MatchLimitsTable() {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">A celebrity match is</th>
+            <th scope="col">It is not</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>An entertainment result — a great answer for your feed</td>
+            <td>A facial analysis</td>
+          </tr>
+          <tr>
+            <td>Your face scored against the site&apos;s reference library of celebrity faces</td>
+            <td>A way of finding out who you are</td>
+          </tr>
+          <tr>
+            <td>Free, no sign-up, run in your own browser</td>
+            <td>Connected to any celebrity — none is affiliated with or endorses this site</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function sectionAside(id: string) {
+  if (id === "how-the-match-is-made") return <MatchRunFigure />;
+  if (id === "what-your-result-looks-like") return <ResultPartsTable />;
+  if (id === "honest-limits") return <MatchLimitsTable />;
+  return undefined;
+}
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+
+export default function WhatCelebrityDoILookLikePage() {
+  const t = uiStringsFor(siteConfig.language);
+
+  // "your-turn" is not a reading section: it closes the page after the FAQ
+  // with the tool's own verb and a link back to the tool at #start.
+  const closing = content.sections.find((section) => section.id === "your-turn");
+  const sections = content.sections.filter((section) => section.id !== "your-turn");
+
+  return (
+    <>
+      <SkipLink config={siteConfig} />
+      <SiteHeader config={siteConfig} currentPath="/what-celebrity-do-i-look-like/" />
+      <main id="main">
+        <HeroTool id="find-your-match" title={content.h1} intro={content.heroText}>
+          <CelebrityMatchTool t={t} siteName={siteConfig.brandName} siteUrl={SITE_URL} />
+        </HeroTool>
+
+        {sections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={sectionAside(section.id)}>
+            {section.items?.length
+              ? (
+                <Points
+                  items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))}
+                />
+              )
+              : null}
+            {section.paras?.map((para, index) => (
+              <p key={index} id={section.id === "how-the-match-is-made" && index === 0 ? "your-photo-stays-yours" : undefined}>
+                {inline(para)}
+              </p>
+            ))}
+          </Section>
+        ))}
+
+        {content.faq.length ? (
+          <Section id="faq" title="Common questions">
+            <Faq items={content.faq} />
+            {content.updated ? (
+              <p className="ss-updated">
+                Last updated:{" "}
+                <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+              </p>
+            ) : null}
+          </Section>
+        ) : null}
+
+        {closing ? (
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={closing.body}
+            action={
+              <a className="ss-primary ss-primary-link" href="#find-your-match">{t.choose}</a>
+            }
+          />
+        ) : null}
+      </main>
+      <SiteFooter config={siteConfig} />
+    </>
+  );
+}

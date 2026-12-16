@@ -1,0 +1,125 @@
+{
+  "title": "Celebrity Look Alike Generator — Free Selfie Match In Your Browser",
+  "description": "A free celebrity look alike generator: upload one selfie and get ranked celebrity matches with similarity percentages, processed entirely in your browser — no sign-up, no upload.",
+  "h1": "Celebrity Look Alike Generator: Upload a Selfie, Get Ranked Matches",
+  "heroText": "Upload one clear, front-facing selfie and this celebrity look alike generator answers on the spot: ranked matches, each with a similarity percentage. The whole run happens in your browser, so the photo never leaves your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "one-run",
+      "title": "What one run of this generator does",
+      "body": "One photo in, one ranked answer out. A single run of the celebrity look alike generator takes a few seconds and five stages, all of them on your device:",
+      "table": {
+        "caption": "One run of the generator, stage by stage",
+        "columns": ["Stage", "What happens", "What you see"],
+        "rows": [
+          ["Upload", "You drop in one clear, front-facing selfie.", "Your photo loads into the tool."],
+          ["Detect", "The engine finds the face and marks points across eyes, nose, mouth and jaw.", "A progress bar while the face model warms up."],
+          ["Measure", "Those points become a face signature: a string of numbers describing the face's geometry.", "Nothing yet — measuring is instant and stays on your device."],
+          ["Match", "Your signature is compared with every celebrity in the bundled reference library.", "Ranked matches fill in, closest face first."],
+          ["Result", "The closest celebrity in the library leads the list.", "A similarity percentage per match and a shareable result card."]
+        ]
+      },
+      "items": [
+        {
+          "title": "One photo in",
+          "body": "A single clear face shot is all the generator needs. No forms, no email address, no watermark on the answer."
+        },
+        {
+          "title": "The match runs on your device",
+          "body": "Feature detection and the comparison against the celebrity library both happen locally. You can run a match with your Wi-Fi switched off."
+        },
+        {
+          "title": "A ranked answer out",
+          "body": "A list of celebrity look alikes ordered by similarity, with the percentage behind each ranking."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "One upload gives you all three parts of a full result",
+      "body": "Every run of the generator returns the same three parts in one go — no extra clicks, no second pass:",
+      "items": [
+        {
+          "title": "Your top match",
+          "body": "The celebrity the face most resembles, at the top of the list with the similarity percentage that put them there."
+        },
+        {
+          "title": "The runners-up",
+          "body": "The rest of the ranked matches, so you can see whether the top pick is a runaway or a close field."
+        },
+        {
+          "title": "A result card",
+          "body": "A shareable card with the face beside the top match, ready to save or send straight from the page."
+        }
+      ]
+    },
+    {
+      "id": "similarity-percentage",
+      "title": "How the similarity percentage is worked out",
+      "body": "The percentage is a measured distance, not a judgment. The engine turns your face into a signature of numbers and checks how far that signature sits from each celebrity's: the closer the two signatures, the higher the percentage. Every place below the top scores lower than the one above it, so the order always tells one story, and the scale stops short of 100 so no match is ever sold as certain.",
+      "table": {
+        "caption": "How a signature distance becomes the percentage you see",
+        "columns": ["Distance between signatures", "What it means", "Percentage you see"],
+        "rows": [
+          ["Very close", "Two faces of a similar structure", "in the mid-90s"],
+          ["Mid-range", "A clear but loose resemblance", "in the 70s"],
+          ["Far", "A passing resemblance only", "in the 40s"],
+          ["Any distance beyond that", "Still a real comparison, still an entertainment read", "never below 20%"]
+        ]
+      }
+    },
+    {
+      "id": "different-ranking",
+      "title": "Why everyone gets a different ranked list",
+      "body": "Two things move the ranking from run to run.",
+      "items": [
+        {
+          "title": "The first is you",
+          "body": "The signature is read from the photo you give it, so lighting, angle, expression and even a haircut change the numbers. A different selfie can put a different celebrity on top — both answers are real measurements, not a mistake."
+        },
+        {
+          "title": "The second is the reference library",
+          "body": "The generator can only name celebrities it actually compares against, so your top match says who in the library your face sits closest to, not who you are related to. Treat the result as a fun answer to share, not a facial analysis."
+        }
+      ]
+    },
+    {
+      "id": "photo-local",
+      "title": "Where your photo goes: it runs entirely in your browser",
+      "body": "The generator processes your selfie entirely in this browser tab. Your photo is never sent to a server, never stored anywhere, and disappears from memory when you close the page. That is why the tool keeps working with no connection: there is no upload step to point at. The one download is the face model, which arrives from this site once and then loads from your browser cache."
+    },
+    {
+      "id": "homepage-matcher",
+      "title": "How this generator relates to the homepage matcher",
+      "body": "This page runs the same in-browser engine as the homepage's celebrity look alike tool, set up for one job: one photo in, ranked matches with percentages out. Other pages point the same engine at other questions: the [face similarity test](/face-similarity-test/) compares your face against one specific photo instead of the whole celebrity library, and the [face attractiveness test](/face-attractiveness-test/) rates the photo you give it. If you arrived on a different phrasing of the question, [what celebrity do I look like?](/what-celebrity-do-i-look-like/) and [who do I look like](/who-do-i-look-like/) run the same ranked match under those names."
+    },
+    {
+      "id": "your-turn",
+      "title": "Your turn",
+      "body": "Choose one clear selfie, run the generator, and see who your face lines up with."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the celebrity look alike generator really free?",
+      "answer": "Yes. Every match runs in your browser and costs nothing — no account, no email, no trial to cancel."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The tool runs in your browser, so it works the same on a phone as on a computer — take or upload a selfie right from your camera roll and the match still happens on your device."
+    },
+    {
+      "question": "Where do my photo and results go?",
+      "answer": "Nowhere. The photo is processed in the tab you have open, and nothing is uploaded or stored. When you close the page, the session is gone."
+    },
+    {
+      "question": "Are the celebrities in the results connected to this site?",
+      "answer": "No. The matches come from a reference library of celebrity photos used for comparison only. No celebrity is affiliated with, endorsing, or involved in this site."
+    },
+    {
+      "question": "Why does my percentage differ from my friend's for the same celebrity?",
+      "answer": "Because the percentage is measured from your own photo. Different faces, lighting and angles give different signature distances, so the numbers — and the order of the ranked list — are personal to the photo you ran."
+    }
+  ]
+}
