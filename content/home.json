@@ -1,0 +1,147 @@
+{
+  "title": "Celebrity Look Alike Generator — Find Your Celebrity Twin Free",
+  "description": "Free celebrity look alike generator: upload a selfie and it finds your celebrity twin in your browser. Ranked matches, no sign-up, photos never leave your device.",
+  "h1": "Celebrity Look Alike Generator — Find Your Celebrity Twin",
+  "updated": "13 December 2026",
+  "heroText": "Who do you look like? Upload one clear selfie and this celebrity look alike generator finds the famous faces your features come closest to. The match runs entirely in your browser: ranked results with a similarity percentage for each, plus a result card you can post. It's free, there is no sign-up, and your photo never leaves your device.",
+  "ctas": [
+    {
+      "label": "Add a selfie & generate my matches",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the match is made",
+      "href": "/#how-it-works",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the generator works",
+      "body": "Three steps, a few seconds, all on your own device.",
+      "steps": [
+        {
+          "title": "Upload one clear photo",
+          "body": "One face per photo, facing the camera, in good light. The tool needs a frontal photo to work from; sunglasses, heavy shadow and group shots make detection fail."
+        },
+        {
+          "title": "Your face is measured on your device",
+          "body": "Facial feature detection maps the position of your eyes, eyebrows, nose, mouth and jaw, then turns that layout into a numeric face descriptor. Nothing about the picture is sent anywhere: the numbers are computed by your browser."
+        },
+        {
+          "title": "You get ranked matches",
+          "body": "The descriptor is compared against a bundled celebrity reference library, and the closest celebrity twins come back ranked, each with a similarity percentage. A normal run finishes in seconds on a phone."
+        }
+      ]
+    },
+    {
+      "id": "who-do-i-look-like",
+      "title": "Who do I look like?",
+      "lead": "Nobody can answer that from a mirror alone — the honest way is to measure.",
+      "body": "This celebrity look alike generator turns the question into numbers: it reads the layout of your face (eye spacing, nose length, jaw line), compares that layout with every portrait in its bundled celebrity library, and answers with ranked names, each carrying a similarity percentage.\n\nLook-alike matching is a long-standing idea — [Wikipedia's look-alike entry](https://en.wikipedia.org/wiki/Look-alike) traces celebrity doubles back well over a century — but here the guesswork is replaced by measured geometry, computed entirely on your own device.\n\nRun the match at the top of this page and you have a straight answer in seconds."
+    },
+    {
+      "id": "share-your-result",
+      "title": "Share your result",
+      "body": "A match is only fun once people see it. Every run produces a shareable result card: your top matches with their scores, laid out to post straight to social. Share your result with the group chat and let the arguments start. The card is built from your own photo on your own device, so nothing you didn't choose to post goes anywhere."
+    },
+    {
+      "id": "your-photo-stays-yours",
+      "title": "Your photo never leaves your device",
+      "lead": "This celebrity doppelganger finder does the whole job in your browser, so there is no upload step and no server copy of your face.",
+      "body": "The photo is deleted after recognition in the only sense that matters: it was never sent.\n\nOlder tools in this category work differently. [StarByFace](https://starbyface.com), for example, uploads your photo to its servers, deletes it after recognition, and states it keeps no photos (as of 13 Dec 2026).\n\nIf you would rather not upload at all, [our privacy page](/privacy/) explains exactly what this site does and does not collect."
+    },
+    {
+      "id": "getting-a-good-photo",
+      "title": "Getting a good photo",
+      "body": "Most disappointing results are photo problems, not match problems.",
+      "items": [
+        {
+          "title": "Face the camera straight on",
+          "body": "Frontal photos score best. A three-quarter angle hides the proportions the match depends on."
+        },
+        {
+          "title": "One face, no crowd",
+          "body": "Group pictures and busy backgrounds confuse detection. Crop to one person before you start."
+        },
+        {
+          "title": "Light from the front",
+          "body": "Backlight leaves the face in shadow and drops the detail the detector can read."
+        },
+        {
+          "title": "No sunglasses or masks",
+          "body": "The eyes and nose carry most of the signal. Cover them and the tool will tell you it could not find a face in the photo."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-score",
+      "title": "What the similarity percentage means",
+      "body": "The score compares face geometry, not style. It reads the distances and angles between facial landmarks, so it measures structure: how close your bone layout sits to a celebrity twin's. Hair, makeup and expression barely register; the shape underneath them is the signal. Want the measurement on its own? The [face similarity test](/face-similarity-test/) runs this same engine as a score-first page."
+    },
+    {
+      "id": "what-a-match-does-not-mean",
+      "title": "What a match does not mean",
+      "body": "A high score is an entertainment result, not proof of anything. It does not say you share a family line with a star, and it is not a beauty ranking: the library is fixed, so a different selfie can surface a different name. The tool is for personal, non-commercial fun, and the fine print lives in the [terms of use](/terms/). Take the top match as a conversation starter, not a verdict."
+    },
+    {
+      "id": "faq",
+      "title": "Common questions",
+      "body": "The things people ask before and after their first match."
+    },
+    {
+      "id": "start",
+      "title": "Ready when you are",
+      "body": "Scroll back up, drop in a selfie, and have your matches in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a celebrity look alike generator?",
+      "answer": "It is a tool that turns your photo into ranked celebrity matches. This one measures your face geometry in your browser, compares it against a bundled celebrity library and answers with names and a similarity percentage for each. There is no upload, no account and no waiting queue: you drop in a selfie at the top of this page and the generator does the rest on your own device."
+    },
+    {
+      "question": "How can I find out who I look like?",
+      "answer": "Run the match at the top of this page: upload one clear, straight-on selfie and the tool returns the celebrity names your face geometry comes closest to, ranked with a similarity percentage. The comparison happens in your browser, so the photo you use never leaves your device."
+    },
+    {
+      "question": "Is my photo uploaded to a server?",
+      "answer": "No — and that changes what happens when you close the tab. Because the match runs on your device, there is no server copy to request, no upload log and nothing for us to hand over. We also run no advertising or tracking cookies; the [cookie notice](/cookies/) covers the only cookies the page needs to work."
+    },
+    {
+      "question": "How accurate is the celebrity look alike test?",
+      "answer": "Treat it as a well-built party trick. The scoring uses the same kind of face geometry measurement that serious face recognition uses, but the result depends on who is in the reference library, and two photos of you can produce different top matches. It is built for fun and sharing, not identification."
+    },
+    {
+      "question": "Why did I get different results with a different photo?",
+      "answer": "The descriptor changes with the angle of your face, the lighting and even the crop, so two good photos can land on different stars. That is normal, not a bug. If your result looks plainly wrong for the photo you gave it, tell us through the [contact form](/contact/) and include what you expected."
+    },
+    {
+      "question": "Which celebrities are in the reference library?",
+      "answer": "A bundled, fixed set of well-known figures from film, music and sport. The match only draws from that set: if nobody in it truly resembles you, the top name is simply the least-distant option rather than a real twin."
+    },
+    {
+      "question": "Does it work on my phone?",
+      "answer": "Yes. The match runs on whatever device you open the page with, phone included. A recent phone finishes in seconds; an older or low-power one may take longer on the first run while the face model loads."
+    },
+    {
+      "question": "Who runs Celebrity Look Alike?",
+      "answer": "It is an independent site run by its owner. There is no company behind it, no account system, and nothing for you to sign up for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Celebrity Look Alike Generator",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any modern browser",
+    "description": "A free browser-based celebrity look alike generator: upload a selfie, get ranked celebrity matches with similarity percentages and a shareable result card. The photo never leaves your device.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}
