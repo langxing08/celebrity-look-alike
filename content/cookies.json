@@ -1,0 +1,53 @@
+{
+  "title": "Cookie Policy — Celebrity Look Alike",
+  "description": "How Celebrity Look Alike uses cookies: the site runs your celebrity lookalike match in your browser and stores no tracking cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-cookies-are",
+      "title": "What cookies are",
+      "body": "Cookies are small files a website places in your browser. Most sites use them to remember you between visits. This site's celebrity lookalike tool does not need that: your face match runs entirely on your own device."
+    },
+    {
+      "id": "cookies-we-use",
+      "title": "Cookies this site uses",
+      "body": "The free celebrity lookalike tool itself uses none. Face recognition happens entirely on your device: face detection, the frontal photo check and the similarity percentage all run locally in your browser, so no cookie is needed to run a match.",
+      "items": [
+        {
+          "title": "No tracking cookies",
+          "body": "We set no advertising or cross-site tracking cookies. Your selfie is processed on your device and photo deleted after recognition in browser memory, not stored."
+        },
+        {
+          "title": "Essential storage only",
+          "body": "If a future sign-in or paid plan is added, only a session cookie needed to keep you signed in would be set, and this page would be updated first."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Third-party cookies",
+      "body": "This page's cookie policy covers the site itself. The celebrity face match never contacts a third party: the reference library is bundled with the page and the match never leaves your browser."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies in your browser",
+      "body": "Every major browser lets you block or delete cookies in its settings. Blocking them on this site changes nothing: the tool works the same with cookies off, because your celebrity twin search needs no account and no stored state."
+    },
+    {
+      "id": "questions",
+      "title": "Questions about this policy",
+      "body": "If anything here is unclear, [write to us](/contact/) through the form on the contact page and describe what you saw and where. See also our [privacy policy](/privacy/) for how your photo is handled, and the [terms of use](/terms/) for the rules of the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy — Celebrity Look Alike",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Celebrity Look Alike"
+    }
+  }
+}

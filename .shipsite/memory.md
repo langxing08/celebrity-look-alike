@@ -1,0 +1,25 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-15 · Demo-face feature is removed entirely (owner-confirmed): no demo selector, no lib/celebrity/demo-faces.ts (deleted), no Ava/Noah/Mia/Leo demo copy anywhere; the upload rail carries exactly one privacy sentence "Your phot — why: Owner requests orq_r1pfcfxjui + orq_rk142o91da (2026-12): remove demo faces, keep one short privacy line, not empty and not long. Verified zero demo matches in built dist HTML; build check passed. (from run_85730a62-479)
+
+## Open issues
+- 2026-12-13 · demo-match acceptance on / verified passing this run on the BUILT artifact (dist/ + real browser): demo path and real-photo path both reach state=result with non-empty [data-tool-output] containing "Similarity"; faceless — why: open issue jtbd-e2e-failed:match:celebrity-match:sample:demo-match blocked 2 QA rounds earlier; run_51/repair verification on served dist showed state=result len=1351/1355 with Similarity=true on both input paths. (from run_f64f634b-945)
+- 2026-12-13 · QA keeps finding: route-1:jtbd-e2e-failed:match:celebrity-match:sample:demo-match:acceptance_failed:celebrity-match:demo-match: "[data-tool-output]" reads "" (expected to contain "Similarity") — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_bec02faa-a98-infra-qa)
+
+## Lessons
+- 2026-12-13 · tfjs's wasm backend derives its .wasm URL from the JS chunk's location, so any build bundling tfjs must call setWasmPaths() and emit the three tfjs-backend-wasm*.wasm binaries into dist/models/tfjs/ (scripts/fetch-models — why: Production returned 404 for /_next/static/chunks/tfjs-backend-wasm-simd.wasm (face-api 1.7.15 bundles tfjs 4.22.0), killing the demo face match: change event fired but no similarity result ever appeared. (from run_eb5c672d-95f)
+- 2026-12-13 · 本站工具在窄屏（≤900px）必须收拢为上下叠放：390 宽渲染实测左右分栏会把上传区文案裁掉 2px 以上（blocking）；修复已写入 first_screen_brief 与 variant_defaults.tool，构建时不得回退为两栏。 — why: 首页唯一 render 的 measured_broken：div.ss-drop 内文案超右缘；渲染额度已用尽，文档即工程契约。 (from run_51d18194-7a3-design)
