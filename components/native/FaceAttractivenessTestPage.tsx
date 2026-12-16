@@ -22,6 +22,7 @@ type FaceAttractivenessContent = {
   h1: string;
   heroText: string;
   toolTagline?: string;
+  updated?: string;
   sections: SectionRow[];
   faqTitle?: string;
   faq: { question: string; answer: string }[];
@@ -192,6 +193,12 @@ export default function FaceAttractivenessTestPage() {
         {content.faq.length ? (
           <Section id="faq" title={content.faqTitle ?? "Common questions"} aside={<FaqGlanceTable />}>
             <Faq items={content.faq} />
+            {content.updated ? (
+              <p className="ss-updated">
+                Last updated:{" "}
+                <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+              </p>
+            ) : null}
           </Section>
         ) : null}
 
