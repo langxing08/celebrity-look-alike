@@ -45,6 +45,33 @@
       "body": "Celebrity faces are prepared the same way ahead of time: each reference photo becomes a pre-computed celebrity descriptor in the tool's library. Matching is then a distance calculation. The tool measures how far your face descriptor sits from each celebrity descriptor — the smaller the distance, the more alike the two faces — and ranks the library by that distance. The profiles at the top of that ranking are the matches you see. Because the library is bundled with the page, this comparison never leaves your browser either."
     },
     {
+      "id": "reference-library",
+      "title": "How the celebrity reference library is built",
+      "body": "The reference library is prepared long before any visitor arrives. Each celebrity in it went through the same pipeline your photo goes through on this page: a reference photo is run through face detection, landmarks are placed on the face, and the landmarks are reduced to a face descriptor — the same kind of 128-number signature described above. What ships with the page is those numbers, one entry per celebrity.",
+      "paras": [
+        "Because the library holds descriptors rather than photos, it stays small enough to load with the page — which is what lets the whole comparison finish in seconds without uploading anything. No celebrity photos are stored in it and none are sent anywhere: your browser holds the descriptors and compares your descriptor against each of them, locally.",
+        "The library, not just your photo, also sets the ceiling on the answer: a match can only be as close as the celebrities it contains. That is why the honest pages of this site read the whole ranked field, gaps included, instead of promising a twin."
+      ]
+    },
+    {
+      "id": "why-tools-differ",
+      "title": "Why every tool names different celebrities",
+      "body": "Run the same selfie through two celebrity look alike tools and the names rarely match. That is not one of them being wrong — the two tools are measuring in different spaces, against different references.",
+      "paras": [
+        "The differences start with the model. Different tools use different face-recognition models, which place landmarks differently and describe faces in different numeric spaces, so the same pair of faces can sit closer together in one tool's space than in another's. The reference libraries differ too — this tool ranks your face against its bundled celebrity descriptors, another may compare against hundreds — and so does the maths that turns distance into a similarity percentage, which is why one tool's score and another's are never comparable.",
+        "The practical reading: treat every result as one tool's opinion, formed by one model against one library. If two tools agree on a name, that is a strong resemblance; if they disagree, each is honestly reporting what its own method saw — and this page explains exactly which method was used here."
+      ]
+    },
+    {
+      "id": "layout-not-styling",
+      "title": "The tool reads facial-feature layout, not hairstyles or makeup",
+      "body": "The descriptor is built from where your features sit, not what they look like on the surface. Eye spacing, nose length, jaw width, brow line, the overall proportions of the face — that layout is what the numbers encode, and colour and texture are not part of it.",
+      "paras": [
+        "That is why a new hairstyle, a makeup change or a different hair colour barely moves your result: the geometry underneath is the same face. It is also why the tool is not swayed the way a human eye can be by flattering light — a change in lighting or a smoothing filter leaves the landmark layout largely intact, so the ranking barely shifts.",
+        "The flip side: two people who style themselves alike but have different facial geometry will not match, and styling never adds similarity. The tool compares structure, and structure is what a look alike claim is really about."
+      ]
+    },
+    {
       "id": "reading-the-score",
       "title": "What the similarity score means",
       "body": "The score you see with each match is a closeness measure: how near your face descriptor sits to that celebrity's descriptor in the numeric space the model uses. That is all it is. It is not a beauty rating, not a percentage of how much of your face matches, and not an accuracy figure — no tool can honestly produce one of those, and this one doesn't claim to. A high score means the two faces measure closely by this method; a lower one means the model sees more distance. Read it as a fun comparison, and the higher-ranked match as the model's best guess among the profiles it knows."
@@ -91,6 +118,14 @@
     {
       "question": "Does the tool work offline once the page has loaded?",
       "answer": "Yes — since detection and comparison both run on your device and the celebrity library is bundled with the page, the match itself needs no further network connection."
+    },
+    {
+      "question": "Can I use someone else's photo for the match?",
+      "answer": "You can, but the ranking answers who that person resembles — the same rules about a clear, front-facing photo apply, and the photo never leaves your device. To compare your own face, run the [who do I look like](/who-do-i-look-like/) tool with a selfie of yourself."
+    },
+    {
+      "question": "Does the celebrity reference library get updated?",
+      "answer": "The library is bundled with the page, so it changes only when a new version of the page ships — you never wait on a server or download anything extra at run time. When the roster grows, every visitor gets the same updated field on their next visit."
     }
   ]
 }

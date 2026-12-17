@@ -13,6 +13,8 @@ export type LegalSection = {
   title: string;
   body?: string;
   items?: { title: string; body: string }[];
+  /** Paragraphs beyond the section's lead body, rendered after its items. */
+  paras?: string[];
 };
 
 export type LegalContent = {
@@ -57,6 +59,9 @@ export function LegalPage({ content, route }: { content: LegalContent; route: st
                   items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))}
                 />
               ) : null}
+              {section.paras?.map((para, index) => (
+                <p key={index}>{inline(para)}</p>
+              ))}
             </Section>
           ))}
         </article>

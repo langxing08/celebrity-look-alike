@@ -15,6 +15,8 @@ type SectionRow = {
   body?: string;
   items?: { title: string; body: string }[];
   paras?: string[];
+  /** A support table under the section's prose; the kit wraps it in a scrolling frame. */
+  table?: { caption?: string; headers: string[]; rows: string[][] };
 };
 
 type WhoDoILookLikeContent = {
@@ -61,6 +63,27 @@ export default function WhoDoILookLikePage() {
                 {inline(para)}
               </p>
             ))}
+            {section.table ? (
+              <table>
+                {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                <thead>
+                  <tr>
+                    {section.table.headers.map((header) => (
+                      <th key={header} scope="col">{header}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, index) => (
+                        <td key={index}>{inline(cell)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : null}
           </Section>
         ))}
 

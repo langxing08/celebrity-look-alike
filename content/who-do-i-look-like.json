@@ -1,7 +1,7 @@
 {
   "title": "Who Do I Look Like? Free Face Match With Similarity Scores",
   "description": "Upload a selfie and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
-  "updated": "16 December 2026",
+  "updated": "17 December 2026",
   "h1": "Who Do I Look Like?",
   "heroText": "If you have ever been told you resemble someone famous, here is the ranked answer. Upload one selfie and a few seconds later you get the celebrities your face most resembles, each with a similarity percentage. The whole match runs in your browser: the photo is never uploaded.",
   "ctas": [],
@@ -63,6 +63,41 @@
       ]
     },
     {
+      "id": "free-to-run",
+      "title": "Free to run: what you never pay or sign for",
+      "body": "\"Who do I look like?\" is free to run here, and not the free-trial kind of free. There is no account to make, no email to hand over, no sign-up wall between you and the ranking, and nothing to pay at any point on this page.",
+      "paras": [
+        "Free also covers what you never give away. The match runs inside your browser, so there is no server bill to pass on to you — and no hidden charge in the form of your photo, because the photo never leaves your device. There is no upgrade that unlocks more names: every ranked celebrity match the reference library holds is shown to every visitor, on the first run as fully as on the hundredth.",
+        "Retries stay free too. A different selfie, a better-lit shot, a second opinion on the first result — run the ranking as many times as you like."
+      ]
+    },
+    {
+      "id": "ranked-matches",
+      "title": "The ranked celebrity matches, from the first name down",
+      "body": "The result is a ranked list of celebrity matches, and the order is the whole answer. The first name holds the smallest measured distance — the highest similarity percentage — and every name below it is placed by the same measure, down to the last celebrity in the reference library.",
+      "table": {
+        "headers": ["Row of the ranking", "What it shows", "How to read it"],
+        "rows": [
+          ["First name", "Your closest match, with the highest similarity percentage", "The answer to quote — always with its percentage"],
+          ["The names just behind", "Celebrity matches scoring nearly as close", "A near-tie: your look alike neighbourhood, not a single verdict"],
+          ["The last names", "The far edge of the ranked field", "Distant resemblances — proof the comparison ranked the whole library, not just picked a winner"]
+        ]
+      },
+      "paras": [
+        "Because the list runs the full library, \"ranked\" means more than a top pick. You can see how quickly the percentages fall away, how many celebrities sit within a near-tie of the leader, and whether the field is tight or stretched — the shape of your resemblance, not just its winner. The [celebrity look alike generator](/) produces the same ranked field if you want to run it again with your best-lit selfie."
+      ]
+    },
+    {
+      "id": "ranking-gaps",
+      "title": "What the gaps in your celebrity look alike ranking mean",
+      "body": "A celebrity look alike ranking is easiest to read by its gaps — the places where the similarity percentage drops from one name to the next.",
+      "paras": [
+        "A small gap means a near-tie: those faces measure almost equally close to yours, and the order between them is the thin edge of the difference. Quote the first name, but treat the whole bunched group as your honest answer — that is what \"you look like [celebrity]\" really means when the percentages are close.",
+        "A large gap is a boundary. It marks where your closest matches stop and the merely-adjacent celebrities begin, and it is the most useful line on the page: names above it earned their place, names below it are distant resemblances at best. If every gap in your ranking is large, that is not the tool failing — it means the library holds no strong look alike for your face, and the most honest claim available is the top name plus its percentage.",
+        "Gaps move between photos, for the same reasons the percentages do. A gap that stays in the same place across several selfies is a real boundary in your face's neighbourhood; one that appears on a single photo belongs to that photo's light and angle."
+      ]
+    },
+    {
       "id": "your-turn",
       "title": "Run your own ranking",
       "body": "The field is one photo away. Drop in your selfie and read who your face most resembles."
@@ -80,6 +115,18 @@
     {
       "question": "Why did a second photo give me a different top match?",
       "answer": "Because the ranking follows the photo, not a stored idea of you. Lighting, angle and expression change the measurements your face signature is built from, so each photo gets its own honest scores — a name that stays near the top across runs is your steadiest look alike."
+    },
+    {
+      "question": "Are retries free, or is there a limit?",
+      "answer": "Retries are free and unlimited. No account, no email and no payment appears anywhere on this page, and the match runs on your own device, so running it again costs nothing but a few seconds."
+    },
+    {
+      "question": "How deep does the ranking go?",
+      "answer": "All the way down. The result ranks every celebrity in the tool's reference library — 12 in total — from the closest match with the highest similarity percentage to the most distant, so you see the whole field, not just the winner."
+    },
+    {
+      "question": "Two celebrities scored almost the same percentage — which one is my look alike?",
+      "answer": "A near-tie means both faces measure almost equally close to yours, and the honest answer is the pair, not a single name. Quote the first-ranked celebrity with its percentage, and mention the runner-up — that is exactly what the small gap between their scores is telling you."
     }
   ]
 }
