@@ -12,6 +12,29 @@
   ],
   "sections": [
     {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "One kind of message per form, so it can be acted on quickly.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say which photo you used, what the tool returned, and what you expected. Without the input and the expected result, a wrong-result report cannot be checked."
+        },
+        {
+          "title": "A missing feature or a photo problem",
+          "body": "Describe what you tried to do and where it failed. Your browser, and whether you were on a phone or a computer, both help."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "The tool runs in your browser and keeps no photo or account, but if you believe data about you exists somewhere on this site, say where and what, and it will be handled."
+        },
+        {
+          "title": "A question about how the match works",
+          "body": "The [method page](/how-does-celebrity-look-alike-work/) explains the matching step by step. Ask here only if it leaves something unclear."
+        }
+      ]
+    },
+    {
       "id": "what-to-include",
       "title": "What to include",
       "body": "One short paragraph per message is enough if it carries these details.",
@@ -35,7 +58,7 @@
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
+      "id": "limits",
       "title": "What this site cannot help with",
       "body": "Some requests the site is not the right place for:",
       "items": [

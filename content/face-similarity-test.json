@@ -36,7 +36,7 @@
       ]
     },
     {
-      "id": "reading-the-percentage",
+      "id": "reading-your-score",
       "title": "How to read the similarity percentage",
       "body": "Every match gets one number, and the number is informal by design: the test is entertainment, not a scientific or biometric measure. To give results a shared vocabulary, here are the loose bands we use when talking about a top match — read them as fun buckets, never as verdicts:",
       "items": [
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "id": "photo-tips",
+      "id": "getting-a-better-result",
       "title": "What kinds of photos give an invalid or low reading",
       "body": "The engine checks your photo before matching, and the shot itself decides whether the reading is valid — and how generous it can be. These are the site's existing photo guidelines, and they cover almost every bad reading: meet them and the test reads your face properly.",
       "items": [
@@ -87,6 +87,11 @@
           "body": "Sunglasses, a hand, a face mask or hair over the eyes hides exactly the landmarks the engine reads. Anything covered is scored as missing, and the similarity percentage drops accordingly."
         }
       ]
+    },
+    {
+      "id": "what-this-is-not",
+      "title": "What this test is not",
+      "body": "This is a similarity test, not an attractiveness test and not a face generator. If you came here to be scored on looks, read what this site measures instead. If you wanted an edited picture of yourself as a star, no free browser tool here does that, and we say so plainly rather than pretend."
     },
     {
       "id": "low-score",
