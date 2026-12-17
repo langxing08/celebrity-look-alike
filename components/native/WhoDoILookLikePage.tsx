@@ -20,6 +20,8 @@ type SectionRow = {
 type WhoDoILookLikeContent = {
   h1: string;
   heroText: string;
+  /** The date the page's own copy was last reviewed, shown near the page's end. */
+  updated?: string;
   sections: SectionRow[];
   faq: { question: string; answer: string }[];
 };
@@ -65,6 +67,12 @@ export default function WhoDoILookLikePage() {
         {content.faq.length ? (
           <Section id="faq" title="Common questions">
             <Faq items={content.faq} />
+            {content.updated ? (
+              <p className="ss-updated">
+                Last updated:{" "}
+                <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+              </p>
+            ) : null}
           </Section>
         ) : null}
 
