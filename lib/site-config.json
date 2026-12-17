@@ -220,12 +220,23 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-16",
       "canonical": "/how-does-celebrity-look-alike-work/"
+    },
+    {
+      "path": "/how-to-find-your-celebrity-look-alike/",
+      "contentKey": "how-to-find-your-celebrity-look-alike",
+      "role": "guide",
+      "title": "How to Find Your Celebrity Look Alike — Step-by-Step Guide",
+      "description": "A step-by-step guide to finding your celebrity look alike: take a good selfie, run the in-browser face match, and read your similarity scores honestly.",
+      "index": true,
+      "navLabel": "Find Your Look Alike",
+      "lastModified": "2026-12-17",
+      "canonical": "/how-to-find-your-celebrity-look-alike/"
     }
   ],
   "nav": [
     {
       "label": "Find Your Look Alike",
-      "href": "/"
+      "href": "/how-to-find-your-celebrity-look-alike/"
     },
     {
       "label": "Face Similarity Test",
@@ -263,11 +274,30 @@
         {
           "label": "Attractiveness Test",
           "href": "/face-attractiveness-test/"
+        },
+        {
+          "label": "Find Your Look Alike",
+          "href": "/how-to-find-your-celebrity-look-alike/"
         }
       ]
     }
   ],
   "navMore": [],
+  "footerGroups": [
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Find Your Look Alike",
+          "href": "/how-to-find-your-celebrity-look-alike/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-does-celebrity-look-alike-work/"
+        }
+      ]
+    }
+  ],
   "design": {
     "background": "#1c0d13",
     "surface": "#2b161d",
@@ -1286,6 +1316,7 @@
   "analyticsTags": {
     "ga4": "G-F0955VWX07",
     "clarity": "zu8huovvpw",
+    "gtm": "GTM-P8BKFQ5N",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "lookalikeface.com"
