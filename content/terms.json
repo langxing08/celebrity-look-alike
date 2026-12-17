@@ -1,0 +1,49 @@
+{
+  "title": "Terms of Use — Celebrity Look Alike",
+  "description": "The terms for using Celebrity Look Alike: personal, non-commercial use, no accuracy guarantee, and no affiliation with the people the tool matches.",
+  "h1": "Terms of Use",
+  "heroText": "The short version: use the tool for fun, on your own photos, and take the results as entertainment.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using the site",
+      "body": "The tool is for personal, non-commercial entertainment. Use your own photos, or photos you have permission to use; do not upload pictures of other people without their consent. Do not use the site to harass anyone or to imply that a real person is someone they are not."
+    },
+    {
+      "id": "your-photo",
+      "title": "Your photo stays yours",
+      "body": "You keep all rights to any photo you run through the tool. Since the photo is processed on your device and never uploaded, the site never holds a copy and cannot license, sell or reuse it."
+    },
+    {
+      "id": "no-guarantee",
+      "title": "No guarantee of results",
+      "body": "Matches are generated automatically and are provided as entertainment. The site makes no promise that a result is accurate, complete or meaningful, and a match does not state or imply any relationship between you and the person named."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the fullest extent the law allows, the site and its owner are not liable for decisions you make or claims you make based on a match result. If you disagree with the terms or the tool, stop using the site; you can message the owner through the [contact form](/contact/) first if something looks broken."
+    },
+    {
+      "id": "no-affiliation",
+      "title": "No affiliation",
+      "body": "This site is independent. It is not affiliated with, endorsed by or connected to any celebrity, agency, estate or brand whose name appears in a result or in the reference library. Those names are used only to describe what the tool matches against."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use — Celebrity Look Alike",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Celebrity Look Alike"
+    }
+  }
+}

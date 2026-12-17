@@ -1,0 +1,72 @@
+{
+  "title": "Contact Celebrity Look Alike",
+  "description": "Reach the owner of Celebrity Look Alike through the message form: a result that looks wrong, a deletion request, a feature idea or a privacy question.",
+  "h1": "Contact Celebrity Look Alike",
+  "heroText": "The message form below goes straight to the site's owner. Most messages get a reply within a few days.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "One short paragraph per message is enough if it carries these details.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what the photo showed (angle, lighting, how many people) and what you expected instead. That is what makes a wrong result checkable."
+        },
+        {
+          "title": "A photo or deletion request",
+          "body": "This site stores no photos, so there is usually nothing to delete. If something of yours appears anywhere here, describe exactly what and where."
+        },
+        {
+          "title": "A feature idea",
+          "body": "Tell us the job you wanted done, not just the missing button."
+        },
+        {
+          "title": "A privacy question",
+          "body": "The [privacy policy](/privacy/) answers most of them; write if it does not cover your case."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Some requests the site is not the right place for:",
+      "items": [
+        {
+          "title": "Identifying a person",
+          "body": "Not possible beyond the tool's own matches: the site has no human review of photos, and none of your photo is ever seen by anyone here."
+        },
+        {
+          "title": "Taking down a shared result",
+          "body": "A result someone else posted on another platform is not stored here; the site keeps nothing, so there is nothing to remove. Ask the platform that holds the post."
+        },
+        {
+          "title": "Advice of any kind",
+          "body": "No legal, medical or identity advice. The tool gives entertainment matches, and nothing it returns is a basis for a claim about a person."
+        },
+        {
+          "title": "Another lookalike site",
+          "body": "Questions about a different site go to that site's own support."
+        }
+      ]
+    }
+  ],
+  "updated": "15 December 2026",
+  "schema": {
+    "dateModified": "2026-12-15",
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Celebrity Look Alike",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Celebrity Look Alike"
+    }
+  }
+}
