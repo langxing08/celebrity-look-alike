@@ -1,8 +1,8 @@
 // The contact page. The visitor came to reach a person: the form sits where
-// the eye lands (the right column beside the approved guidance, first on a
-// phone), and the approved copy around it says what to send and what this
-// site cannot do. The form is the page's working surface, the same system
-// the tool is drawn in.
+// the eye lands (the left column under the heading, the approved guidance
+// beside it, still first on a phone), and the approved copy around it says
+// what to send and what this site cannot do. The form is the page's working
+// surface, the same system the tool is drawn in.
 import { Points, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
@@ -47,6 +47,9 @@ export default function ContactPage() {
         <Section id="contact-body" className="contact-section">
           <article className="contact-article">
             <div className="contact-grid">
+            <div className="contact-form-col" aria-labelledby="contact-form-title">
+              <ContactForm t={t} path="/contact/" />
+            </div>
             <div className="contact-prose">
               {content.sections.map((section) => (
                 <section key={section.id} id={section.id} className="contact-topic">
@@ -66,9 +69,6 @@ export default function ContactPage() {
                 </p>
               ) : null}
             </div>
-            <aside className="contact-form-col" aria-labelledby="contact-form-title">
-              <ContactForm t={t} path="/contact/" />
-            </aside>
             </div>
           </article>
         </Section>

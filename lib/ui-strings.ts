@@ -51,11 +51,9 @@ const primary = {
   workingLine: "Working on your photo now — everything stays on this device.",
 
   // Status strip
-  statusIdle: "Your photo stays on your device.",
-  statusIdleLine: "Nothing is uploaded, stored or sent.",
-  statusWorking: "Match in progress — nothing leaves this device.",
-  statusDone: "Matched. Nothing left this device.",
-  statusCancelled: "Cancelled — nothing was stored.",
+  statusWorking: "Match in progress.",
+  statusDone: "Match complete.",
+  statusCancelled: "Cancelled.",
 
   // Errors
   errorNoFace: "No face found in that photo",

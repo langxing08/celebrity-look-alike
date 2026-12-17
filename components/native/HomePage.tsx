@@ -9,6 +9,7 @@ import { siteConfig } from "@/lib/site-config";
 import CelebrityMatchTool from "./CelebrityMatchTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import raw from "@/content/home.json";
+import { SCORE_BANDS } from "@/lib/celebrity/score-bands";
 
 type SectionRow = {
   id: string;
@@ -78,35 +79,6 @@ function MatchPipelineFigure() {
   );
 }
 
-function ScoreReadsTable() {
-  return (
-    <div className="ss-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">The similarity % reads</th>
-            <th scope="col">It barely registers</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Distances and angles between facial landmarks</td>
-            <td>Hair</td>
-          </tr>
-          <tr>
-            <td>Face structure — how your bone layout sits beside a twin&apos;s</td>
-            <td>Makeup</td>
-          </tr>
-          <tr>
-            <td>Geometry only, computed on your own device</td>
-            <td>Expression</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 function PhotoPrivacyTable() {
   return (
     <div className="ss-scroll">
@@ -165,42 +137,8 @@ function MatchMeaningTable() {
   );
 }
 
-function FaqGlanceTable() {
-  return (
-    <div className="ss-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">The question in brief</th>
-            <th scope="col">The answer</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Where does your photo go?</td>
-            <td>Nowhere — the match runs in your browser, on your own device</td>
-          </tr>
-          <tr>
-            <td>Do you need an account?</td>
-            <td>No account, no sign-up — drop a photo and run</td>
-          </tr>
-          <tr>
-            <td>What does the similarity % mean?</td>
-            <td>An entertainment read — a conversation starter, not a verdict or a scientific measure</td>
-          </tr>
-          <tr>
-            <td>What do you get?</td>
-            <td>Ranked celebrity matches, each with a similarity percentage</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 function sectionAside(id: string) {
-  if (id === "who-do-i-look-like") return <MatchPipelineFigure />;
-  if (id === "reading-your-score") return <ScoreReadsTable />;
+  if (id === "how-it-works") return <MatchPipelineFigure />;
   if (id === "your-photo-stays-yours") return <PhotoPrivacyTable />;
   if (id === "what-a-match-does-not-mean") return <MatchMeaningTable />;
   return undefined;
@@ -239,7 +177,7 @@ export default function HomePage() {
         </HeroTool>
 
         {how ? (
-          <Section id={how.id} title={how.title} lead={how.body}>
+          <Section id={how.id} title={how.title} lead={how.body} aside={sectionAside(how.id)}>
             <ol className="ss-steps">
               {how.steps?.map((s) => (
                 <li key={s.title}>
@@ -251,23 +189,38 @@ export default function HomePage() {
           </Section>
         ) : null}
 
-        {body.map((section) => (
-          <Section
-            key={section.id}
-            id={section.id}
-            title={section.title}
-            lead={section.lead ?? section.body}
-            aside={sectionAside(section.id)}
-          >
-            {section.lead ? section.body : undefined}
-            {section.items?.length
-              ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
-              : null}
-          </Section>
-        ))}
+        {body.map((section) =>
+          section.id === "reading-your-score" ? (
+            <Section key={section.id} id={section.id} title={section.title} lead={section.lead ?? section.body} band>
+              {section.lead ? section.body : undefined}
+              <div className="ss-ledger">
+                {SCORE_BANDS.map((bandRow) => (
+                  <div className="ss-ledger-row" key={bandRow.range}>
+                    <span className="ss-ledger-range">{bandRow.range}</span>
+                    <span className="ss-ledger-label">{bandRow.label}</span>
+                    <span className="ss-ledger-note">{bandRow.note}</span>
+                  </div>
+                ))}
+              </div>
+            </Section>
+          ) : (
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              lead={section.lead ?? section.body}
+              aside={sectionAside(section.id)}
+            >
+              {section.lead ? section.body : undefined}
+              {section.items?.length
+                ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
+                : null}
+            </Section>
+          ),
+        )}
 
         {faqSection ? (
-          <Section id="faq" title={faqSection.title} lead={faqSection.body} aside={<FaqGlanceTable />}>
+          <Section id="faq" title={faqSection.title} lead={faqSection.body}>
             <Faq items={content.faq} />
             {content.updated ? (
               <p className="ss-updated">

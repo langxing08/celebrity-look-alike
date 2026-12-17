@@ -160,7 +160,7 @@ export default function CelebrityMatchTool({
     ctx.drawImage(src, 0, 0);
     const points = pointsRef.current;
     if (!points) return;
-    ctx.fillStyle = "rgba(233, 180, 76, 0.95)";
+    ctx.fillStyle = "rgba(232, 180, 75, 0.95)";
     for (const p of points) {
       ctx.beginPath();
       ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
@@ -530,6 +530,14 @@ export default function CelebrityMatchTool({
     filter === "all" ? true : filter === "women" ? m.celeb.gender === "f" : m.celeb.gender === "m",
   );
   const rankOf = (m: MatchRow) => (result ? result.matches.indexOf(m) + 1 : 0);
+  // CC licence → its deed page ("CC BY-SA 4.0" → /licenses/by-sa/4.0/); anything
+  // else falls back to the licence index so the link never dead-ends.
+  const licenseDeed = (license: string): string => {
+    const m = license.match(/^CC\s+([A-Z-]+)\s+([0-9.]+)$/);
+    return m
+      ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/`
+      : "https://creativecommons.org/licenses/";
+  };
 
   const input = (
     <div className="ss-input-col">
@@ -629,12 +637,12 @@ export default function CelebrityMatchTool({
 
       <PrimaryAction
         aria-busy={phase === "working" || undefined}
+        aria-disabled={!photo && phase !== "working" ? true : undefined}
         data-tool-primary=""
         onClick={start}
       >
         {phase === "working" ? t.primaryWorking : photo ? t.primaryReady : t.primaryNotReady}
       </PrimaryAction>
-      {!photo && phase !== "working" ? <p className="ss-hint">{t.primaryNotReady}</p> : null}
       {photo && phase !== "working" ? (
         <button type="button" className="ss-secondary ss-replace" onClick={reset}>{t.reset}</button>
       ) : null}
@@ -643,12 +651,11 @@ export default function CelebrityMatchTool({
 
   const railPane = (
     <div className="ss-rail">
-      <p className={join("ss-status", `is-${phase}`)} aria-live="polite">
-        <strong>
-          {phase === "working" ? t.statusWorking : phase === "done" ? t.statusDone : t.statusIdle}
-        </strong>
-        {phase === "working" || phase === "done" ? null : <span>{t.statusIdleLine}</span>}
-      </p>
+      {phase === "working" || phase === "done" ? (
+        <p className={join("ss-status", `is-${phase}`)} aria-live="polite">
+          <strong>{phase === "working" ? t.statusWorking : t.statusDone}</strong>
+        </p>
+      ) : null}
       {rail}
     </div>
   );
@@ -669,7 +676,7 @@ export default function CelebrityMatchTool({
         state={frameState}
         error={errorCode ?? undefined}
         input={input}
-        result={railPane}
+        result={phase === "empty" ? null : railPane}
         className="ss-tool-match"
       >
       <div className="ss-result" data-tool-output="" ref={resultRef}>
@@ -829,6 +836,19 @@ export default function CelebrityMatchTool({
 
           <p className="ss-credits">
             <strong>{t.creditsTitle}</strong> {t.creditsNote}
+            {visible.map((m) => (
+              <span className="ss-credit" key={m.celeb.id}>
+                {" "}
+                <a href={m.celeb.avatarSource} target="_blank" rel="noopener noreferrer">
+                  {m.celeb.name} — {m.celeb.avatarCredit}
+                </a>{" "}
+                (
+                <a href={licenseDeed(m.celeb.avatarLicense)} target="_blank" rel="noopener noreferrer">
+                  {m.celeb.avatarLicense}
+                </a>
+                )
+              </span>
+            ))}
           </p>
 
           <div className="ss-share">

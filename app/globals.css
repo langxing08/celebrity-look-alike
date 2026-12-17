@@ -4,53 +4,76 @@
 /* Lettering, self-hosted (public/fonts, latin subset — no runtime fetch
    and no dependency outside the project root). */
 @font-face {
-  font-family: "Yeseva One";
+  font-family: "Bodoni Moda";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/yeseva-one-latin-400-normal.woff2") format("woff2");
+  src: url("/fonts/bodoni-moda-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Karla";
+  font-family: "Bodoni Moda";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 600;
   font-display: swap;
-  src: url("/fonts/karla-latin-400-normal.woff2") format("woff2");
+  src: url("/fonts/bodoni-moda-latin-600-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Karla";
+  font-family: "Bodoni Moda";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/karla-latin-700-normal.woff2") format("woff2");
+  src: url("/fonts/bodoni-moda-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/familjen-grotesk-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/familjen-grotesk-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/familjen-grotesk-latin-700-normal.woff2") format("woff2");
 }
 
 /* ============================================================
    Celebrity Look Alike — the site's own look.
 
-   The world: an awards night. Deep cinema green around everything,
-   one gold spotlight on the thing that matters (the match), Yeseva
-   One as the marquee lettering, Karla for everything printed on
-   the programme. Geometry stays the platform kit's (app/frame.css);
+   The world: a casting sheet under the marquee. Oxblood velvet around
+   everything, gold ink on the thing that matters (the match), Bodoni
+   Moda as the marquee lettering, Familjen Grotesk for everything
+   printed on the sheet. Geometry stays the platform kit's (app/frame.css);
    colour, type and motion are decided here.
    ============================================================ */
 
 :root {
   /* Ground and ink */
-  --background: #12241E;
-  --surface: #1B352B;
-  --surface-alt: #24453A;
-  --text: #F2EDE2;
-  --text-muted: #AFC6B8;
-  --text-dim: #AFC6B8;
-  --line: #3A5647;
-  --edge: #7E9C8D; /* control edges: 3:1+ against card and page grounds */
+  --background: #1C0D13;
+  --surface: #2B161D;
+  --surface-alt: #33202A;
+  --text: #F6ECE4;
+  --text-muted: #C9B4AC;
+  --text-dim: #C9B4AC;
+  --line: #4A2A33;
+  --edge: #B29599; /* control edges: 3:1+ against card and page grounds */
   /* The gold spotlight */
-  --accent: #E9B44C;
-  --accent-strong: #F2C466;
-  --on-accent: #221A05;
-  --accent-soft: rgba(233, 180, 76, 0.12);
-  --accent-line: rgba(233, 180, 76, 0.55);
+  --accent: #E8B44B;
+  --accent-strong: #F3CE86;
+  --accent-deep: #D9A63C; /* filled-button hover: the gold deepens, never pales */
+  --accent-press: #C7932F;
+  --on-accent: #2B161D;
+  --accent-soft: rgba(232, 180, 75, 0.12);
+  --accent-line: rgba(232, 180, 75, 0.55);
   /* Status colours, quiet relations of the palette */
   --ok: #8CC7A6;
   --ok-soft: rgba(140, 199, 166, 0.13);
@@ -59,13 +82,13 @@
   --bad-soft: rgba(232, 162, 144, 0.12);
   --bad-line: rgba(232, 162, 144, 0.55);
   /* Shape and motion */
-  --radius: 10px;
-  --radius-control: 10px;
-  --radius-lg: 14px;
+  --radius: 12px;
+  --radius-control: 12px;
+  --radius-lg: 18px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   /* Lettering */
-  --font-display: "Yeseva One", Georgia, "Times New Roman", serif;
-  --font-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-body: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* ---------- Base ---------- */
@@ -81,14 +104,15 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, .ss-brand, .ss-billing-name {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.12; margin: 0 0 var(--space-m, 16px); text-wrap: balance; }
@@ -132,7 +156,7 @@ main h1, .ss-hero-head h1 { max-width: var(--ss-lead); }
 main h2, main h3 { max-inline-size: var(--ss-measure); }
 main .ss-lead { max-inline-size: var(--ss-measure); }
 
-/* The stage card: one cinema-green card with a gold-edged upload. */
+/* The stage card: one oxblood card with a gold-edged upload. */
 .ss-tool-match.ss-tool {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -168,7 +192,7 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
   inset-block-start: 6%;
   background: var(--accent);
   border-radius: 2px;
-  box-shadow: 0 0 14px rgba(233, 180, 76, 0.45);
+  box-shadow: 0 0 14px rgba(232, 180, 75, 0.45);
   animation: ss-scan 2.2s var(--ease) infinite;
 }
 @keyframes ss-scan {
@@ -266,7 +290,7 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 .ss-select {
   appearance: none;
   padding-inline-end: 36px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'><path d='M1 1l5 5 5-5' stroke='%23E9B44C' stroke-width='2' stroke-linecap='round'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'><path d='M1 1l5 5 5-5' stroke='%23E8B44B' stroke-width='2' stroke-linecap='round'/></svg>");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 12px;
@@ -464,8 +488,10 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 
 /* ---------- Buttons: one family, three faces ---------- */
 
-.ss-primary:where(:hover, :focus-visible) { background: var(--accent-strong); }
-.ss-primary:active { background: #C99833; transform: translateY(1px); }
+.ss-primary:where(:hover, :focus-visible) { background: var(--accent-deep); }
+.ss-primary:active { background: var(--accent-press); transform: translateY(1px); }
+/* Not ready: the same fill and hue, faded — never greyed out. */
+.ss-primary[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 .ss-secondary:where(:hover, :focus-visible) { border-color: var(--accent); background: var(--accent-soft); }
 .ss-secondary:active { transform: translateY(1px); }
@@ -489,8 +515,8 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
   text-decoration: none;
   cursor: pointer;
 }
-.ss-primary-link:where(:hover, :focus-visible) { background: var(--accent-strong); color: var(--on-accent); }
-.ss-primary-link:active { background: #C99833; transform: translateY(1px); }
+.ss-primary-link:where(:hover, :focus-visible) { background: var(--accent-deep); color: var(--on-accent); }
+.ss-primary-link:active { background: var(--accent-press); transform: translateY(1px); }
 
 /* ---------- The contact page ---------- */
 
@@ -510,8 +536,7 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  /* The form is why this visitor came; it goes first on a phone. */
-  .contact-form-col { order: -1; }
+  /* The form keeps its first place on a phone; it is first in the DOM. */
 }
 
 .cf-form {
@@ -627,7 +652,7 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 .ss-skip:focus-visible { transform: none; outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* Footer: one tone step down from the page ground, columns from the kit. */
-.ss-footer { background: #0F1F19; }
+.ss-footer { background: #140A0E; }
 .ss-footer-title {
   font-family: var(--font-body);
   font-weight: 700;
@@ -664,6 +689,39 @@ main > .ss-hero + .ss-section { padding-block-start: 0; }
 /* FAQ separates by space, not hairlines (the kit's default draws borders). */
 main .ss-faq { border-block-start: 0; }
 main .ss-faq-item { border-block-end: 0; margin-block-end: 4px; }
+
+/* Score bands: the reading-your-score ledger (comp row 3) — one row per band,
+   printed from lib/celebrity/score-bands.ts, sitting one tone step above the
+   section band; rows stack as cards on a phone. */
+.ss-ledger { display: grid; gap: 10px; margin: 18px 0 0; }
+.ss-ledger-row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 12rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 13px 18px;
+}
+.ss-ledger-range {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--accent-strong);
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+.ss-ledger-label { margin: 0; font-weight: 600; color: var(--ink); }
+.ss-ledger-note { margin: 0; color: var(--quiet); }
+@media (max-width: 720px) {
+  .ss-ledger-row { grid-template-columns: auto 1fr; }
+  .ss-ledger-note { grid-column: 1 / -1; }
+}
+
+/* The portraits' visible attribution: photographer and licence are links per
+   portrait (CC BY-SA requires credit + link), separated by spaced dots. */
+.ss-credit { white-space: normal; }
+.ss-credit + .ss-credit::before { content: " · "; color: var(--quiet); }
+.ss-credits a { color: var(--accent-strong); }
 
 /* Comparison tables: a column header keeps its words on one line — the column
    never narrows below the header's own words (at 390px "Upload-based finders"

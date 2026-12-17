@@ -16,11 +16,11 @@ export type ResultCardData = {
   story?: boolean;
 };
 
-const INK = "#F2EDE2";
-const DIM = "#AFC6B8";
-const GOLD = "#E9B44C";
-const GREEN = "#12241E";
-const PANEL = "#1B352B";
+const INK = "#F6ECE4";
+const DIM = "#C9B4AC";
+const GOLD = "#E8B44B";
+const VELVET = "#1C0D13";
+const PANEL = "#2B161D";
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
   ctx.beginPath();
@@ -45,14 +45,14 @@ function clippedPhoto(ctx: CanvasRenderingContext2D, photo: HTMLCanvasElement | 
     ctx.drawImage(photo, sx, sy, side, side, x, y, size, size);
   }
   ctx.restore();
-  ctx.strokeStyle = "rgba(233, 180, 76, 0.55)";
+  ctx.strokeStyle = "rgba(232, 180, 75, 0.55)";
   ctx.lineWidth = 4;
   roundRect(ctx, x, y, size, size, 28);
   ctx.stroke();
 }
 
 function scoreBar(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, score: number): void {
-  ctx.fillStyle = "rgba(175, 198, 184, 0.25)";
+  ctx.fillStyle = "rgba(201, 180, 172, 0.25)";
   roundRect(ctx, x, y, w, 10, 5);
   ctx.fill();
   ctx.fillStyle = GOLD;
@@ -67,10 +67,10 @@ export function drawResultCard(canvas: HTMLCanvasElement, data: ResultCardData):
   const W = canvas.width;
   const H = canvas.height;
   const story = H > W;
-  const display = `"Yeseva One", Georgia, "Times New Roman", serif`;
-  const text = `Karla, Arial, sans-serif`;
+  const display = `"Bodoni Moda", Georgia, "Times New Roman", serif`;
+  const text = `Familjen Grotesk, Arial, sans-serif`;
 
-  ctx.fillStyle = GREEN;
+  ctx.fillStyle = VELVET;
   ctx.fillRect(0, 0, W, H);
 
   // A quiet top rule of gold, the card's one flourish.
@@ -128,7 +128,7 @@ export function drawResultCard(canvas: HTMLCanvasElement, data: ResultCardData):
 
   // Footer: where the card was made.
   const footY = H - (story ? 110 : 72);
-  ctx.fillStyle = "rgba(175, 198, 184, 0.5)";
+  ctx.fillStyle = "rgba(201, 180, 172, 0.5)";
   ctx.fillRect(64, footY - 48, W - 128, 2);
   ctx.fillStyle = DIM;
   ctx.font = `600 ${story ? 32 : 26}px ${text}`;
