@@ -1,0 +1,88 @@
+{
+  "title": "How to Find Your Celebrity Look Alike: Step-by-Step Guide",
+  "description": "A step-by-step guide to finding your celebrity look alike in your browser: take a good selfie, run the on-device match, and read your top 5 named results.",
+  "h1": "How to Find Your Celebrity Look Alike",
+  "heroText": "You want to know which celebrity you look like — and you want the answer now, without signing up for anything or handing your photo to a server. That is exactly what the [tool on our homepage](/) does: you upload a selfie, the matching runs entirely on your own device, and within seconds you get a named top 5 list ranked by face similarity. This guide walks you through each step, shows you how to take the kind of photo that matches well, and explains how to read your results — so when you find your celebrity look alike, you'll know what the score is actually telling you.",
+  "ctas": [
+    {
+      "label": "Find your celebrity look alike",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "five-steps-to-your-match",
+      "title": "How to find your celebrity look alike in five steps",
+      "body": "The whole process happens in your browser on one page — there is no app to install and no account to create. Here is what to do, from opening the tool to reading your results.",
+      "items": [
+        {
+          "title": "1. Open the look alike finder",
+          "body": "Head to the [homepage tool](/). It loads the face model and the celebrity reference library straight into the page, so everything after this step runs locally on your device."
+        },
+        {
+          "title": "2. Upload your selfie",
+          "body": "Use the upload area to pick a photo from your device or snap one on the spot. The photo loads into the page's memory on your phone or computer — it is not transmitted anywhere while it sits there."
+        },
+        {
+          "title": "3. Let the browser detect your face",
+          "body": "A face detection model running in your browser finds the face in your photo and checks it's usable: visible, reasonably frontal, one face. If it can't lock onto a face cleanly, it will ask you to try another photo rather than guess."
+        },
+        {
+          "title": "4. The tool measures your face",
+          "body": "Once the face is located, the model places landmarks across it — eyes, nose, jaw — and from those computes face embeddings: a set of numbers that summarizes the geometry of your face. Two faces that look alike produce embeddings that sit close together, which is what makes the comparison possible."
+        },
+        {
+          "title": "5. Read your named top 5",
+          "body": "Your face embeddings are compared against the celebrity library, and the closest profiles become your results: five named celebrities, ranked by face similarity score, on a result card you can save or share. If the top name feels off, the retest option lets you run a different photo in seconds — and if you're curious how the numbers behind this work, the [method explainer](/how-does-celebrity-look-alike-work/) covers detection, measurement and scoring in detail."
+        }
+      ]
+    },
+    {
+      "id": "take-a-good-selfie",
+      "title": "Take a selfie that matches well",
+      "body": "The quality of your result starts with the quality of your photo, because the model can only measure what it can clearly see. Before you run the [look alike tool](/), set your photo up right:",
+      "items": [
+        {
+          "title": "Light your face evenly",
+          "body": "Strong shadow hides features and shifts the landmarks your face embeddings are built from. Soft, even light — near a window or outdoors in shade — works best. Avoid a bright light source directly behind you."
+        },
+        {
+          "title": "Face the camera directly",
+          "body": "A straight-on shot puts your features in their most reliable positions. Sharp angles and tilted head poses distort the geometry the model measures."
+        },
+        {
+          "title": "Keep one face in frame",
+          "body": "Only your face. Extra faces in the photo confuse detection, and cropped-in group photos usually don't leave enough detail to measure well."
+        },
+        {
+          "title": "Uncover your face",
+          "body": "Sunglasses, heavy hair across the face, masks and large hands all block the landmarks the model needs. A clear, sharp, unobstructed selfie gives the cleanest match — and if your first attempt misses one of these, just retake it and run the tool again."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-results",
+      "title": "Reading your score and comparing matches",
+      "body": "Each of your five results carries a face similarity score. It measures how closely your face embeddings sit next to that celebrity's in the numeric space the model uses — nothing more. A high score means the two faces measure as near neighbors, which is why a close match feels instantly convincing: you can often see the resemblance yourself. A distant match sits further out, and those results tend to feel like a stretch rather than a twin — which is useful information, not a failure. The honest move when your top result feels wrong is to compare the rest of your top 5: sometimes the second or third name clicks where the first doesn't, because people often resemble several celebrities in different features. And since a different photo produces slightly different measurements, retesting with another well-lit frontal selfie is the easiest way to see which match holds up. If you'd rather run the same question through a differently framed version of the tool, the [what celebrity do I look like](/what-celebrity-do-i-look-like/) page carries the same matching with its own take on the results."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my photo uploaded anywhere when I find my celebrity look alike?",
+      "answer": "No. The photo you pick is processed on your own device, inside your browser — detection, measurement and comparison all happen there, and the photo is never uploaded to a server. Nothing is stored after you close the page. That is a property of how the tool is built, not a policy promise on top of a server pipeline."
+    },
+    {
+      "question": "What does a celebrity doppelganger match actually mean?",
+      "answer": "It means your face measured close to that celebrity's reference face by the model's method — a fun, entertainment-grade comparison, not a scientific assessment of your face. It doesn't mean you share genetics, and no tool in this category can honestly quote an accuracy rate, including this one. Read the top result as the model's best guess among the celebrities it knows."
+    },
+    {
+      "question": "What should I do if no face is detected in my photo?",
+      "answer": "Retake the photo with the tips from this guide: face the camera directly, light your face evenly, keep just one face in frame, and make sure nothing covers your features. Very dark, very blurry or heavily angled photos are the usual culprits. The tool would rather ask you for a clearer photo than guess at a face it can't measure."
+    },
+    {
+      "question": "Do I need an account, and does it cost anything?",
+      "answer": "No account and no payment — the tool on the [homepage](/) is free to use, as many times as you like, with no sign-up step between you and your results."
+    }
+  ]
+}
