@@ -10,6 +10,12 @@
 // photo.
 
 import rosterData from "./roster.json";
+import type {
+  FaceDetection,
+  FaceLandmarks68,
+  WithFaceDescriptor,
+  WithFaceLandmarks,
+} from "@vladmandic/face-api";
 
 export type Geom = {
   /** face width / face height */
@@ -202,18 +208,43 @@ async function importFaceApi() {
 }
 
 /** One photo in, one outcome out. Multiple faces are reported, never
- * guessed between; no face is a named error. */
+ * guessed between; no face is a named error.
+ *
+ * Detection runs as a cascade of passes so real-world selfies (side
+ * lighting, a slight angle, a smaller face in frame) are not dropped by
+ * one strict threshold: the default settings first, then a larger input
+ * grid, then a looser threshold. The first pass that finds exactly one
+ * face wins; a pass that finds more than one is reported as multi_face;
+ * only when every pass finds none is the photo rejected as no_face. */
+const DETECT_PASSES = [
+  { inputSize: 416, scoreThreshold: 0.35 },
+  { inputSize: 608, scoreThreshold: 0.25 },
+  { inputSize: 416, scoreThreshold: 0.15 },
+] as const;
+
+type DetectedFace = WithFaceDescriptor<
+  WithFaceLandmarks<{ detection: FaceDetection }, FaceLandmarks68>
+>;
+
 export async function analyzePhoto(
   faceapi: FaceApiModule,
   canvas: HTMLCanvasElement,
   token: CancelToken,
 ): Promise<DetectOutcome> {
   if (token.cancelled) return { kind: "no_face" };
-  const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.35 });
-  const faces = await faceapi.detectAllFaces(canvas, options).withFaceLandmarks().withFaceDescriptors();
-  if (token.cancelled) return { kind: "no_face" };
+  let faces: DetectedFace[] = [];
+  for (const pass of DETECT_PASSES) {
+    const options = new faceapi.TinyFaceDetectorOptions({
+      inputSize: pass.inputSize,
+      scoreThreshold: pass.scoreThreshold,
+    });
+    faces = await faceapi.detectAllFaces(canvas, options).withFaceLandmarks().withFaceDescriptors();
+    if (token.cancelled) return { kind: "no_face" };
+    if (faces.length === 1) break;
+    if (faces.length > 1) return { kind: "multi_face" };
+    // faces.length === 0: try the next, more forgiving pass.
+  }
   if (faces.length === 0) return { kind: "no_face" };
-  if (faces.length > 1) return { kind: "multi_face" };
   const face = faces[0];
   const box = face.detection.box;
   const points = face.landmarks.positions;

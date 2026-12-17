@@ -529,8 +529,11 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 .contact-section .ss-body { max-inline-size: none; }
 
 .contact-grid {
+  /* The short form leads above the long prose: one column, no empty
+     side column on wide screens. The prose sections below span the
+     full container; their text keeps the kit's measure. */
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-l, 28px);
   align-items: start;
 }
@@ -538,12 +541,7 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 .contact-topic { display: flex; flex-direction: column; gap: var(--space-xs, 8px); }
 .contact-topic h2 { margin: 0; }
 .contact-topic p { margin: 0; }
-.contact-form-col { min-inline-size: 0; }
-
-@media (max-width: 900px) {
-  .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  /* The form keeps its first place on a phone; it is first in the DOM. */
-}
+.contact-form-col { min-inline-size: 0; max-inline-size: var(--ss-measure); }
 
 .cf-form {
   display: flex;
