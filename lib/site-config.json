@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Celebrity Look Alike — See Which Celebrity You Look Like",
-      "description": "Upload one selfie and see which celebrity you look like: ranked matches with a similarity percentage, free, no sign-up — your photo never leaves your device.",
+      "description": "Find your celebrity look alike free: upload one selfie, get ranked matches with a similarity percentage — no sign-up, your photo never leaves your device.",
       "index": true,
       "canonical": "/",
       "navLabel": "Find Your Look Alike",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:874e406a6fb63a37aa444a0564c9e22120a616485d25e253efe3bc0678bb63b3",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-17"
     },
     {
       "path": "/contact/",
@@ -1282,6 +1282,7 @@
   ],
   "footerNote": "Celebrity Look Alike is an independent site run by its owner and is not affiliated with, endorsed by, or connected to any celebrity named in a result. Matches are for fun and are not a measure of identity, beauty or worth.",
   "attribution": false,
+  "contactEmail": "hello@lookalikeface.com",
   "analyticsTags": {
     "ga4": "G-F0955VWX07",
     "clarity": "zu8huovvpw",

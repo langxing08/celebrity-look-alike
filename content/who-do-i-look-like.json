@@ -16,6 +16,36 @@
       ]
     },
     {
+      "id": "friends-guess-this-measures",
+      "title": "Your friends guess. This measures.",
+      "body": "People answer this question with vibes: you both have dark hair, so you look like them. The tool answers with numbers, comparing the actual geometry of your face against a reference library.",
+      "items": [
+        {
+          "title": "Closer than hair colour",
+          "body": "The match reads how far apart your facial landmarks sit, the distances and angles a casting director would never measure by eye."
+        },
+        {
+          "title": "Ranked, not picked",
+          "body": "You get the closest faces in order, each with a similarity score, not a single confident guess."
+        }
+      ]
+    },
+    {
+      "id": "fun-ways-to-use-it",
+      "title": "Fun ways to use it",
+      "body": "The result card makes the answer easy to share, which is half the point.",
+      "items": [
+        {
+          "title": "Settle the debate",
+          "body": "Everyone at the table thinks they look like a different actor lookalike. Run all the selfies and compare score cards."
+        },
+        {
+          "title": "Find your type across eras",
+          "body": "Your closest match may come from a decade you never watched. The library covers music, film and television figures from several regions."
+        }
+      ]
+    },
+    {
       "id": "go-deeper",
       "title": "One clear selfie is all the engine needs",
       "body": "The whole match runs on the photo you give it: detection finds the face, the signature encodes it, the comparison ranks it against the roster — the same steps, whoever the face belongs to.",

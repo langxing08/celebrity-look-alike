@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "four-steps",
+      "id": "the-four-steps",
       "title": "The four steps, from photo to result",
       "body": "When you upload a selfie, the tool runs a short pipeline. Every step happens in your browser — there is no upload to a server and no waiting in a queue.",
       "items": [
@@ -45,7 +45,7 @@
       "body": "Celebrity faces are prepared the same way ahead of time: each reference photo becomes a pre-computed celebrity descriptor in the tool's library. Matching is then a distance calculation. The tool measures how far your face descriptor sits from each celebrity descriptor — the smaller the distance, the more alike the two faces — and ranks the library by that distance. The profiles at the top of that ranking are the matches you see. Because the library is bundled with the page, this comparison never leaves your browser either."
     },
     {
-      "id": "reading-the-score",
+      "id": "what-the-score-means",
       "title": "What the similarity score means",
       "body": "The score you see with each match is a closeness measure: how near your face descriptor sits to that celebrity's descriptor in the numeric space the model uses. That is all it is. It is not a beauty rating, not a percentage of how much of your face matches, and not an accuracy figure — no tool can honestly produce one of those, and this one doesn't claim to. A high score means the two faces measure closely by this method; a lower one means the model sees more distance. Read it as a fun comparison, and the higher-ranked match as the model's best guess among the profiles it knows."
     },
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "id": "privacy",
+      "id": "why-browser-not-server",
       "title": "Why your photo never leaves your browser",
       "body": "Everything described above — detection, measurement, comparison, result — runs in memory on your own device. Your photo is never uploaded, nothing is stored, and no server ever sees it. This is not a promise bolted on top of a server pipeline; it is how the tool is built, and it is audited with a zero-upload network check before every release to confirm the page makes no photo traffic at all. The full detail is in the [privacy policy](/privacy/)."
     },
