@@ -139,7 +139,7 @@ function MatchMeaningTable() {
 
 function sectionAside(id: string) {
   if (id === "how-it-works") return <MatchPipelineFigure />;
-  if (id === "your-photo-stays-yours") return <PhotoPrivacyTable />;
+  if (id === "privacy") return <PhotoPrivacyTable />;
   if (id === "what-a-match-does-not-mean") return <MatchMeaningTable />;
   return undefined;
 }
@@ -190,7 +190,7 @@ export default function HomePage() {
         ) : null}
 
         {body.map((section) =>
-          section.id === "reading-your-score" ? (
+          section.id === "what-the-score-means" ? (
             <Section key={section.id} id={section.id} title={section.title} lead={section.lead ?? section.body} band>
               {section.lead ? section.body : undefined}
               <div className="ss-ledger">

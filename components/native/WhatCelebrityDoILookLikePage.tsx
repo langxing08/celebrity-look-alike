@@ -132,7 +132,7 @@ function MatchLimitsTable() {
 function sectionAside(id: string) {
   if (id === "how-the-match-is-made") return <MatchRunFigure />;
   if (id === "what-your-result-looks-like") return <ResultPartsTable />;
-  if (id === "honest-limits") return <MatchLimitsTable />;
+  if (id === "the-honest-answer") return <MatchLimitsTable />;
   return undefined;
 }
 
