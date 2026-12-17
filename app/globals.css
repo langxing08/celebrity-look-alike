@@ -304,20 +304,26 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 
 /* ---------- The result: the billing card, the reading, the list ---------- */
 
-.ss-result { display: flex; flex-direction: column; gap: var(--space-m, 16px); margin-block-start: var(--space-s, 12px); animation: ss-rise 0.45s var(--ease) both; }
+.ss-result { display: flex; flex-direction: column; gap: 18px; margin-block-start: var(--space-s, 12px); animation: ss-rise 0.45s var(--ease) both; }
 .ss-result-head { display: flex; flex-direction: column; gap: 4px; }
 .ss-result-title { margin: 0; }
 .ss-result-disclaimer { margin: 0; color: var(--text-muted); font-size: 0.875rem; }
 
 .ss-billing {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-m, 16px);
+  /* A small fixed portrait and tight internal spacing keep the whole loop —
+     answer, downloads, filters — inside the first desktop screen after a
+     run (1440×900); the ranked roster flows below it. */
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: 18px;
   align-items: center;
-  padding: var(--space-m, 16px);
+  padding: 18px;
   border: 1px solid var(--accent-line);
   border-radius: var(--radius-lg);
   background: var(--surface-alt);
+}
+@media (max-width: 720px) {
+  .ss-billing { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
 }
 .ss-billing-photo canvas { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius); }
 .ss-billing-score { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-inline-size: 0; }
@@ -745,3 +751,21 @@ main thead th { white-space: nowrap; }
 
 /* Inner-page heads open at display size so the page has one clear lead. */
 .page-head h1 { font-size: clamp(2.35rem, 4.4vw, 3.2rem); }
+
+/* ── Tool pages keep one content edge ───────────────────────────────────────────
+   frame.css centres a section whose children are all reading prose on its own
+   --ss-measure column. A tool page's other sections, its tables, asides and the
+   tool itself all sit on the full feature column, so a centred reading section
+   breaks the page's one shared left edge (build check 2026-12-17: the FAQ block
+   landed at x=420 while every other block shared x=120). Keep those sections on
+   the feature column at the shared edge; --ss-measure still caps the prose and
+   FAQ rows, so the text keeps its reading width. The legal and guide pages
+   (they render through legal.tsx) join them: there exactly one section per
+   page qualified as all-reading (privacy's Cookies, the guide's Common
+   questions) and centred at x=420 while the rest of the page sat at x=120 —
+   the same lurch, so every page of the site keeps one content edge. */
+main:has([data-capability="celebrity-match"]) .ss-section[data-reading]:not([data-brief]) > .ss-container,
+main:has(> article.doc-body) .ss-section[data-reading]:not([data-brief]) > .ss-container {
+  grid-column: feature;
+  margin-inline: 0;
+}

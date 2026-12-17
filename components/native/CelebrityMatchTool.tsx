@@ -764,15 +764,11 @@ export default function CelebrityMatchTool({
             </div>
           </div>
 
-          <div className="ss-reading">
-            <h4 className="ss-reading-title">{t.faceReadingTitle}</h4>
-            <ul className="ss-reading-list">
-              <li><span className="ss-reading-key">{t.faceShape}</span><strong>{result.reading.faceShape}</strong><em>{t.funEstimate}</em></li>
-              <li><span className="ss-reading-key">{t.eyeType}</span><strong>{result.reading.eyeType}</strong><em>{t.funEstimate}</em></li>
-              <li><span className="ss-reading-key">{t.eyeColour}</span><strong>{result.reading.eyeColour}</strong><em>{t.funEstimate}</em></li>
-              <li><span className="ss-reading-key">{t.skinTone}</span><strong>{result.reading.skinTone}</strong><em>{t.funEstimate}</em></li>
-            </ul>
-            <p className="ss-reading-note">{t.faceReadingNote}</p>
+          <div className="ss-share">
+            <button type="button" className="ss-action-btn" data-tool-download="square" onClick={() => download(false)}>{t.downloadSquare}</button>
+            <button type="button" className="ss-action-btn" data-tool-download="story" onClick={() => download(true)}>{t.downloadStory}</button>
+            <button type="button" className="ss-action-btn" onClick={() => void share()}>{t.share}</button>
+            {shareMsg ? <p className="ss-share-note" role="status">{shareMsg}</p> : null}
           </div>
 
           <div className="ss-filters" role="group" aria-label={t.filterAria}>
@@ -834,6 +830,17 @@ export default function CelebrityMatchTool({
             ))}
           </ol>
 
+          <div className="ss-reading">
+            <h4 className="ss-reading-title">{t.faceReadingTitle}</h4>
+            <ul className="ss-reading-list">
+              <li><span className="ss-reading-key">{t.faceShape}</span><strong>{result.reading.faceShape}</strong><em>{t.funEstimate}</em></li>
+              <li><span className="ss-reading-key">{t.eyeType}</span><strong>{result.reading.eyeType}</strong><em>{t.funEstimate}</em></li>
+              <li><span className="ss-reading-key">{t.eyeColour}</span><strong>{result.reading.eyeColour}</strong><em>{t.funEstimate}</em></li>
+              <li><span className="ss-reading-key">{t.skinTone}</span><strong>{result.reading.skinTone}</strong><em>{t.funEstimate}</em></li>
+            </ul>
+            <p className="ss-reading-note">{t.faceReadingNote}</p>
+          </div>
+
           <p className="ss-credits">
             <strong>{t.creditsTitle}</strong> {t.creditsNote}
             {visible.map((m) => (
@@ -850,13 +857,6 @@ export default function CelebrityMatchTool({
               </span>
             ))}
           </p>
-
-          <div className="ss-share">
-            <button type="button" className="ss-action-btn" data-tool-download="square" onClick={() => download(false)}>{t.downloadSquare}</button>
-            <button type="button" className="ss-action-btn" data-tool-download="story" onClick={() => download(true)}>{t.downloadStory}</button>
-            <button type="button" className="ss-action-btn" onClick={() => void share()}>{t.share}</button>
-            {shareMsg ? <p className="ss-share-note" role="status">{shareMsg}</p> : null}
-          </div>
 
           <div className="ss-challenge">
             <h4 className="ss-challenge-title">{t.challengeIntro}</h4>

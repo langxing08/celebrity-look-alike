@@ -57,7 +57,7 @@ const primary = {
 
   // Errors
   errorNoFace: "No face found in that photo",
-  errorNoFaceFix: "Try a straight-on photo in good light: no sunglasses, no heavy shadow, one face only.",
+  errorNoFaceFix: "The scan finds no face in a flat, dark or blurry photo — try a straight-on shot in good light: no sunglasses, no heavy shadow, one face only.",
   errorMultiFace: "That photo has more than one face",
   errorMultiFaceFix: "Crop to one person and try again — the tool never guesses between faces.",
   errorGeneric: "The match could not finish",

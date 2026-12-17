@@ -37,7 +37,7 @@
     },
     {
       "id": "sample-face",
-      "title": "See a full round of results first, on a sample face",
+   "title": "See a full round of results on your first photo",
       "body": "Your first upload already shows it: one run of the engine, end to end, on the face in your photo — drawn and measured in your browser, so no photo of anyone leaves the device. That one run gives all three parts of a full result:",
       "items": [
         {
