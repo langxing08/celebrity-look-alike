@@ -66,7 +66,7 @@
       "items": [
         {
           "title": "What a generator does",
-          "body": "It edits or synthesizes an image, putting your face on a star's body or blending the two. The output is a picture, and it usually means sending your photo to a server that does the drawing."
+          "body": "It edits or synthesizes an image, putting your face on a star's body or blending the two. The output is a picture, and it usually means sending your photo to a server that does the drawing. That is what other generator tools do — not this site's tool: your photo never leaves your device."
         },
         {
           "title": "What this site does",
