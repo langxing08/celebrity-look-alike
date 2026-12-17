@@ -1286,6 +1286,7 @@
   "analyticsTags": {
     "ga4": "G-F0955VWX07",
     "clarity": "zu8huovvpw",
+    "gtm": "GTM-P8BKFQ5N",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "lookalikeface.com"
