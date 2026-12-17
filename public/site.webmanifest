@@ -1,0 +1,16 @@
+{
+  "name": "Celebrity Look Alike",
+  "short_name": "Celebrity Look Alike",
+  "description": "Upload a selfie and get your top 5 named celebrity look alike matches in seconds. Free, no sign-up — your photo never leaves your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1c0d13",
+  "theme_color": "#1c0d13",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

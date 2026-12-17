@@ -1,0 +1,1294 @@
+{
+  "title": "Celebrity Look Alike – Find Your Celebrity Twin Free",
+  "description": "Upload a selfie and get your top 5 named celebrity look alike matches in seconds. Free, no sign-up — your photo never leaves your browser.",
+  "brandName": "Celebrity Look Alike",
+  "domain": "lookalikeface.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Celebrity Look Alike — See Which Celebrity You Look Like",
+      "description": "Upload one selfie and see which celebrity you look like: ranked matches with a similarity percentage, free, no sign-up — your photo never leaves your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Find Your Look Alike",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "1ca51c90e39932e0e0bf0bce18d451f0f3d32bc9bcd29e613939dcf77954c0ef",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:874e406a6fb63a37aa444a0564c9e22120a616485d25e253efe3bc0678bb63b3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Celebrity Look Alike",
+      "description": "Reach the owner of Celebrity Look Alike through the message form: a result that looks wrong, a deletion request, a feature idea or a privacy question.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "47c20ed8344f96466d1e2f6187625716a6762b878a8a8e60214e1a082aea6441",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6028204e89da3d98fe0e3f6a99955e25d49d7f4ddecd859acc7eb13d9a52e153",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Your Photo Never Leaves Your Device",
+      "description": "Celebrity Look Alike processes your selfie entirely in your browser. No uploads, no accounts, no advertising or tracking cookies.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b3ae535cae3f630ebb2218538becf6754d9e93448e05329e28b523ad21b249e6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dba8a62b201278dfd4b28dfe3bfc76a99f0096326e3c3bcbb440f6d96879d32a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Celebrity Look Alike",
+      "description": "The terms for using Celebrity Look Alike: personal, non-commercial use, no accuracy guarantee, and no affiliation with the people the tool matches.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b0eb6367cf1ab0a2fc9289e6a27f890f850158a57acd0185f76110226c77d507",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fb530809a67c4ae274c212bc123ae42e1e6c80bd575a0cb4d66d7b443fe46f96",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Celebrity Look Alike",
+      "description": "How Celebrity Look Alike uses cookies: the site runs your celebrity lookalike match in your browser and stores no tracking cookies.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy — Celebrity Look Alike",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "925ba14014687c1fe9c3dc726edc8dddfb51b92abfae8a9ffb6eb2618d083a2a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:70491e90e43fa87345063d480e1636b72f91b800961f6bdc918b0e0200b20bcd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/face-similarity-test/",
+      "contentKey": "face-similarity-test",
+      "role": "tool_adjacent",
+      "title": "Face Similarity Test — Free, In Your Browser",
+      "description": "Run a free face similarity test right in your browser. Upload one photo, get a similarity percentage against celebrity faces — no account, no upload to any server.",
+      "index": true,
+      "navLabel": "Face Similarity Test",
+      "lastModified": "2026-12-13",
+      "canonical": "/face-similarity-test/"
+    },
+    {
+      "path": "/what-celebrity-do-i-look-like/",
+      "contentKey": "what-celebrity-do-i-look-like",
+      "role": "tool_variant",
+      "title": "What Celebrity Do I Look Like? Free Selfie Matcher",
+      "description": "Upload one selfie and see what celebrity you look like — ranked matches with a similarity percentage, free, processed in your browser, never uploaded.",
+      "index": true,
+      "navLabel": "What celebrity do I look like?",
+      "lastModified": "2026-12-14",
+      "canonical": "/what-celebrity-do-i-look-like/"
+    },
+    {
+      "path": "/face-attractiveness-test/",
+      "contentKey": "face-attractiveness-test",
+      "role": "tool_adjacent",
+      "title": "Face Attractiveness Test — What It Can and Cannot Tell You",
+      "description": "An honest look at face attractiveness tests: what symmetry and proportion can measure, what they can't, and how our free in-browser test works with no upload.",
+      "index": true,
+      "navLabel": "Face Attractiveness Test",
+      "lastModified": "2026-12-13",
+      "canonical": "/face-attractiveness-test/"
+    },
+    {
+      "path": "/who-do-i-look-like/",
+      "contentKey": "who-do-i-look-like",
+      "role": "tool_variant",
+      "title": "Who Do I Look Like? Free Face Match With Similarity Scores",
+      "description": "Upload a selfie and see who you look like — ranked matches with similarity percentages, processed in your browser, never uploaded.",
+      "index": true,
+      "navLabel": "Who Do I Look Like",
+      "lastModified": "2026-12-14",
+      "canonical": "/who-do-i-look-like/"
+    },
+    {
+      "path": "/celebrity-look-alike-generator/",
+      "contentKey": "celebrity-look-alike-generator",
+      "role": "tool_variant",
+      "title": "Celebrity Look Alike Generator — Free Selfie Match In Your Browser",
+      "description": "A free celebrity look alike generator: upload one selfie and get ranked celebrity matches with similarity percentages, processed entirely in your browser — no sign-up, no upload.",
+      "index": true,
+      "navLabel": "Look Alike Generator",
+      "lastModified": "2026-12-14",
+      "canonical": "/celebrity-look-alike-generator/"
+    },
+    {
+      "path": "/how-does-celebrity-look-alike-work/",
+      "contentKey": "how-does-celebrity-look-alike-work",
+      "role": "guide",
+      "title": "How Does a Celebrity Look Alike Work? Face Match Explained",
+      "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your browser.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-16",
+      "canonical": "/how-does-celebrity-look-alike-work/"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Find Your Look Alike",
+      "href": "/"
+    },
+    {
+      "label": "Face Similarity Test",
+      "href": "/face-similarity-test/"
+    },
+    {
+      "label": "Face Attractiveness Test",
+      "href": "/face-attractiveness-test/"
+    },
+    {
+      "label": "What celebrity do I look like?",
+      "href": "/what-celebrity-do-i-look-like/"
+    },
+    {
+      "label": "Look Alike Generator",
+      "href": "/celebrity-look-alike-generator/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/how-does-celebrity-look-alike-work/"
+    }
+  ],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Face Similarity Test",
+          "href": "/face-similarity-test/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-does-celebrity-look-alike-work/"
+        },
+        {
+          "label": "Attractiveness Test",
+          "href": "/face-attractiveness-test/"
+        }
+      ]
+    }
+  ],
+  "navMore": [],
+  "design": {
+    "background": "#1c0d13",
+    "surface": "#2b161d",
+    "text": "#f6ece4",
+    "accent": "#e8b44b",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One stage column: every page holds one full-width stage surf",
+    "navigationModel": "Header: brand left, four links grouped close, no CTA button",
+    "heroComposition": "One compact Bodoni display line set left, then the tool card",
+    "radiusFamily": "One family: 12px on controls and inputs, 18px on the tool ca",
+    "buttonGeometry": "Flat aged-gold fill with dark oxblood label, 48px minimum he",
+    "surfaceTreatment": "Surfaces are fills one tone step from the oxblood ground; th",
+    "backgroundTexture": "None — the ground stays one flat deep oxblood; light comes f",
+    "dataDisplay": "Facts set as ledger rows on a surface tone step — a score ba",
+    "iconLanguage": "No icon tiles; the only recurring glyph is the double-rule g",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "privacy",
+      "what-the-score-means",
+      "faq",
+      "start"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the result bill's entries enter in ranked order, top match f",
+      "while the model works a thin gold sweep crosses the tool car",
+      "a press deepens the gold one step"
+    ],
+    "typeScale": 1.6,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 70,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#1c0d13",
+      "surface": "#2b161d",
+      "text": "#f6ece4",
+      "accent": "#e8b44b",
+      "secondary": "#c9b4ac",
+      "gradient": {
+        "angle": 165,
+        "from": "#34211a",
+        "to": "#593f24"
+      },
+      "font": "'Familjen Grotesk','Helvetica Neue',sans-serif",
+      "headingFont": "'Bodoni Moda',Georgia,serif"
+    },
+    "variantDefaults": {
+      "hero": "H1 alone above the tool; no eyebrow, badge, paragraph or pic",
+      "tool": "One bounded surface-tone card; dropzone and primary button i",
+      "faq": "single-column questions that open to answers"
+    },
+    "aestheticDirection": "casting sheet marquee",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.2
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.9,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your famous double is in there.",
+      "lede": "Upload one selfie and get your top 5 named celebrity look alikes, right in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one compact left-set display line, the tool's title only; no",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "tool",
+                  "variant": "one full-width oxblood-tone card: dashed-edge dropzone with",
+                  "capability": "celebrity-match",
+                  "motion": "while the model works, a thin gold sweep crosses the card an"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the selfie photograph as an attributed figure, cut into a ta",
+                  "source": "how-it-works",
+                  "collapse": "stack"
+                },
+                {
+                  "type": "prose",
+                  "source": "privacy",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "score bands as ledger rows on a surface tone step: a band of",
+                  "source": "what-the-score-means",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "single-column questions that open to answers",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "one closing column whose single gold action says the tool's",
+                  "source": "start"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/face-similarity-test/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "one compact display line naming this variant",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "the home's tool card, preset for the similarity-test variant",
+                    "capability": "celebrity-match"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "reading-your-score",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "getting-a-better-result"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-this-is-not",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one action back to the tool on this page: Find my look alike",
+                    "source": "what-this-is-not"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/what-celebrity-do-i-look-like/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "the home's tool card, preset for this question",
+                    "capability": "celebrity-match"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "the-honest-answer",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-a-browser-match"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one action back to the tool on this page",
+                    "source": "why-a-browser-match"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/who-do-i-look-like/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "the home's tool card, preset for this question",
+                    "capability": "celebrity-match"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "friends-guess-this-measures",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "fun-ways-to-use-it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one action back to the tool on this page",
+                    "source": "fun-ways-to-use-it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/celebrity-look-alike-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "the home's tool card; the page's honest answer to 'generator",
+                    "capability": "celebrity-match"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "matching-vs-generating",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-we-matched"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one action back to the tool on this page",
+                    "source": "why-we-matched"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/face-attractiveness-test/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "dataGrid",
+                    "variant": "the facts as ledger rows on a surface tone step",
+                    "source": "what-you-can-measure-here",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-no-attractiveness-score",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "if-you-still-want-a-rating"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one action that runs the similarity match on the home tool",
+                    "source": "if-you-still-want-a-rating"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/how-does-celebrity-look-alike-work/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "four numbered steps at reading size, numbers plain at text s",
+                    "source": "the-four-steps"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "a short column with one link straight into the tool",
+                    "source": "why-browser-not-server",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-the-score-means"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one action into the tool: Try the match",
+                    "source": "what-the-score-means"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-to-include",
+                    "emphasis": "quiet"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "limits",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "one compact left-set display line, the tool's title only; no",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "one full-width oxblood-tone card: dashed-edge dropzone with",
+                    "capability": "celebrity-match",
+                    "motion": "while the model works, a thin gold sweep crosses the card an"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "the selfie photograph as an attributed figure, cut into a ta",
+                    "source": "how-it-works",
+                    "collapse": "stack"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "privacy",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "dataGrid",
+                    "variant": "score bands as ledger rows on a surface tone step: a band of",
+                    "source": "what-the-score-means",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "single-column questions that open to answers",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one closing column whose single gold action says the tool's",
+                    "source": "start"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "celebrity-match",
+      "title": "Find Your Look Alike",
+      "jtbd": "Detect the face in one selfie and compute a face descriptor entirely in the visitor's browser, match it against a bundled celebrity reference library, and return ranked matches with similarity scores plus a shareable result card.",
+      "inputs": [
+        {
+          "id": "selfie",
+          "kind": "file",
+          "label": "Upload a selfie",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 12 MP phone JPEG, straight-on, one face, 3-6 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Ranked celebrity matches with similarity scores and a shareable result card",
+        "description": "The premiere billing card: the visitor's photo beside the top match with a gold similarity numeral, then the next four matches as a ranked credit list with percentage scores, plus Download card and Sh"
+      },
+      "acceptance": [
+        {
+          "id": "photo-match",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Similarity"
+            },
+            {
+              "kind": "contains",
+              "value": "Entertainment only"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "selfie",
+              "fixture": "/avatars/emma-watson.jpg"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Similarity"
+            }
+          ]
+        },
+        {
+          "id": "flat-image-error",
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "no face"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "selfie",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The selfie is decoded and matched with face-api.js (or @vladmandic/face-api, ev_010, ev_011) loaded from the page itself; the photo is never sent anywhere."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Detect the face in one selfie and compute a face descriptor entirely in the visitor's browser, match it against a bundled celebrity reference library, and return ranked matches with similarity scores plus a shareable result card."
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "d8421477afecad11f1949624e07fb1d03719dccb75c0ebfae61446d222eb8987",
+  "assetPlan": [],
+  "recipeCss": ":root{--background:#1C0D13;--surface:#2B161D;--surface-alt:#33202A;--text:#F6ECE4;--text-quiet:#C9B4AC;--accent:#E8B44B;--on-accent:#2B161D;--line:#4A2A33;--radius:12px;--radius-lg:18px;--font-display:'Bodoni Moda',Georgia,serif;--font-body:'Familjen Grotesk','Helvetica Neue',sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6;}body{margin:0;}h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;letter-spacing:-0.01em;text-wrap:balance;}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;}a:hover{color:#F3CE86;}::selection{background:var(--accent);color:var(--on-accent);}button.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius);min-height:48px;padding:12px 28px;font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer;}button.ss-primary:hover{background:#F3CE86;}button.ss-primary:active{background:#D9A036;}button.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed;}button.ss-secondary,summary.quiet{background:none;color:var(--text);text-decoration:underline;text-underline-offset:3px;}button.ss-secondary:hover{color:var(--accent);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;min-height:44px;}input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none;}input::placeholder,textarea::placeholder{color:var(--text-quiet);}.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-lg);background:var(--surface);}.ss-drop:hover,.ss-drop.is-over{border-color:var(--accent);background:var(--surface-alt);}.ss-bill{border-top:3px double var(--accent);border-bottom:3px double var(--accent);}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "celebrity-match"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Find Your Look Alike",
+          "href": "/"
+        },
+        {
+          "label": "Face Similarity Test",
+          "href": "/face-similarity-test/"
+        },
+        {
+          "label": "Face Attractiveness Test",
+          "href": "/face-attractiveness-test/"
+        },
+        {
+          "label": "What Celebrity Do I Look Like?",
+          "href": "/what-celebrity-do-i-look-like/"
+        },
+        {
+          "label": "Who Do I Look Like",
+          "href": "/who-do-i-look-like/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-does-celebrity-look-alike-work/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Celebrity Look Alike is an independent site run by its owner and is not affiliated with, endorsed by, or connected to any celebrity named in a result. Matches are for fun and are not a measure of identity, beauty or worth.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-F0955VWX07",
+    "clarity": "zu8huovvpw",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "lookalikeface.com"
+    }
+  },
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
+}

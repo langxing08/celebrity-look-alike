@@ -1,0 +1,49 @@
+{
+  "title": "Cookie Policy – Celebrity Look Alike",
+  "description": "How Celebrity Look Alike uses cookies and local browser storage. Your selfie never leaves your device.",
+  "h1": "Cookie Policy",
+  "heroText": "This page explains what Celebrity Look Alike stores in your browser and why. The short version: the tool keeps your selfie on your own device and stores nothing about you on our servers.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "Celebrity Look Alike runs the face match entirely in your browser. The photo you upload a selfie with is held in memory while the match runs, and it is not sent to a server or written to disk. Results, including your shareable result card, exist only in your browser session.",
+      "items": [
+        {
+          "title": "Session storage",
+          "body": "Your match result is kept in the browser tab so you can view and share it without re-running the test. Closing the tab clears it."
+        },
+        {
+          "title": "No tracking cookies",
+          "body": "The site sets no advertising or cross-site tracking cookies of its own."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "If the hosting layer sets a strictly necessary cookie to serve the site, it does not identify you and it is not used to profile you. Any analytics used on the site are configured to respect your browser's Do Not Track setting where the browser sends it."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If what we store changes, we update this page and the date below. The rest of our data practices are described in the privacy policy."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If a cookie or a stored value on this site concerns you, write to us through the form on the contact page and we will explain what it does."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Celebrity Look Alike",
+      "url": "https://lookalikeface.com/"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Privacy Policy – Celebrity Look Alike",
+  "description": "What Celebrity Look Alike does and does not do with your photo and data: browser-only processing, no uploads, no accounts, no tracking cookies.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy states what happens to anything you give this site. The short version: your photo is processed in your own browser, never uploaded, and not kept.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What the tool processes",
+      "body": "When you run a match, you give the page one photo. The browser computes a face signature from it — a list of numbers — and compares that signature against the bundled celebrity reference library. The photo itself stays in your browser's memory.",
+      "items": [
+        {
+          "title": "Data categories",
+          "body": "The photo you pick, and the numeric face signature computed from it. Nothing else: no name, no email, no account."
+        },
+        {
+          "title": "Processors",
+          "body": "Your own browser and device do the processing. No cloud service, advertising network or analytics processor receives your photo or signature."
+        },
+        {
+          "title": "Retention",
+          "body": "The photo and signature exist only for the match in the open tab and are discarded when you close or reload the page. The site stores nothing and has nothing to delete."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site sets no advertising or tracking cookies. Only storage the page needs to work is used, and clearing this site's cookies in your browser removes it. The [cookie policy](/cookies/) has the details."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to use them",
+      "body": "Because no personal data is stored, there is normally nothing to access or delete. If you believe data about you exists on this site anyway, write through the form on the contact page, say where and what, and it will be handled.",
+      "items": [
+        {
+          "title": "Contact",
+          "body": "The [contact page](/contact/) form is the channel for every privacy request."
+        },
+        {
+          "title": "Changes",
+          "body": "If this policy changes, the new version is published on this page."
+        }
+      ]
+    }
+  ]
+}
