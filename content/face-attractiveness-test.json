@@ -27,7 +27,7 @@
       ]
     },
     {
-      "id": "what-it-measures",
+      "id": "what-you-can-measure-here",
       "title": "What the symmetry measurement actually reads",
       "body": "In plain words, the engine works through your photo in steps, entirely on your own device:",
       "items": [
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "id": "what-it-cannot-tell",
+      "id": "why-no-attractiveness-score",
       "title": "What it cannot tell you",
       "body": "Symmetry and proportion are far from the whole of attractiveness. Expression, style and character — the things people actually respond to in a face — are not in the numbers. A reading that your left and right sides are well aligned tells you one geometric fact about one photo; that is all it ever tells you.",
       "items": [
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "id": "related-tests",
+      "id": "if-you-still-want-a-rating",
       "title": "If you're after a different answer",
       "body": "This page answers the symmetry and proportion question. If your question is different, the site runs the same engine preset for those too: the [face similarity test](/face-similarity-test/) returns a similarity percentage against celebrity faces, and the [what celebrity do I look like](/what-celebrity-do-i-look-like/) page is the celebrity matcher variant that names your look alike."
     },

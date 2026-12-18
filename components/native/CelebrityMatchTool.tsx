@@ -79,8 +79,19 @@ const ERROR_TITLES: Record<ErrorCode, (t: UiStrings) => string> = {
   runtime: (t) => t.errorGeneric,
 };
 
-const ERROR_FIXES: Record<ErrorCode, (t: UiStrings) => string> = {
-  no_face: (t) => t.errorNoFaceFix,
+const ERROR_FIXES: Record<ErrorCode, (t: UiStrings) => ReactNode> = {
+  // no_face renders as an intro line plus an actionable checklist — one
+  // imperative tip per item, readable at phone width.
+  no_face: (t) => (
+    <>
+      <p>{t.errorNoFaceIntro}</p>
+      <ul className="ss-error-tips">
+        {t.errorNoFaceTips.map((tip) => (
+          <li key={tip}>{tip}</li>
+        ))}
+      </ul>
+    </>
+  ),
   multi_face: (t) => t.errorMultiFaceFix,
   file_too_large: (t) => t.fileTooLarge,
   file_not_image: (t) => t.fileNotImage,
@@ -683,7 +694,7 @@ export default function CelebrityMatchTool({
           {phase === "error" && errorCode ? (
             <div className="ss-error" role="alert" data-error={errorCode}>
               <strong>{ERROR_TITLES[errorCode](t)}</strong>
-              <p>{ERROR_FIXES[errorCode](t)}</p>
+              {ERROR_FIXES[errorCode](t)}
             </div>
           ) : result && top ? (
           <>

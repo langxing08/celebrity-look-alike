@@ -1,0 +1,114 @@
+{
+  "title": "How to Find Your Celebrity Look Alike — Step-by-Step Guide",
+  "description": "A step-by-step guide to finding your celebrity look alike: take a good selfie, run the in-browser face match, and read your similarity scores honestly.",
+  "h1": "How to Find Your Celebrity Look Alike",
+  "heroText": "Finding your celebrity look alike takes about a minute: one good selfie, one run through the [celebrity look alike generator](/celebrity-look-alike-generator/), and you get a ranked list of named matches with similarity percentages. This guide walks through each step — starting with the photo, which matters more than anything else you do.",
+  "ctas": [
+    {
+      "label": "Run the match now",
+      "href": "/celebrity-look-alike-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "good-selfie",
+      "title": "Step 1: Take a good reference selfie",
+      "body": "The match is only as good as the photo you feed it. Before you open the tool, get a selfie that meets three conditions:",
+      "items": [
+        {
+          "title": "Face the camera straight on",
+          "body": "A frontal shot gives the face model its most reliable measurements. Tilted or profile angles distort the geometry it compares against celebrity faces."
+        },
+        {
+          "title": "Light your face evenly",
+          "body": "Soft, even light — near a window or outdoors in shade — keeps your features visible. One side of the face lit and the other in shadow gives the model half a face to work with."
+        },
+        {
+          "title": "Keep one face in frame",
+          "body": "Crop out friends, family and pets. A solo face lets the match lock onto yours instead of guessing which face in the photo is the one to score."
+        }
+      ]
+    },
+    {
+      "id": "walkthrough",
+      "title": "Step 2: Run the generator",
+      "body": "Once you have your selfie, the rest is quick. Here is exactly what happens on the generator page:",
+      "items": [
+        {
+          "title": "Upload your selfie",
+          "body": "Pick or snap your photo and it loads straight into the page. No account, no sign-up, nothing to install."
+        },
+        {
+          "title": "The match runs in seconds",
+          "body": "The tool finds your face, measures it, and compares those measurements against its library of celebrity faces — all inside your browser. You don't wait in a queue, because there is no server doing the work."
+        },
+        {
+          "title": "Read your ranked matches",
+          "body": "You get a list of named celebrities, ranked from closest match down, each with a similarity percentage. The top result is the model's best guess from the faces it knows; the rest show you the near misses."
+        },
+        {
+          "title": "Retest with another photo if you like",
+          "body": "Different photos of the same face can produce slightly different results. If your first match feels off, retry with a better-lit frontal shot and compare."
+        }
+      ]
+    },
+    {
+      "id": "accuracy-tips",
+      "title": "Step 3: Avoid the photo mistakes that skew results",
+      "body": "Most disappointing matches trace back to one of three photo problems. If your result feels wrong, check for these before blaming the tool:",
+      "items": [
+        {
+          "title": "Sunglasses or glasses glare",
+          "body": "Covered or obscured eyes hide the features the match relies on most. Take them off for the reference photo."
+        },
+        {
+          "title": "Heavy shadow",
+          "body": "Strong side lighting or a backlit shot can swallow parts of your face. Turn toward the light source so your whole face is evenly visible."
+        },
+        {
+          "title": "Group shots",
+          "body": "A crowded frame makes face detection ambiguous. Even if the tool picks the right face, cropping to a solo shot gives a cleaner measurement."
+        }
+      ]
+    },
+    {
+      "id": "on-device-privacy",
+      "title": "Why your photo never uploads",
+      "body": "Every step of the match — detecting your face, measuring it, comparing it against the celebrity library — runs in memory on your own device. Your photo is never transmitted to a server, nothing is stored, and the page makes no photo traffic at all; that's verified with a network check before every release. It's not a policy promise layered over a server pipeline — the tool is built so there is nothing to upload to. You can run it and watch your network activity if you want proof. The full detail is in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "reading-scores",
+      "title": "Step 4: Read your similarity scores honestly",
+      "body": "The percentage next to each match is a closeness measure: how near your face sits to that celebrity's face in the numeric space the model compares in. It is not a beauty rating, not a scientific identity claim, and no tool in this category can honestly quote an accuracy rate — including this one. Treat a high score as 'these two faces measure closely by this method,' and the top-ranked match as a fun best guess.",
+      "items": [
+        {
+          "title": "Want the broader question answered?",
+          "body": "If you're really asking 'what celebrity do I look like' and want the full picture of how the answer is produced, the [what celebrity do I look like](/what-celebrity-do-i-look-like/) page goes deeper on the question behind the scores."
+        },
+        {
+          "title": "Comparing yourself to someone specific?",
+          "body": "If you have a particular person in mind — being told you resemble a certain star, say — the [who do I look like](/who-do-i-look-like/) page covers that framing of the question."
+        },
+        {
+          "title": "Ready to try it?",
+          "body": "Everything in this guide comes together on the [celebrity look alike generator](/celebrity-look-alike-generator/): upload your best selfie, get your ranked matches, share the result card."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account or app to find my look alike?",
+      "answer": "No. The generator runs in a normal browser on desktop or mobile with no sign-up and nothing to install."
+    },
+    {
+      "question": "Can I run the match more than once?",
+      "answer": "Yes, as often as you like. Retesting with a different well-lit frontal photo is the easiest way to see how stable your result is."
+    },
+    {
+      "question": "Does the match work offline once the page has loaded?",
+      "answer": "Yes. Detection, measurement and comparison all run on your device with the celebrity library bundled into the page, so the match itself needs no further connection."
+    }
+  ]
+}

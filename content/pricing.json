@@ -1,0 +1,144 @@
+{
+  "title": "Celebrity Look Alike Pricing — Free Matches, $9.99 Full Report",
+  "description": "The face match is free in your browser, no sign-up. Get a Full Report for $9.99 once: 12 ranked matches with similarity scores in one shareable result.",
+  "h1": "Pricing — free matches, one paid Full Report",
+  "heroText": "Celebrity Look Alike is for anyone who wants to know which celebrity they resemble. Matching stays free; the Full Report is the one-time upgrade when you want the complete ranked list.",
+  "ctas": [
+    {
+      "label": "Try the free match",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "",
+      "items": [
+        {
+          "title": "Free face match — $0",
+          "body": "Run the tool as often as you like, in your browser. You get ranked celebrity matches with similarity scores and a shareable result card. No account, no sign-up."
+        },
+        {
+          "title": "Full Report — $9.99 once",
+          "body": "One detailed report per purchase with 12 ranked matches per report, deeper than the free result, plus your shareable card. Pay once, keep the report."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "",
+      "table": {
+        "caption": "Free match vs Full Report",
+        "columns": [
+          "Free face match",
+          "Full Report"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price",
+            "observedAt": "2026-12-17",
+            "sourceUrl": "https://lookalikeface.com/pricing/"
+          },
+          {
+            "cells": [
+              "Ranked matches in your result",
+              "Top matches"
+            ],
+            "status": "working",
+            "recordKey": "pricing-matches",
+            "observedAt": "2026-12-17",
+            "sourceUrl": "https://lookalikeface.com/pricing/"
+          },
+          {
+            "cells": [
+              "Reports per purchase",
+              "Not applicable"
+            ],
+            "status": "working",
+            "recordKey": "pricing-reports",
+            "observedAt": "2026-12-17",
+            "sourceUrl": "https://lookalikeface.com/pricing/"
+          },
+          {
+            "cells": [
+              "Shareable result card",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "pricing-card",
+            "observedAt": "2026-12-17",
+            "sourceUrl": "https://lookalikeface.com/pricing/"
+          },
+          {
+            "cells": [
+              "Account needed",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "pricing-account",
+            "observedAt": "2026-12-17",
+            "sourceUrl": "https://lookalikeface.com/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-17"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Payments are processed by a verified payment provider. Refunds and cancellations are covered in the questions below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly do I get for $9.99?",
+      "answer": "One Full Report per purchase. It lists 12 ranked matches with similarity scores, a deeper list than the free result, and includes your shareable result card. It is a one-time payment, not a subscription."
+    },
+    {
+      "question": "Is the free tool really free?",
+      "answer": "Yes. The face match runs in your browser, costs the visitor nothing, and needs no account or sign-up. The Full Report is optional and separate."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes, within 14 days of purchase if the report failed to deliver or does not work as described. See the refund policy for the full terms and how to request one."
+    },
+    {
+      "question": "Do I need an account or subscription?",
+      "answer": "No. There is no account and nothing to cancel, because the Full Report is a one-time purchase. Once you have your report, there are no further charges."
+    },
+    {
+      "question": "Can the report find my actor lookalike?",
+      "answer": "Yes. The 12 ranked matches in a Full Report are drawn from the same reference library the free match uses, which includes well-known actors, so an actor lookalike appears in the ranked list whenever the library holds a close match."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Celebrity Look Alike Full Report",
+    "url": "https://lookalikeface.com/pricing/",
+    "offers": {
+      "@type": "Offer",
+      "price": "9.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://lookalikeface.com/pricing/"
+    },
+    "brand": {
+      "@type": "Brand",
+      "name": "Celebrity Look Alike"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Celebrity Look Alike",
+      "url": "https://lookalikeface.com/"
+    }
+  }
+}

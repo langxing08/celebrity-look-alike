@@ -1,0 +1,115 @@
+{
+  "title": "Celebrity Look Alike: Actor Lookalike Finder for Your Selfie",
+  "description": "Find which actor you look like. Celebrity Look Alike matches your selfie against well-known actors in your browser — free, no sign-up, photo never uploaded.",
+  "h1": "Actor Lookalike Finder — See Which Actor You Look Like",
+  "heroText": "This page runs the Celebrity Look Alike match against the actors in the reference library. Add one selfie and you get your closest actor matches, each with a face similarity score. It runs in your browser, it is free, and your photo never leaves your device.",
+  "ctas": [
+    {
+      "label": "Run the full celebrity match",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the score works",
+      "href": "/face-similarity-test/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "library-difference",
+      "title": "Actor library vs the full match",
+      "body": "The same matching engine powers both, so what changes is only the set of faces it compares you with. Competing finders run the same kind of comparison their own way.",
+      "items": [
+        {
+          "title": "Other finders, same idea",
+          "body": "[SkinPal's celebrity test](https://skinpalai.app/tools/celebrity-look-alike), for example, matches your face against 600 well-known people on-device, free and without sign-up (read 13 Dec 2026). Libraries differ between sites, so every result is that library's best answer, not a universal one."
+        }
+      ]
+    },
+    {
+      "id": "who-this-suits",
+      "title": "Who this page suits",
+      "body": "One screen, three kinds of visitors:",
+      "items": [
+        {
+          "title": "Film and TV fans",
+          "body": "You want the fun answer for a watch-party or a group chat, and it has to be an actor, not a random famous face."
+        },
+        {
+          "title": "Profile and cosplay picks",
+          "body": "An actor match with a similar face shape gives you a reference for hair, styling or a character to aim at."
+        },
+        {
+          "title": "The curious",
+          "body": "You already ran the full match and want to see how the answer changes when only actors compete."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Actor lookalike questions",
+      "body": "Short answers to what visitors ask before they run the actor match."
+    },
+    {
+      "id": "try-actors",
+      "title": "See your actor match",
+      "body": "Add your selfie above and get your ranked actor matches in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which actors are in the matching library?",
+      "answer": "The reference library bundles well-known actors across eras, regions and genres, from classic Hollywood to current film and TV. The exact list ships with the tool and is the same for every visitor, so two people with the same photo get the same matches. A match is only ever as good as the library it comes from."
+    },
+    {
+      "question": "Does my photo get uploaded anywhere?",
+      "answer": "No. Detection, measurement and comparison all happen in your browser using browser face recognition, and nothing is sent to a server. Close the tab and the match is gone. That is also why the page works without an account: there is no sign-up and nothing to store."
+    },
+    {
+      "question": "Why do I get different actors than on another site?",
+      "answer": "Every site matches against its own reference library with its own scoring. SkinPal's test, for example, compares against 600 people on-device, and other finders use their own sets and methods. Different faces in, different names out — same photo, different answer. Neither result is wrong; each is true of its own library."
+    },
+    {
+      "question": "What if no actor scores highly?",
+      "answer": "A low best score means your face is closer to someone outside the actor set. Run the [full celebrity match](/) to compare against the whole library, or read the [step-by-step guide](/how-to-find-your-celebrity-look-alike/) on photo angles and light, which moves scores more than people expect."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Celebrity Look Alike — actor match",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which actors are in the matching library?"
+          },
+          {
+            "@type": "Question",
+            "name": "Does my photo get uploaded anywhere?"
+          },
+          {
+            "@type": "Question",
+            "name": "Why do I get different actors than on another site?"
+          },
+          {
+            "@type": "Question",
+            "name": "What if no actor scores highly?"
+          }
+        ]
+      }
+    ]
+  }
+}

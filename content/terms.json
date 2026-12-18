@@ -1,50 +1,51 @@
 {
-  "title": "Terms of Use – Celebrity Look Alike",
-  "description": "The rules for using Celebrity Look Alike: acceptable use, what the tool is and is not, liability limits, and the site's independence from the celebrities it names.",
-  "h1": "Terms of Use",
-  "heroText": "By using this site you agree to these terms. They say what the tool is for, what it is not, and where responsibility ends.",
+  "title": "Terms of Use — Celebrity Look Alike",
+  "description": "The terms that govern your use of Celebrity Look Alike: acceptable use, no affiliation with the people named in results, and limits of liability.",
+  "h1": "Terms of Use — Celebrity Look Alike",
+  "heroText": "By using Celebrity Look Alike at lookalikeface.com you agree to these terms. If you do not agree, please do not use the site.",
   "ctas": [
     {
-      "label": "Back to the tool",
-      "href": "/",
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the tool on photos of yourself or of people who agreed to it. Upload only images you have the right to use. Do not use the site to identify strangers without consent, to harass anyone named in a result, or to attempt to break the site or its hosting.",
-      "items": [
-        {
-          "title": "One face at a time",
-          "body": "The tool expects a single clear face per photo. Automated bulk submission is not a supported use."
-        },
-        {
-          "title": "Age",
-          "body": "Use of the tool by children should be supervised by a parent or guardian."
-        }
-      ]
+      "id": "the-service",
+      "title": "The service",
+      "body": "Celebrity Look Alike is a free browser tool that matches the face in a photo you supply against a reference library and returns ranked matches with similarity scores. Results are for entertainment. A high similarity score is not a claim about identity, ancestry, or any real connection to the people named."
     },
     {
-      "id": "warranty",
-      "title": "What the tool is and is not",
-      "body": "The tool is entertainment. It measures face geometry and returns the celebrity faces closest to your measurements, with a similarity score. It does not identify anyone, does not verify identity, does not judge attractiveness, and makes no guarantee about any result. Results may change between photos of the same person."
+      "id": "no-affiliation",
+      "title": "No affiliation with celebrities",
+      "body": "The site is independent and run by its owner. It is not affiliated with, endorsed by, or connected to any celebrity, actor, musician, agency, or studio whose name appears in a result. Those names identify the reference entries the tool matches against."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Upload only photos you have the right to use, normally your own face. Do not use the tool to identify other people without their consent, do not upload images of children, and do not attempt to disrupt or reverse-engineer the site."
+    },
+    {
+      "id": "purchases",
+      "title": "Purchases",
+      "body": "The optional Full Report is a one-time digital purchase described on the pricing page. Payment is handled by a third-party payment provider. Refunds follow the refund policy."
     },
     {
       "id": "liability",
-      "title": "Liability",
-      "body": "The site is provided as is. To the fullest extent the law allows, the owner is not liable for decisions made or actions taken on the basis of a match result. Nothing on this site is advice about your appearance, health, career or identity."
+      "title": "No warranty and limits",
+      "body": "The tool is provided as is, without warranty of any kind. Match results depend on photo quality and the reference library and can be wrong. To the fullest extent the law allows, the site's owner is not liable for decisions made or losses suffered on the basis of a result."
     },
     {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time; there is no account to close. The owner may limit or end access to the tool for misuse of the site."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Independence from named celebrities",
-      "body": "This site is independent and not affiliated with, endorsed by, or sponsored by any celebrity, agency or brand named in its pages or results. Celebrity names appear only to describe match results and the reference library."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may be updated as the site changes. The version on this page is the one that applies to your visit. Questions go through the contact page."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://lookalikeface.com/terms/"
+  }
 }

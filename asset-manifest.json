@@ -1,4 +1,15 @@
 {
-  "available": [],
+  "available": [
+    "/images/entities/detect.svg",
+    "/images/entities/measure.svg",
+    "/images/entities/compare.svg",
+    "/images/entities/rank.svg",
+    "/images/entities/share.svg",
+    "/images/entities/pricing-price.svg",
+    "/images/entities/pricing-matches.svg",
+    "/images/entities/pricing-reports.svg",
+    "/images/entities/pricing-card.svg",
+    "/images/entities/pricing-account.svg"
+  ],
   "missing": []
 }

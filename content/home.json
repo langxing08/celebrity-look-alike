@@ -1,6 +1,6 @@
 {
   "title": "Celebrity Look Alike — See Which Celebrity You Look Like",
-  "description": "Upload one selfie and see which celebrity you look like: ranked matches with a similarity percentage, free, no sign-up — your photo never leaves your device.",
+  "description": "Find your celebrity look alike free: upload one selfie, get ranked matches with a similarity percentage — no sign-up, your photo never leaves your device.",
   "h1": "Celebrity Look Alike Generator — Find Your Celebrity Twin",
   "updated": "13 December 2026",
   "heroText": "Who do you look like? Upload one clear selfie and this celebrity look alike generator finds the famous faces your features come closest to. The match runs entirely in your browser: ranked results with a similarity percentage for each, plus a result card you can post. It's free, there is no sign-up, and your photo never leaves your device.",
@@ -48,7 +48,7 @@
       "body": "A match is only fun once people see it. Every run produces a shareable result card: your top matches with their scores, laid out to post straight to social. Share your result with the group chat and let the arguments start. The card is built from your own photo on your own device, so nothing you didn't choose to post goes anywhere."
     },
     {
-      "id": "your-photo-stays-yours",
+      "id": "privacy",
       "title": "Your photo never leaves your device",
       "lead": "This celebrity doppelganger finder does the whole job in your browser, so there is no upload step and no server copy of your face.",
       "body": "The photo is deleted after recognition in the only sense that matters: it was never sent.\n\nOlder tools in this category work differently. [StarByFace](https://starbyface.com), for example, uploads your photo to its servers, deletes it after recognition, and states it keeps no photos (as of 13 Dec 2026).\n\nIf you would rather not upload at all, [our privacy page](/privacy/) explains exactly what this site does and does not collect."
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "id": "reading-your-score",
+      "id": "what-the-score-means",
       "title": "What the similarity percentage means",
       "body": "The score compares face geometry, not style. It reads the distances and angles between facial landmarks, so it measures structure: how close your bone layout sits to a celebrity twin's. Hair, makeup and expression barely register; the shape underneath them is the signal. Want the measurement on its own? The [face similarity test](/face-similarity-test/) runs this same engine as a score-first page."
     },
