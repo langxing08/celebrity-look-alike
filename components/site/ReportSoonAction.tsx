@@ -28,11 +28,19 @@ export function ReportSoonAction({ soonLabel }: { soonLabel: string }) {
     };
   }, []);
   return (
-    <a
-      className="ss-primary-link"
-      href={`/api/pay/checkout?plan=${PLAN}`}
-      data-shipsite-checkout
-      data-product={PLAN}
+      // The paid plan's card is the funnel's paywall (selling-funnel contract:
+      // the offer the visitor can buy carries data-shipsite-paywall, so seeing
+      // it is counted as the "saw a paywall" step). The marks sit on this
+      // control because it is the one element of the paid card this component
+      // renders; Layout's PlanCard takes no extra attributes.
+      <a
+        className="ss-primary-link"
+        href={`/api/pay/checkout?plan=${PLAN}`}
+        data-shipsite-paywall
+        data-shipsite-moment="result"
+        data-shipsite-offer={PLAN}
+        data-shipsite-checkout
+        data-product={PLAN}
       aria-disabled={ready ? undefined : "true"}
       onClick={ready ? undefined : (event) => event.preventDefault()}
     >

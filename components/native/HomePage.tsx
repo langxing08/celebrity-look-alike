@@ -190,7 +190,9 @@ function sectionAside(id: string) {
   if (id === "how-it-works") return <MatchPipelineFigure />;
   if (id === "privacy") return <PhotoPrivacyTable />;
   if (id === "getting-a-good-photo") return <SelfieGuideFigure />;
-  if (id === "what-a-match-does-not-mean") return <MatchMeaningTable />;
+  // "what-a-match-does-not-mean" has no aside: its MatchMeaningTable renders
+  // full-width below the prose, so the table is not squeezed into a narrow
+  // right-hand column (owner, 2026-12: the table sat too far right).
   return undefined;
 }
 
@@ -269,6 +271,7 @@ export default function HomePage() {
               {section.items?.length
                 ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
                 : null}
+              {section.id === "what-a-match-does-not-mean" ? <MatchMeaningTable /> : null}
             </Section>
           ),
         )}
