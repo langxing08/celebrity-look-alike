@@ -130,7 +130,7 @@
     },
     {
       "question": "Which celebrities are in the reference library?",
-      "answer": "A bundled, fixed set of well-known figures from film, music and sport. The match only draws from that set: if nobody in it truly resembles you, the top name is simply the least-distant option rather than a real twin."
+      "answer": "A bundled, fixed set of well-known figures from film, music and sport. The match only draws from that set: if nobody in it truly resembles you, the top name is simply the least-distant option rather than a real twin. If you would rather see actors only, the [actor lookalike finder](/celebrity-look-alike-actors/) runs the same engine against a fixed library of film and TV actors."
     },
     {
       "question": "Does it work on my phone?",
