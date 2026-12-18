@@ -171,7 +171,7 @@ export default function CelebrityMatchTool({
     ctx.drawImage(src, 0, 0);
     const points = pointsRef.current;
     if (!points) return;
-    ctx.fillStyle = "rgba(232, 180, 75, 0.95)";
+    ctx.fillStyle = "rgba(233, 180, 76, 0.95)";
     for (const p of points) {
       ctx.beginPath();
       ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
