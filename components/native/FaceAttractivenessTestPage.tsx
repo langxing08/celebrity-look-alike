@@ -180,9 +180,7 @@ export default function FaceAttractivenessTestPage() {
           ) : null}
         </HeroTool>
 
-        {content.sections
-          .filter((section) => section.id !== "privacy")
-          .map((section) => (
+        {content.sections.map((section) => (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={sectionAside(section.id)}>
               {section.items?.length
                 ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
@@ -201,16 +199,6 @@ export default function FaceAttractivenessTestPage() {
             ) : null}
           </Section>
         ) : null}
-
-        {content.sections
-          .filter((section) => section.id === "privacy")
-          .map((section) => (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-              {section.items?.length
-                ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
-                : null}
-            </Section>
-          ))}
 
         {content.closing ? (
           <Closing

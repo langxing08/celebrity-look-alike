@@ -20,6 +20,7 @@ type SectionRow = {
 type ActorsContent = {
   h1: string;
   heroText: string;
+  ctas?: { label: string; href: string; primary?: boolean }[];
   sections: SectionRow[];
   faq: { question: string; answer: string }[];
 };
@@ -30,6 +31,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 
 export default function ActorsPage() {
   const t = uiStringsFor(siteConfig.language);
+  const primaryCta = content.ctas?.find((c) => c.primary) ?? content.ctas?.[0];
+  const quietCta = content.ctas?.find((c) => !c.primary);
 
   // "try-actors" is not a reading section: it closes the page with the
   // tool's own verb and a link back to the tool. The "faq" section's title
@@ -45,7 +48,21 @@ export default function ActorsPage() {
       <SkipLink config={siteConfig} />
       <SiteHeader config={siteConfig} currentPath="/celebrity-look-alike-actors/" />
       <main id="main">
-        <HeroTool id="actor-match" title={content.h1} intro={content.heroText}>
+        <HeroTool
+          id="actor-match"
+          title={content.h1}
+          intro={
+            <>
+              {content.heroText}
+              {quietCta ? (
+                <>
+                  {" "}
+                  <a className="ss-quiet-link" href={quietCta.href}>{quietCta.label}</a>
+                </>
+              ) : null}
+            </>
+          }
+        >
           <CelebrityMatchTool t={t} siteName={siteConfig.brandName} siteUrl={SITE_URL} library="actors" />
         </HeroTool>
 
@@ -71,7 +88,9 @@ export default function ActorsPage() {
             title={closing.title}
             line={closing.body}
             action={
-              <a className="ss-primary ss-primary-link" href="#actor-match">{t.choose}</a>
+              <a className="ss-primary ss-primary-link" href="#actor-match">
+                {primaryCta ? primaryCta.label : t.primaryReady}
+              </a>
             }
           />
         ) : null}

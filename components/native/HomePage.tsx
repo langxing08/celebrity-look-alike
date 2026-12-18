@@ -137,9 +137,59 @@ function MatchMeaningTable() {
   );
 }
 
+function SelfieGuideFigure() {
+  const rules = [
+    "Face the camera straight on",
+    "One face, no crowd",
+    "Light from the front",
+    "No sunglasses or masks",
+  ];
+  const rowH = 34;
+  const gap = 20;
+  const top = 8;
+  const height = top + rules.length * rowH + (rules.length - 1) * gap;
+  return (
+    <svg
+      role="img"
+      aria-label="A photo the test reads well: face the camera straight on, one face with no crowd, light from the front, and no sunglasses or masks."
+      viewBox={`0 0 320 ${height}`}
+      style={{ width: "100%", height: "auto", color: "inherit" }}
+    >
+      {rules.map((rule, i) => {
+        const y = top + i * (rowH + gap);
+        return (
+          <g key={rule}>
+            <rect x={6} y={y} width={52} height={rowH} rx={8} fill="none" stroke="currentColor" strokeWidth={1.5} />
+            <ellipse cx={32} cy={y + 17} rx={11} ry={14} fill="none" stroke="currentColor" strokeWidth={1.2} />
+            <line x1={24} y1={y + 13} x2={40} y2={y + 13} stroke="currentColor" strokeWidth={1.2} />
+            <text x={72} y={y + 22} fontSize={14} fill="currentColor">
+              {rule}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** A body with blank-line-separated paragraphs reads as paragraphs, not one blob. */
+function isMultiPara(body: string | undefined): body is string {
+  return !!body && body.includes("\n\n");
+}
+
+function paragraphsOf(body: string) {
+  return body
+    .split(/\n{2,}/)
+    .filter(Boolean)
+    .map((para, index) => (
+      <p key={index}>{inline(para)}</p>
+    ));
+}
+
 function sectionAside(id: string) {
   if (id === "how-it-works") return <MatchPipelineFigure />;
   if (id === "privacy") return <PhotoPrivacyTable />;
+  if (id === "getting-a-good-photo") return <SelfieGuideFigure />;
   if (id === "what-a-match-does-not-mean") return <MatchMeaningTable />;
   return undefined;
 }
@@ -208,10 +258,14 @@ export default function HomePage() {
               key={section.id}
               id={section.id}
               title={section.title}
-              lead={section.lead ?? section.body}
+              lead={isMultiPara(section.body) ? undefined : section.lead ?? section.body}
               aside={sectionAside(section.id)}
             >
-              {section.lead ? section.body : undefined}
+              {isMultiPara(section.body)
+                ? paragraphsOf(section.body)
+                : section.lead
+                  ? section.body
+                  : undefined}
               {section.items?.length
                 ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
                 : null}

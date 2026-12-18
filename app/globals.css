@@ -150,8 +150,11 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 }
 
 /* The tool stacks below 900px: two columns clipped the upload copy past
-   the edge at phone widths (recorded in site memory — do not regress). */
-.ss-tool-body[data-split] { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+   the edge at phone widths (recorded in site memory — do not regress).
+   At desktop the upload rail is the narrower column and the result leads:
+   input left (2fr), ranked result right (3fr), the whole loop — dropzone,
+   action, answer, downloads, filters — on one 1440×900 screen. */
+.ss-tool-body[data-split] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 
 @media (max-width: 900px) {
   .ss-tool-body[data-split] { grid-template-columns: minmax(0, 1fr); }
@@ -309,10 +312,10 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
   /* A small fixed portrait and tight internal spacing keep the whole loop —
      answer, downloads, filters — inside the first desktop screen after a
      run (1440×900); the ranked roster flows below it. */
-  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+  gap: 12px;
   align-items: center;
-  padding: 18px;
+  padding: 14px;
   border: 1px solid var(--accent-line);
   border-radius: var(--radius-lg);
   background: var(--surface-alt);
@@ -382,14 +385,14 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 .ss-chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .ss-chip:active { transform: translateY(1px); }
 
-.ss-matches { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ss-matches { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ss-match {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   grid-template-areas: "medal avatar main score wiki";
   align-items: center;
-  gap: 8px 12px;
-  padding: 9px 12px;
+  gap: 6px 10px;
+  padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -411,7 +414,7 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
   font-variant-numeric: tabular-nums;
 }
 .ss-match.is-top .ss-medal { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.ss-match-avatar { grid-area: avatar; inline-size: 52px; block-size: 52px; border-radius: 999px; object-fit: cover; border: 1px solid var(--line); }
+.ss-match-avatar { grid-area: avatar; inline-size: 44px; block-size: 44px; border-radius: 999px; object-fit: cover; border: 1px solid var(--line); }
 .ss-match-main { grid-area: main; display: flex; flex-direction: column; gap: 1px; min-inline-size: 0; }
 .ss-match-name { font-weight: 700; overflow-wrap: anywhere; }
 .ss-match-note { color: var(--text-muted); font-size: 0.8438rem; }

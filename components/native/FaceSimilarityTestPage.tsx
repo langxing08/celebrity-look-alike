@@ -215,6 +215,11 @@ function sectionAside(id: string) {
 export default function FaceSimilarityTestPage() {
   const t = uiStringsFor(siteConfig.language);
 
+  // "try-it" is not a reading section: it closes the page after the FAQ with
+  // the tool's own verb and a link back to the tool at #start.
+  const tryIt = content.sections.find((section) => section.id === "try-it");
+  const sections = content.sections.filter((section) => section.id !== "try-it");
+
   return (
     <>
       <SkipLink config={siteConfig} />
@@ -224,7 +229,7 @@ export default function FaceSimilarityTestPage() {
           <CelebrityMatchTool t={t} siteName={siteConfig.brandName} siteUrl={SITE_URL} />
         </HeroTool>
 
-        {content.sections.map((section) => (
+        {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={sectionAside(section.id)}>
             {section.items?.length
               ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
@@ -244,6 +249,20 @@ export default function FaceSimilarityTestPage() {
                 <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
               </p>
             ) : null}
+          </Section>
+        ) : null}
+
+        {tryIt ? (
+          <Section id="try-it" title={tryIt.title} lead={tryIt.body} band className="ss-closing">
+            {tryIt.paras?.map((para, index) => (
+              <p key={index}>{inline(para)}</p>
+            ))}
+            {tryIt.items?.length
+              ? <Points items={tryIt.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
+              : null}
+            <div className="ss-closing-action">
+              <a className="ss-primary ss-primary-link" href="#start">{t.primaryReady}</a>
+            </div>
           </Section>
         ) : null}
 

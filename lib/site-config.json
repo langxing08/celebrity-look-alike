@@ -45,6 +45,30 @@
       "lastModified": "2026-12-17"
     },
     {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "role": "pricing",
+      "title": "Celebrity Look Alike Pricing — Free Matches, $9.99 Full Report",
+      "description": "The face match is free in your browser, no sign-up. Get a Full Report for $9.99 once: 12 ranked matches with similarity scores in one shareable result.",
+      "index": true,
+      "navLabel": "Pricing",
+      "lastModified": "2026-12-18",
+      "canonical": "/pricing/",
+      "routeArchetype": "pricing"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "role": "legal",
+      "title": "Refund Policy — Celebrity Look Alike",
+      "description": "Refund terms for the $9.99 Full Report: 14 days to request a refund if the report did not deliver or does not work as described.",
+      "index": true,
+      "navLabel": "Refund Policy",
+      "lastModified": "2026-12-18",
+      "canonical": "/refund/",
+      "routeArchetype": "legal"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Celebrity Look Alike",
@@ -154,6 +178,18 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/celebrity-look-alike-actors/",
+      "contentKey": "celebrity-look-alike-actors",
+      "role": "tool_variant",
+      "title": "Celebrity Look Alike: Actor Lookalike Finder for Your Selfie",
+      "description": "Find which actor you look like. Celebrity Look Alike matches your selfie against well-known actors in your browser — free, no sign-up, photo never uploaded.",
+      "index": true,
+      "navLabel": "Actor Look Alike",
+      "lastModified": "2026-12-18",
+      "canonical": "/celebrity-look-alike-actors/",
+      "routeArchetype": "article_guide"
     },
     {
       "path": "/face-similarity-test/",

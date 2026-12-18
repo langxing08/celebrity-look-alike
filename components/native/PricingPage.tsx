@@ -92,7 +92,7 @@ export default function PricingPage() {
                     ]}
                   >
                     <p>{report.body}</p>
-                    <p className="ss-plan-soon">Coming soon — not on sale yet. The free match is today’s way in.</p>
+                    <p className="ss-plan-soon" data-shipsite-wait-offer="waitlist">Coming soon — not on sale yet. The free match is today’s way in.</p>
                   </PlanCard>
                 </Plans>
               </Section>

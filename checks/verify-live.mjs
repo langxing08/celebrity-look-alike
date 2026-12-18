@@ -14,6 +14,7 @@ const CHROME = (process.env.SHIPSITE_BROWSER ?? "chromium") === "chromium";
 const ROSTER = JSON.parse(readFileSync("lib/celebrity/roster.json", "utf8")).celebs;
 const WOMEN = new Set(ROSTER.filter((c) => c.gender === "f").map((c) => c.name));
 const MEN = new Set(ROSTER.filter((c) => c.gender === "m").map((c) => c.name));
+const ACTORS = ROSTER.filter((c) => c.kind === "actor"); // the actors page's narrower library
 const PHOTO = "public/avatars/zendaya.jpg"; // straight-on portrait, committed site asset
 
 const TOOL_PAGES = [
@@ -22,9 +23,19 @@ const TOOL_PAGES = [
   { path: "/what-celebrity-do-i-look-like/", variant: "match" },
   { path: "/who-do-i-look-like/", variant: "match" },
   { path: "/celebrity-look-alike-generator/", variant: "match" },
+  { path: "/celebrity-look-alike-actors/", variant: "match" },
   { path: "/face-attractiveness-test/", variant: "attractiveness" },
 ];
-const PLAIN_PAGES = ["/how-does-celebrity-look-alike-work/", "/contact/", "/privacy/", "/terms/", "/cookies/"];
+const PLAIN_PAGES = [
+  "/how-does-celebrity-look-alike-work/",
+  "/how-to-find-your-celebrity-look-alike/",
+  "/contact/",
+  "/privacy/",
+  "/terms/",
+  "/cookies/",
+  "/pricing/",
+  "/refund/",
+];
 const ALL_PAGES = [...TOOL_PAGES.map((p) => p.path), ...PLAIN_PAGES];
 
 // ---- fixtures (hand-rolled PNG; no image library at test time) ----
@@ -111,7 +122,12 @@ function watch(page) {
     consoleErrors.push(t.slice(0, 160));
   });
   page.on("requestfailed", (r) => {
-    if (sameOrigin(r.url())) failedRequests.push(`${(r.failure() ?? {}).errorText ?? "failed"} ${r.url().slice(0, 120)}`);
+    const err = (r.failure() ?? {}).errorText ?? "failed";
+    // WebKit cancels in-flight beacons and lazy images on every navigation
+    // ("cancelled") — a test artifact of the check itself, not a resource the
+    // site failed to serve; a real miss still lands in the >= 400 branch.
+    if (sameOrigin(r.url()) && !/cancel|context or frame|intercept/i.test(err))
+      failedRequests.push(`${err} ${r.url().slice(0, 120)}`);
   });
   page.on("response", (r) => {
     if (r.status() >= 400 && sameOrigin(r.url()) && !/501 .*Unsupported/i.test(r.statusText())) {
@@ -135,24 +151,52 @@ async function choose(page, path) {
   await chooser.setFiles(path);
 }
 const waitForPhoto = (page) => page.waitForSelector(".ss-drop.has-photo", { timeout: 30000 });
-async function runToResult(page, timeout = 90000) {
+async function runToResult(page, timeout = 90000, variant = "match") {
   await page.click(PRIMARY);
   await waitState(page, "working", 20000);
   await waitState(page, "result", timeout);
+  // The attractiveness reading has no billing head; assertResult checks the
+  // reading itself (symmetry + hand-back) for that variant.
+  if (variant === "attractiveness") return "attractiveness reading";
   return ((await page.textContent(`${ROOT} .ss-billing-name`)) ?? "").trim();
 }
-async function assertResult(page, label) {
+// The free result is the pricing contract's five ranked matches
+// (.shipsite/plan/pricing.md: Free tier = "5 named ranked matches"; the
+// $9.99 report holds all 12 and is sold by the after-result upgrade card).
+// The roster assertions pin that exact count, the descending order and a
+// source + licence credit pair for every shown avatar.
+const FREE_ROWS = 5;
+async function assertResult(page, label, variant = "match") {
   const len = await page.evaluate(
     (sel) => (document.querySelector(sel)?.textContent ?? "").length,
     `${ROOT} [data-tool-output]`,
   );
   ok(`${label}: result non-empty`, len > 100, `output ${len} chars`);
+  if (variant === "attractiveness") {
+    const sym = ((await page.textContent(`${ROOT} [data-attractiveness] .ss-score-big`)) ?? "").trim();
+    ok(`${label}: symmetry reading`, /%/.test(sym), `symmetry ${sym}`);
+    const handoff = await page.locator(`${ROOT} [data-attractiveness] a[href="/"]`).count();
+    ok(`${label}: hands back to the matcher`, handoff >= 1, `${handoff} handoff link(s)`);
+    return;
+  }
   const rows = await page.locator(`${ROOT} .ss-match`).count();
-  ok(`${label}: full roster ranked`, rows === ROSTER.length, `rows ${rows}`);
+  ok(`${label}: roster ranked (${FREE_ROWS})`, rows === FREE_ROWS, `rows ${rows}/${FREE_ROWS}`);
   const pct = parseInt((await page.textContent(`${ROOT} .ss-billing .ss-score-big`)) ?? "", 10);
   ok(`${label}: top similarity shown`, pct > 0 && pct <= 100, `top ${pct}%`);
-  const credits = await page.locator(`${ROOT} .ss-credit a`).count();
-  ok(`${label}: avatar credits shown`, credits >= ROSTER.length, `${credits} credit links`);
+  const ranked = await page.evaluate(() =>
+    [...document.querySelectorAll(".ss-match")].map((r) => ({
+      name: r.querySelector(".ss-match-name")?.textContent.trim() ?? "",
+      pct: parseInt((r.querySelector(".ss-match-pct")?.textContent ?? "").replace(/\D/g, ""), 10),
+    })),
+  );
+  const descending = ranked.length > 0 && ranked.every((m, i) => i === 0 || ranked[i - 1].pct >= m.pct);
+  ok(`${label}: scores descend`, descending && ranked[0].pct > 0, ranked.map((m) => `${m.name} ${m.pct}%`).join(", "));
+  // The credits block lives under the tool frame (a sibling of the
+  // data-capability root), so scope the count to the page, not ROOT.
+  const credits = await page.locator(".ss-credit a").count();
+  const creditText = ((await page.textContent(".ss-credits")) ?? "").trim();
+  const named = ranked.every((m) => creditText.includes(m.name));
+  ok(`${label}: avatar credits shown`, credits >= 2 * rows && named, `${credits} credit links for ${rows} rows`);
 }
 async function driveFilters(page, label) {
   const cases = [
@@ -169,7 +213,9 @@ async function driveFilters(page, label) {
       [...document.querySelectorAll(".ss-match-name")].map((n) => n.textContent.trim()),
     );
     const rightSet = set ? names.every((n) => set.has(n)) : true;
-    const want = set ? set.size : ROSTER.length;
+    // Every filter re-ranks the full library and shows the contract's five
+    // free rows within that pool (12 total / 6 women / 6 men, all ≥ 5).
+    const want = Math.min(FREE_ROWS, set ? set.size : ROSTER.length);
     ok(`${label}: filter ${name}`, pressed === "true" && rightSet && names.length === want, `${names.length}/${want} rows`);
   }
 }
@@ -320,7 +366,15 @@ async function idleContract(page) {
   await page.locator(PRIMARY).click({ force: true });
   const focused = await page.evaluate(() => document.activeElement?.classList.contains("ss-drop") ?? false);
   ok("not-ready press points at the input", focused, "focus lands on the dropzone");
-  await page.dispatchEvent(".ss-drop", "dragover");
+  // DragEvent construction differs per engine (WebKit repro, turn 15: the
+  // dispatched dragover never reached React's delegated handler). A bubbling
+  // event of the right type is all the delegated onDragOver needs, so
+  // dispatch a plain bubbling event instead of relying on DragEvent.
+  await page.evaluate(() => {
+    document
+      .querySelector(".ss-drop")
+      ?.dispatchEvent(new Event("dragover", { bubbles: true, cancelable: true }));
+  });
   const drag = await page.evaluate(() => document.querySelector(".ss-drop").classList.contains("is-dragover"));
   ok("dropzone drag-over state", drag, drag ? "is-dragover set" : "class missing");
   return notReady;
@@ -352,6 +406,42 @@ async function driveContact(page) {
   );
   const status = ((await page.textContent("[data-shipsite-status]")) ?? "").trim();
   ok("contact form stores", !/fail|error|not stored|could not/i.test(status), status.slice(0, 90));
+}
+
+async function drivePricing(page) {
+  await page.goto(BASE + "/pricing/", { waitUntil: "load" });
+  // The pricing contract is readiness-driven (owner-accounts.md, free-first
+  // launch): buy controls with checkout marks exist only while
+  // /api/pay/status reports payments ready; until then the page states it
+  // honestly and the DOM carries no checkout control at all. The check
+  // asserts the page and the Worker agree, whichever way they are set.
+  const status = await page.evaluate(async () => {
+    try {
+      const r = await fetch("/api/pay/status", { headers: { accept: "application/json" } });
+      if (!r.ok) return { reachable: false, code: r.status };
+      return { reachable: true, body: await r.json() };
+    } catch {
+      return { reachable: false, code: 0 };
+    }
+  });
+  const n = await page.locator("a[data-shipsite-checkout]").count();
+  const soon = await page.locator('[data-shipsite-wait-offer="waitlist"]').count();
+  if (status.reachable && status.body?.ready) {
+    const links = page.locator("a[data-shipsite-checkout]");
+    const href = n ? ((await links.first().getAttribute("href")) ?? "") : "";
+    const product = n ? ((await links.first().getAttribute("data-product")) ?? "") : "";
+    ok(
+      "pricing checkout link wired",
+      n >= 1 && soon === 0 && /\/api\/pay\/checkout\?plan=/.test(href) && product.length > 0,
+      `ready; ${n} links; ${href.slice(0, 60)}`,
+    );
+  } else {
+    ok(
+      "pricing honest while payments are not connected",
+      n === 0 && soon >= 1,
+      `status=${JSON.stringify(status).slice(0, 70)} links=${n} soon=${soon}`,
+    );
+  }
 }
 
 // ---- the run ----
@@ -434,16 +524,13 @@ try {
     await page.goto(BASE + t.path, { waitUntil: "load" });
     await choose(page, PHOTO);
     await waitForPhoto(page);
-    await runToResult(page);
-    await assertResult(page, t.path);
-    if (t.variant === "attractiveness") {
-      const sym = ((await page.textContent(`${ROOT} [data-attractiveness] .ss-score-big`)) ?? "").trim();
-      ok(`${t.path}: symmetry reading`, /%/.test(sym), `symmetry ${sym}`);
-    }
+    await runToResult(page, 90000, t.variant);
+    await assertResult(page, t.path, t.variant);
   }
 
   await scanDesktop(page);
   await driveContact(page);
+  await drivePricing(page);
 } catch (e) {
   ok("desktop flow completed", false, String(e).slice(0, 130));
 }

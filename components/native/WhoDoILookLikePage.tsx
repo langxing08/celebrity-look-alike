@@ -82,7 +82,7 @@ export default function WhoDoILookLikePage() {
             title={closing.title}
             line={closing.body}
             action={
-              <a className="ss-primary ss-primary-link" href="#how-to-start">{t.choose}</a>
+              <a className="ss-primary ss-primary-link" href="#how-to-start">{t.primaryReady}</a>
             }
           />
         ) : null}

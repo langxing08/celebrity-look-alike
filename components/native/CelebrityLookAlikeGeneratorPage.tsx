@@ -100,7 +100,7 @@ export default function CelebrityLookAlikeGeneratorPage() {
             title={closing.title}
             line={closing.body}
             action={
-              <a className="ss-primary ss-primary-link" href="#start">{t.choose}</a>
+              <a className="ss-primary ss-primary-link" href="#start">{t.primaryReady}</a>
             }
           />
         ) : null}

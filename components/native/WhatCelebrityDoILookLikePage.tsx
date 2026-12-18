@@ -190,7 +190,7 @@ export default function WhatCelebrityDoILookLikePage() {
             title={closing.title}
             line={closing.body}
             action={
-              <a className="ss-primary ss-primary-link" href="#find-your-match">{t.choose}</a>
+              <a className="ss-primary ss-primary-link" href="#find-your-match">{t.primaryReady}</a>
             }
           />
         ) : null}

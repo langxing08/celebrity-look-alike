@@ -231,11 +231,44 @@ export default {
       }
       return dressResponse(apiResponse, request, env, preview);
     }
+    // GET /api/pay/status — the checkout status contract: every caller gets
+    // one JSON answer naming whether this Worker can take payment and in
+    // which mode. This launch serves no checkout at all (publicSalesAllowed
+    // is false in lib/site-config.json and the build check refuses a buy
+    // control), so ready stays false; keysBound and mode still report the
+    // real key state, so opening sales later is a code change on top of an
+    // honest status, never a false "ready". Key presence is read, never the
+    // value itself.
+    if (url.pathname === "/api/pay/status" && request.method === "GET") {
+      const liveKey = Boolean(env.PAYMENT_PRIVATE_KEY);
+      const testKey = Boolean(env.PAYMENT_TEST_PRIVATE_KEY);
+      const statusBody = {
+        keysBound: liveKey || testKey,
+        mode: liveKey ? "live" : testKey ? "test" : "setup",
+        ready: false,
+        project: env.SHIPSITE_PROJECT_ID ?? null,
+        products: {},
+      };
+      return dressResponse(
+        new Response(JSON.stringify(statusBody), {
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        }),
+        request,
+        env,
+        preview,
+      );
+    }
     let response = await env.ASSETS.fetch(request);
     response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
+    // A page must never survive a deploy: an old page names hashed chunks the
+    // new assets layer no longer has, and the visitor gets a page whose
+    // scripts 404 (verify_live hit exactly that on an edge-cached home page:
+    // two 404 chunks, no hydration, dead tool). Hashed assets keep their
+    // immutable caching above; every HTML answer is re-fetched every time.
+    else if ((headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) headers.set("Cache-Control", "no-store");
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
     // reports any such script/style miss as `blocked due to MIME type ("")

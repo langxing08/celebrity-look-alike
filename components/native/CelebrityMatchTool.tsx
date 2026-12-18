@@ -571,11 +571,16 @@ export default function CelebrityMatchTool({
     browTilt: t.regionBrows,
   };
   const regionNote = (m: MatchRow) => `${regionLabels[m.regions[0]]}, ${regionLabels[m.regions[1]]}`;
-  const visible = (result?.matches ?? []).filter((m) =>
+  // The free result is the contract's five ranked matches, never more: all
+  // 12 are what the report holds (pricing contract). The gender filter
+  // re-slices the full ranking, so "Women" still shows five rows, ranked
+  // within the pool.
+  const pool = (result?.matches ?? []).filter((m) =>
     (library === "actors" ? m.celeb.kind === "actor" : true) &&
     (filter === "all" ? true : filter === "women" ? m.celeb.gender === "f" : m.celeb.gender === "m"),
   );
-  const rankOf = (m: MatchRow) => (result ? result.matches.indexOf(m) + 1 : 0);
+  const visible = pool.slice(0, 5);
+  const rankOf = (m: MatchRow) => pool.indexOf(m) + 1;
   // CC licence → its deed page ("CC BY-SA 4.0" → /licenses/by-sa/4.0/); anything
   // else falls back to the licence index so the link never dead-ends.
   const licenseDeed = (license: string): string => {
@@ -702,117 +707,91 @@ export default function CelebrityMatchTool({
     </div>
   );
 
-  const railPane = (
-    <div className="ss-rail">
-      {phase === "working" || phase === "done" ? (
-        <p className={join("ss-status", `is-${phase}`)} aria-live="polite">
-          <strong>{phase === "working" ? t.statusWorking : t.statusDone}</strong>
-        </p>
-      ) : null}
-      {rail}
-    </div>
-  );
+  // The result body — the answer the visitor came for, rendered in the
+  // tool's own column beside the input: the ranked matches (five free, the
+  // contract's count) or the attractiveness reading, the downloads and the
+  // filters. The face-analysis panel is not here: it is the report's
+  // entitlement (pricing contract), sold by the card below the tool.
+  const resultBody = (
+    res: NonNullable<typeof result>,
+    topRow: NonNullable<typeof top>,
+  ) => (
+    <>
+      <div className="ss-result-head">
+        <h3 className="ss-result-title">{t.resultsTitle}</h3>
+        <p className="ss-result-disclaimer">{t.disclaimer}</p>
+      </div>
 
-  const frameState =
-    phase === "working" ? "working" : phase === "done" ? "result" : phase === "error" ? "error" : "idle";
-
-  return (
-    <div
-      className="ss-tool-surface"
-      data-capability="celebrity-match"
-      data-operation="match"
-      data-state={frameState}
-      data-error={phase === "error" && errorCode ? errorCode : undefined}
-    >
-      <ToolFrame
-        label={t.toolLabel}
-        state={frameState}
-        error={errorCode ?? undefined}
-        input={input}
-        result={phase === "empty" ? null : railPane}
-        className="ss-tool-match"
-      >
-      <div className="ss-result" data-tool-output="" ref={resultRef}>
-          {phase === "error" && errorCode ? (
-            <div className="ss-error" role="alert" data-error={errorCode}>
-              <strong>{ERROR_TITLES[errorCode](t)}</strong>
-              {ERROR_FIXES[errorCode](t)}
-            </div>
-          ) : result && top ? (
-          <>
-          <div className="ss-result-head">
-            <h3 className="ss-result-title">{t.resultsTitle}</h3>
-            <p className="ss-result-disclaimer">{t.disclaimer}</p>
-          </div>
-
-          {variant === "attractiveness" ? (
-            <div className="ss-reading" data-attractiveness="">
-              <h4 className="ss-reading-title">{t.symmetryTitle}</h4>
-              {result.symmetry !== null ? (
-                <>
-                  <p className="ss-billing-num">
-                    <span className="ss-score-big">{Math.round(result.symmetry)}%</span>
-                    <span className="ss-score-label">{t.symmetryLabel}</span>
-                  </p>
-                  <div
-                    className="ss-score-bar"
-                    role="img"
-                    aria-label={`${t.symmetryLabel}: ${Math.round(result.symmetry)}%`}
-                  >
-                    <div
-                      className="ss-score-fill"
-                      style={{ width: `${Math.min(100, Math.max(2, result.symmetry))}%` }}
-                    />
-                  </div>
-                </>
-              ) : (
-                <p className="ss-reading-note">{t.symmetryUnavailable}</p>
-              )}
-              <ul className="ss-reading-list">
-                <li>
-                  <span className="ss-reading-key">{t.propFaceRatio}</span>
-                  <strong>{result.geom.faceRatio.toFixed(2)}</strong>
-                  <em>{t.propFaceRatioNote}</em>
-                </li>
-                <li>
-                  <span className="ss-reading-key">{t.propEyeSpacing}</span>
-                  <strong>{result.geom.eyeSpacing.toFixed(2)}</strong>
-                  <em>{t.propEyeSpacingNote}</em>
-                </li>
-                <li>
-                  <span className="ss-reading-key">{t.propNoseLength}</span>
-                  <strong>{result.geom.noseLength.toFixed(2)}</strong>
-                  <em>{t.propNoseLengthNote}</em>
-                </li>
-                <li>
-                  <span className="ss-reading-key">{t.propBrowTilt}</span>
-                  <strong>
-                    {result.geom.browTilt >= 0 ? "+" : ""}
-                    {((result.geom.browTilt * 180) / Math.PI).toFixed(1)}°
-                  </strong>
-                  <em>{t.propBrowTiltNote}</em>
-                </li>
-              </ul>
-              <p className="ss-reading-note">{t.symmetryNote}</p>
-              <p className="ss-reading-note">
-                {t.matcherHandoff} <a href="/">{t.matcherHandoffCta}</a>
+      {variant === "attractiveness" ? (
+        <div className="ss-reading" data-attractiveness="">
+          <h4 className="ss-reading-title">{t.symmetryTitle}</h4>
+          {res.symmetry !== null ? (
+            <>
+              <p className="ss-billing-num">
+                <span className="ss-score-big">{Math.round(res.symmetry)}%</span>
+                <span className="ss-score-label">{t.symmetryLabel}</span>
               </p>
-            </div>
-          ) : null}
+              <div
+                className="ss-score-bar"
+                role="img"
+                aria-label={`${t.symmetryLabel}: ${Math.round(res.symmetry)}%`}
+              >
+                <div
+                  className="ss-score-fill"
+                  style={{ width: `${Math.min(100, Math.max(2, res.symmetry))}%` }}
+                />
+              </div>
+            </>
+          ) : (
+            <p className="ss-reading-note">{t.symmetryUnavailable}</p>
+          )}
+          <ul className="ss-reading-list">
+            <li>
+              <span className="ss-reading-key">{t.propFaceRatio}</span>
+              <strong>{res.geom.faceRatio.toFixed(2)}</strong>
+              <em>{t.propFaceRatioNote}</em>
+            </li>
+            <li>
+              <span className="ss-reading-key">{t.propEyeSpacing}</span>
+              <strong>{res.geom.eyeSpacing.toFixed(2)}</strong>
+              <em>{t.propEyeSpacingNote}</em>
+            </li>
+            <li>
+              <span className="ss-reading-key">{t.propNoseLength}</span>
+              <strong>{res.geom.noseLength.toFixed(2)}</strong>
+              <em>{t.propNoseLengthNote}</em>
+            </li>
+            <li>
+              <span className="ss-reading-key">{t.propBrowTilt}</span>
+              <strong>
+                {res.geom.browTilt >= 0 ? "+" : ""}
+                {((res.geom.browTilt * 180) / Math.PI).toFixed(1)}°
+              </strong>
+              <em>{t.propBrowTiltNote}</em>
+            </li>
+          </ul>
+          <p className="ss-reading-note">{t.symmetryNote}</p>
+          <p className="ss-reading-note">
+            {t.matcherHandoff} <a href="/">{t.matcherHandoffCta}</a>
+          </p>
+        </div>
+      ) : null}
 
+      {variant !== "attractiveness" && topRow ? (
+        <>
           <div className="ss-billing">
             <div className="ss-billing-photo">
               <canvas ref={billingRef} aria-hidden="true" />
             </div>
             <div className="ss-billing-score">
               <p className="ss-billing-rank" aria-hidden="true">#1</p>
-              <p className="ss-billing-name">{top.celeb.name}</p>
+              <p className="ss-billing-name">{topRow.celeb.name}</p>
               <p className="ss-billing-num">
-                <span className="ss-score-big">{Math.round(top.score)}%</span>
+                <span className="ss-score-big">{Math.round(topRow.score)}%</span>
                 <span className="ss-score-label">{t.similarity}</span>
               </p>
-              <div className="ss-score-bar" role="img" aria-label={`${t.similarity}: ${Math.round(top.score)}%`}>
-                <div className="ss-score-fill" style={{ width: `${Math.min(100, Math.max(2, top.score))}%` }} />
+              <div className="ss-score-bar" role="img" aria-label={`${t.similarity}: ${Math.round(topRow.score)}%`}>
+                <div className="ss-score-fill" style={{ width: `${Math.min(100, Math.max(2, topRow.score))}%` }} />
               </div>
             </div>
           </div>
@@ -856,8 +835,8 @@ export default function CelebrityMatchTool({
                   className="ss-match-avatar"
                   src={m.celeb.avatar}
                   alt={fill(t.avatarAlt, { name: m.celeb.name })}
-                  width={56}
-                  height={56}
+                  width={44}
+                  height={44}
                   loading="lazy"
                 />
                 <span className="ss-match-main">
@@ -882,18 +861,66 @@ export default function CelebrityMatchTool({
               </li>
             ))}
           </ol>
+        </>
+      ) : null}
+    </>
+  );
 
-          <div className="ss-reading">
-            <h4 className="ss-reading-title">{t.faceReadingTitle}</h4>
-            <ul className="ss-reading-list">
-              <li><span className="ss-reading-key">{t.faceShape}</span><strong>{result.reading.faceShape}</strong><em>{t.funEstimate}</em></li>
-              <li><span className="ss-reading-key">{t.eyeType}</span><strong>{result.reading.eyeType}</strong><em>{t.funEstimate}</em></li>
-              <li><span className="ss-reading-key">{t.eyeColour}</span><strong>{result.reading.eyeColour}</strong><em>{t.funEstimate}</em></li>
-              <li><span className="ss-reading-key">{t.skinTone}</span><strong>{result.reading.skinTone}</strong><em>{t.funEstimate}</em></li>
-            </ul>
-            <p className="ss-reading-note">{t.faceReadingNote}</p>
+  // The tool's right column: the error beside the photo that caused it, the
+  // result beside the input that produced it, or the working state — so the
+  // whole loop (input, action, answer, downloads, filters) sits on one
+  // 1440×900 screen instead of stacking below the fold.
+  const resultPane = (
+    <div className="ss-rail">
+      {phase === "error" && errorCode ? (
+        <div className="ss-result" data-tool-output="" ref={resultRef}>
+          <div className="ss-error" role="alert" data-error={errorCode}>
+            <strong>{ERROR_TITLES[errorCode](t)}</strong>
+            {ERROR_FIXES[errorCode](t)}
           </div>
+        </div>
+      ) : result && top ? (
+        <div className="ss-result" data-tool-output="" ref={resultRef}>
+          {resultBody(result, top)}
+        </div>
+      ) : (
+        <>
+          {phase === "working" || phase === "done" ? (
+            <p className={join("ss-status", `is-${phase}`)} aria-live="polite">
+              <strong>{phase === "working" ? t.statusWorking : t.statusDone}</strong>
+            </p>
+          ) : null}
+          {rail}
+        </>
+      )}
+    </div>
+  );
 
+  const frameState =
+    phase === "working" ? "working" : phase === "done" ? "result" : phase === "error" ? "error" : "idle";
+
+  return (
+    <>
+      <div
+        className="ss-tool-surface"
+        data-capability="celebrity-match"
+        data-operation="match"
+        data-state={frameState}
+        data-error={phase === "error" && errorCode ? errorCode : undefined}
+      >
+      <ToolFrame
+        label={t.toolLabel}
+        state={frameState}
+        error={errorCode ?? undefined}
+        input={input}
+        result={phase === "empty" ? null : resultPane}
+        className="ss-tool-match"
+      />
+      </div>
+      {result && top ? (
+        <div className="ss-tool-below">
+
+          {variant !== "attractiveness" ? (
           <p className="ss-credits">
             <strong>{t.creditsTitle}</strong> {t.creditsNote}
             {visible.map((m) => (
@@ -910,6 +937,7 @@ export default function CelebrityMatchTool({
               </span>
             ))}
           </p>
+          ) : null}
 
           <div className="ss-challenge">
             <h4 className="ss-challenge-title">{t.challengeIntro}</h4>
@@ -929,10 +957,8 @@ export default function CelebrityMatchTool({
             </div>
             <p className="ss-challenge-note">{challengeMsg && challengeMsg.startsWith("http") ? challengeMsg : null}</p>
           </div>
-          </>
-          ) : null}
-      </div>
-
+                  </div>
+      ) : null}
       {visitor ? (
         <div className="ss-visitor" role="status">
           <p>{fill(t.challengeBeat, { name: visitor.name, score: visitor.score })}</p>
@@ -941,7 +967,6 @@ export default function CelebrityMatchTool({
           </button>
         </div>
       ) : null}
-      </ToolFrame>
-    </div>
+    </>
   );
 }
