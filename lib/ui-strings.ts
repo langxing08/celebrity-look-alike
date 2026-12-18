@@ -24,7 +24,7 @@ const primary = {
   // Celebrity match tool — input
   toolLabel: "Celebrity look alike matcher",
   dropAria: "Upload a selfie",
-  dropLabel: "Upload a selfie, straight-on and well lit.",
+  dropLabel: "Drop a selfie here",
   dropHint: "Your photo never leaves your browser.",
   choose: "Choose file",
   chooseChange: "Choose a different photo",
