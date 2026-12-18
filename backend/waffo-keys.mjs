@@ -1,5 +1,5 @@
 // Public webhook verification keys, copied verbatim from @waffo/pancake-ts@0.30.0 (public material).
-export const _T_E_S_T__P_U_B_L_I_C__K_E_Y = `-----BEGIN PUBLIC KEY-----
+export const WAFFO_WEBHOOK_TEST_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxnmRY6yMMA3lVqmAU6ZG
 b1sjL/+r/z6E+ZjkXaDAKiqOhk9rpazni0bNsGXwmftTPk9jy2wn+j6JHODD/WH/
 SCnSfvKkLIjy4Hk7BuCgB174C0ydan7J+KgXLkOwgCAxxB68t2tezldwo74ZpXgn
@@ -8,7 +8,7 @@ F49opzMvQ9prEwIAWOE+kV9iK6gx/AckSMtHIHpUesoPDkldpmFHlB2qpf1vsFTZ
 OTVCn1n5pP8P+HRLcgzbUB3OlZVfdFurn6EZwtyL4ZD9kdkQ4EZE/9inKcp3c1h4
 xwIDAQAB
 -----END PUBLIC KEY-----`;
-export const _P_R_O_D__P_U_B_L_I_C__K_E_Y = `-----BEGIN PUBLIC KEY-----
+export const WAFFO_WEBHOOK_PROD_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz+xApdTIb4ua+DgZKQ54
 iBsD82ybyhGCLRETONW4Jgbb3A8DUM1LqBk6r/CmTOCHqLalTQHNigvP3R5zkDNX
 iRJz6gA4MJ/+8K0+mnEE2RISQzN+Qu65TNd6svb+INm/kMaftY4uIXr6y6kchtTJ

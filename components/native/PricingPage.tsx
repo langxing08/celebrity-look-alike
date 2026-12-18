@@ -104,7 +104,7 @@ export default function PricingPage() {
             return (
               <Section key={section.id} id={section.id} title={section.title}>
                 {paragraphs(section.body)}
-                <div className="ss-scroll">
+                <div className="ss-scroll" tabIndex={0}>
                   <table className="ss-table">
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>
