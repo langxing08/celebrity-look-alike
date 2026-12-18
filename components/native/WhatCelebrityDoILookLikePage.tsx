@@ -34,13 +34,9 @@ const content = raw as unknown as WhatCelebrityContent;
 // section says, using only facts already in the approved copy — never a
 // fabricated result.
 
-function MatchRunFigure() {
-  const steps = [
-    "One selfie in",
-    "Face signature — numbers, not a picture",
-    "Scored against the celebrity library, on your device",
-    "Ranked matches, each with a similarity %",
-  ];
+// One drawing, two uses: the page's figures are the same step ladder with
+// different approved steps, so the drawing lives here once.
+function StepsFigure({ steps, ariaLabel }: { steps: string[]; ariaLabel: string }) {
   const boxH = 34;
   const gap = 20;
   const top = 8;
@@ -48,7 +44,7 @@ function MatchRunFigure() {
   return (
     <svg
       role="img"
-      aria-label="How the match runs: one selfie is turned into a numeric face signature on your device, that signature is scored against the bundled celebrity library, and the page answers with ranked matches and a similarity percentage."
+      aria-label={ariaLabel}
       viewBox={`0 0 320 ${height}`}
       style={{ width: "100%", height: "auto", color: "inherit" }}
     >
@@ -70,6 +66,59 @@ function MatchRunFigure() {
         );
       })}
     </svg>
+  );
+}
+
+function MatchRunFigure() {
+  return (
+    <StepsFigure
+      ariaLabel="How the match runs: one selfie is turned into a numeric face signature on your device, that signature is scored against the bundled celebrity library, and the page answers with ranked matches and a similarity percentage."
+      steps={[
+        "One selfie in",
+        "Face signature — numbers, not a picture",
+        "Scored against the celebrity library, on your device",
+        "Ranked matches, each with a similarity %",
+      ]}
+    />
+  );
+}
+
+function TwoSelfiesFigure() {
+  return (
+    <StepsFigure
+      ariaLabel="Why a new selfie can name a new celebrity: each photo gets its own numeric signature from its lighting, angle and expression, so a different photo can fairly reshuffle the ranking."
+      steps={[
+        "Photo 1: one selfie, as taken",
+        "Signature 1: numbers from that photo",
+        "Photo 2: different angle or light",
+        "Signature 2: new numbers, fair new ranking",
+      ]}
+    />
+  );
+}
+
+function TestIndexTable() {
+  return (
+    <div className="ss-scroll" tabIndex={0}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">The test</th>
+            <th scope="col">What a pass proves</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Test 1: run the match with your internet off</td>
+            <td>The photo never leaves your device</td>
+          </tr>
+          <tr>
+            <td>Test 2: watch the network panel during a run</td>
+            <td>Nothing is sent while the match runs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -135,6 +184,8 @@ function sectionAside(id: string) {
   if (id === "how-the-match-is-made") return <MatchRunFigure />;
   if (id === "what-your-result-looks-like") return <ResultPartsTable />;
   if (id === "the-honest-answer") return <MatchLimitsTable />;
+  if (id === "answer-varies") return <TwoSelfiesFigure />;
+  if (id === "check-the-answer") return <TestIndexTable />;
   return undefined;
 }
 

@@ -188,6 +188,11 @@
       ]
     },
     {
+      "id": "run-the-test",
+      "title": "Run the test",
+      "body": "The library is on the page and the engine is on your device, so one selfie starts it. Run the match at the top of this page — and once you have your ranked answer, the two tests above will show you it never left your browser."
+    },
+    {
       "id": "photo-questions",
       "title": "Photo questions this page answers",
       "body": "Before you upload, the questions visitors most often ask about their photo — answered by how the tool actually behaves:",
@@ -209,11 +214,6 @@
           "body": "A flat, dark or cropped-in photo comes back \"No face found\" with a checklist of fixes: more light, face the camera straight on, remove obstructions, come closer. Nothing leaves your device while it tries."
         }
       ]
-    },
-    {
-      "id": "run-the-test",
-      "title": "Run the test",
-      "body": "The library is on the page and the engine is on your device, so one selfie starts it. Run the match at the top of this page — and once you have your ranked answer, the two tests above will show you it never left your browser."
     },
     {
       "id": "your-turn",

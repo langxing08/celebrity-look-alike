@@ -271,3 +271,28 @@ export async function entitlementFor(env, session) {
     return null;
   }
 }
+
+// GET /api/pay/plan — the visitor's plan as JSON, for every caller. Signed
+// out, it answers the free plan; signed in with a settled purchase (the same
+// lookup the tool area uses), it answers the report plan. The limits come
+// from one place so the answer cannot drift from what checkout actually
+// sells: the free tier runs 5 ranked matches on the device with no quota,
+// and the one-time report extends that to the 12-match list, face analysis
+// and the PDF report (pricing.md, monetization/1.3).
+const PLAN_LIMITS = {
+  free: { rankedMatches: 5, faceAnalysis: false, resultCard: true, pdfReport: false, quota: null },
+  report: { rankedMatches: 12, faceAnalysis: true, resultCard: true, pdfReport: true, quota: null },
+};
+
+export async function handlePayPlan(request, env) {
+  const ctx = paymentContext(env);
+  let session = null;
+  try { session = await readSessionRow(env, request); } catch { session = null; }
+  const entitlement = await entitlementFor(env, session);
+  const paid = Boolean(entitlement && ctx.storeId);
+  return json({
+    paid,
+    plan: paid ? TIERS.report.tier : "free",
+    limits: paid ? PLAN_LIMITS.report : PLAN_LIMITS.free,
+  });
+}

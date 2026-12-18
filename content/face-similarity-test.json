@@ -31,7 +31,7 @@
         },
         {
           "title": "The shareable result card",
-          "body": "Alongside the list, the panel renders a result card built from your run: your photo beside your top match, ready to save or share straight to your feed. The card is the headline of your result; the list is the full answer."
+          "body": "Alongside the list, the panel renders a result card built from your run: your photo beside your top match. The card is the headline of your result; the list is the full answer."
         }
       ]
     },
@@ -103,14 +103,6 @@
       ]
     },
     {
-      "id": "same-engine",
-      "title": "This test and the homepage's celebrity match: one engine, two questions",
-      "body": "The engine behind this page is the same one the site's [celebrity look alike generator](/) runs — the homepage simply asks it the broader question: which celebrities do I look like overall? This page is the face similarity test framing of the same comparison: one photo in, every reference face scored, ranked with a similarity percentage.",
-      "paras": [
-        "So there is no second engine to learn and no re-upload between them: pick whichever phrasing of the question brought you here, and the same comparison runs. If you want the full ranked field under the plainest phrasing, the [who do I look like](/who-do-i-look-like/) page runs it; for a single reading instead of a ranking, the [face attractiveness test](/face-attractiveness-test/) reuses the same measurements."
-      ]
-    },
-    {
       "id": "privacy",
       "title": "What happens to your photo (privacy, in short)",
       "body": "This page carries the same audited zero-upload promise the [privacy policy](/privacy/) describes: the photo is processed in memory on your device and never sent to any server. Nothing is stored once you close the tab."
@@ -119,6 +111,14 @@
       "id": "your-result",
       "title": "What you get",
       "body": "Your result is the tool's own output, nothing added: a list of top celebrity matches, each with a similarity percentage, plus the shareable result card the engine renders for every match. Save the card or share it straight to your social feed."
+    },
+    {
+      "id": "same-engine",
+      "title": "This test and the homepage's celebrity match: one engine, two questions",
+      "body": "The engine behind this page is the same one the site's [celebrity look alike generator](/) runs — the homepage simply asks it the broader question: which celebrities do I look like overall? This page is the face similarity test framing of the same comparison: one photo in, every reference face scored, ranked with a similarity percentage.",
+      "paras": [
+        "So there is no second engine to learn and no re-upload between them: pick whichever phrasing of the question brought you here, and the same comparison runs. If you want the full ranked field under the plainest phrasing, the [who do I look like](/who-do-i-look-like/) page runs it; for a single reading instead of a ranking, the [face attractiveness test](/face-attractiveness-test/) reuses the same measurements."
+      ]
     },
     {
       "id": "try-it",

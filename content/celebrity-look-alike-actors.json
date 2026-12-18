@@ -184,7 +184,7 @@
   "faq": [
     {
       "question": "Which actors are in the matching library?",
-      "answer": "The actor library is a fixed set of 11 well-known film and TV actors — five women, six men — whose careers run from the 1980s to today. The exact list ships with the tool and is the same for every visitor, so two people with the same photo get the same matches. A match is only ever as good as the library it comes from."
+      "answer": "The table under \"What's in the library\" is the complete answer — every actor a match on this page can name is listed there, with their region and career era, and no one is added to that set between site versions. A match is only ever as good as the library it comes from: a face whose nearest reference sits far away still gets named, just with a lower similarity score."
     },
     {
       "question": "Does my photo get uploaded anywhere?",

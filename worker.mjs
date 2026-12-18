@@ -22,6 +22,7 @@
 import { handleContact, handleEvents } from "./backend/forms.mjs";
 import {
   handlePayStatus,
+  handlePayPlan,
   handlePayCheckout,
   handlePayReturn,
   handlePayWebhook,
@@ -301,6 +302,9 @@ export default {
     }
     if (url.pathname === "/api/pay/status" && request.method === "GET") {
       return dressResponse(await handlePayStatus(request, env), request, env, preview);
+    }
+    if (url.pathname === "/api/pay/plan" && request.method === "GET") {
+      return dressResponse(await handlePayPlan(request, env), request, env, preview);
     }
     if (url.pathname === "/api/pay/return") {
       return dressResponse(await handlePayReturn(request, env), request, env, preview);

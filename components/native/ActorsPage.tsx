@@ -20,6 +20,44 @@ type SectionRow = {
   figure?: { src: string; alt: string; caption: string; credit?: string };
 };
 
+function LibraryVsFullTable() {
+  return (
+    <div className="ss-scroll" tabIndex={0}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">What</th>
+            <th scope="col">The actor match</th>
+            <th scope="col">The full match</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Matching engine</th>
+            <td>The same one</td>
+            <td>The same one</td>
+          </tr>
+          <tr>
+            <th scope="row">Faces compared</th>
+            <td>Actors only</td>
+            <td>The whole bundled library</td>
+          </tr>
+          <tr>
+            <th scope="row">Ranked list</th>
+            <td>Filtered to actors</td>
+            <td>Unfiltered</td>
+          </tr>
+          <tr>
+            <th scope="row">A given actor&rsquo;s percentage</th>
+            <td>Same in both</td>
+            <td>Same in both</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 type ActorsContent = {
   h1: string;
   heroText: string;
@@ -91,6 +129,8 @@ export default function ActorsPage() {
                     ) : null}
                   </figcaption>
                 </figure>
+              ) : section.id === "library-difference" ? (
+                <LibraryVsFullTable />
               ) : undefined
             }
           >
