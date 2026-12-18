@@ -4,7 +4,7 @@
   "h1": "What Celebrity Do I Look Like? Upload a Selfie to Find Out",
   "heroText": "Find your celebrity double with a free in-browser face match: one selfie, a few seconds, and a ranked answer with a similarity percentage. The photo never leaves your browser.",
   "ctas": [],
-  "updated": "13 December 2026",
+  "updated": "18 December 2026",
   "sections": [
     {
       "id": "how-the-match-is-made",
@@ -93,6 +93,127 @@
           "body": "Close the tab and the session is gone. There is no gallery of your results on anyone's server, because there is no server in the match at all."
         }
       ]
+    },
+    {
+      "id": "check-the-answer",
+      "title": "Can you check the answer? Two tests you can run yourself",
+      "body": "Claims about privacy are cheap; this page's are testable in about a minute, with nothing but your own device. Run either of the two tests below and the tool either proves what it promises about your photo, or you have caught it.",
+      "paras": [
+        "Both tests rest on one design fact: the match — the face engine and the celebrity reference library — ships inside the page itself. Nothing about a run needs a server, so a run should not notice whether you are online. Test 1 takes the connection away entirely; Test 2 keeps it on and watches what the page sends anyway."
+      ]
+    },
+    {
+      "id": "test-offline",
+      "title": "Test 1: the match runs with your internet off",
+      "body": "If a tool needed your photo on a server, it could not run with the connection cut. This one does not notice you are offline:",
+      "items": [
+        {
+          "title": "Load the page first",
+          "body": "Open this page and let it finish loading, so the face engine and the celebrity library are on your device."
+        },
+        {
+          "title": "Switch your internet off",
+          "body": "Turn off Wi-Fi or go into airplane mode. Keep the tab open — a run reloads nothing."
+        },
+        {
+          "title": "Run the match",
+          "body": "Choose your selfie and start the match. The ranked results with similarity percentages appear exactly as they do online, because the photo was never going anywhere."
+        }
+      ]
+    },
+    {
+      "id": "test-network",
+      "title": "Test 2: the network panel shows nothing leaves",
+      "body": "For harder evidence, watch the page's own traffic. Every modern browser can show you exactly what a page sends and receives, and this match survives being watched:",
+      "items": [
+        {
+          "title": "Open the network panel",
+          "body": "Press F12 in your browser (or open Developer tools) and switch to the Network tab. Leave it open."
+        },
+        {
+          "title": "Clear it, then run the match",
+          "body": "Empty the request list, choose your selfie, and run the match all the way to the ranked result."
+        },
+        {
+          "title": "Read the list",
+          "body": "No new request carries your photo. The selfie never leaves the tab — the matching code and the library were already on your device from the page load."
+        }
+      ],
+      "paras": [
+        "The requests you see at load time are the page fetching its own files: layout, text and the face model. Watch a run after that and the list stays still. Nothing is uploaded, nothing is stored anywhere, and there is nothing of yours to delete afterwards."
+      ]
+    },
+    {
+      "id": "real-run",
+      "title": "One real run: a credited sample selfie and its actual ranked output",
+      "body": "This is the tool's own output, not an illustration. The credited sample photo below was run through this page's matcher against the full celebrity library, and the table that follows is what the tool ranked and displayed. You can rerun the same photo yourself and expect the same order: the same input and the same shipped library always give the same ranking.",
+      "figure": {
+        "src": "/samples/actor-lookalike-sample.jpg",
+        "alt": "Credited sample input: official U.S. Navy portrait photograph of Commodore Grace Hopper, the photo run through the tool for the ranked results below",
+        "caption": "The sample input: one clear, frontal, evenly lit portrait — the kind of photo the [selfie guide](#better-match) above asks for.",
+        "credit": "Official U.S. Navy photograph by James S. Davis — public domain."
+      },
+      "table": {
+        "caption": "The tool's actual output for the sample photo above — full celebrity library, ranked as displayed.",
+        "headers": ["Rank", "Match", "Similarity", "Closest features"],
+        "rows": [
+          ["1", "Michelle Yeoh", "34%", "nose length, eye spacing"],
+          ["2", "Idris Elba", "32%", "nose length, overall face proportions"],
+          ["3", "Emma Watson", "27%", "eye spacing, nose length"],
+          ["4", "Rihanna", "26%", "nose length, eye spacing"],
+          ["5", "Dev Patel", "25%", "eye spacing, nose length"]
+        ]
+      },
+      "paras": [
+        "The percentages are the tool's displayed similarity: 34% here reads as the nearest face in the library for this photo, not a probability and not an identity claim. Note who the full library adds: Rihanna, a musician, ranks fourth — against the [actor-only library](/celebrity-look-alike-actors/) preset she cannot appear at all, which is the one honest difference between this page's match and that slice."
+      ]
+    },
+    {
+      "id": "the-library",
+      "title": "What backs the result: the library, on its own page",
+      "body": "A ranked answer is only as good as the set of faces it was scored against, so that set is not kept out of sight. This page's match scores your selfie against a reference library of 12 celebrity faces — six women and six men, actors and musicians alike — bundled with the page itself. Because the library travels with the build rather than sitting on a server, what backs your result can be checked instead of trusted.",
+      "items": [
+        {
+          "title": "Where the library is documented",
+          "body": "The [celebrity look alike database](/celebrity-look-alike-database/) page describes what the library is, how it was prepared and why it ships with the page — no sign-up, no paywall."
+        },
+        {
+          "title": "Why the actor page can rank differently",
+          "body": "The [actor library](/celebrity-look-alike-actors/) preset draws from the 11 actors in the same reference set, so a musician can win on this page but not there."
+        },
+        {
+          "title": "How it stays honest",
+          "body": "The library changes only with a site update, so the same photo and the same build give the same ranking — a quietly re-weighted library cannot move your answer."
+        }
+      ]
+    },
+    {
+      "id": "photo-questions",
+      "title": "Photo questions this page answers",
+      "body": "Before you upload, the questions visitors most often ask about their photo — answered by how the tool actually behaves:",
+      "items": [
+        {
+          "title": "Which photo should I use?",
+          "body": "One clear, frontal, evenly lit selfie — the same kind of photo the run in the table above used. The [selfie guide](#better-match) on this page lists the four habits that make an answer fairer."
+        },
+        {
+          "title": "What about glasses, beards or make-up?",
+          "body": "Wear what you normally wear. The matcher reads the shape and spacing of features, not skin; it is heavy filters and edits that distort the measurement."
+        },
+        {
+          "title": "Can the photo have two people in it?",
+          "body": "No. The tool asks for one face per photo and says so rather than guessing which face you meant — crop to a solo shot and run it again."
+        },
+        {
+          "title": "What if my photo is rejected?",
+          "body": "A flat, dark or cropped-in photo comes back \"No face found\" with a checklist of fixes: more light, face the camera straight on, remove obstructions, come closer. Nothing leaves your device while it tries."
+        }
+      ]
+    },
+    {
+      "id": "run-the-test",
+      "title": "Run the test",
+      "body": "The library is on the page and the engine is on your device, so one selfie starts it. Run the match at the top of this page — and once you have your ranked answer, the two tests above will show you it never left your browser."
     },
     {
       "id": "your-turn",

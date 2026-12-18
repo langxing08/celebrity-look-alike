@@ -15,6 +15,8 @@ type SectionRow = {
   body?: string;
   items?: { title: string; body: string }[];
   paras?: string[];
+  table?: { caption?: string; headers: string[]; rows: string[][] };
+  figure?: { src: string; alt: string; caption: string; credit?: string };
 };
 
 type WhatCelebrityContent = {
@@ -156,12 +158,63 @@ export default function WhatCelebrityDoILookLikePage() {
         </HeroTool>
 
         {sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={sectionAside(section.id)}>
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            lead={section.body}
+            aside={
+              section.figure
+                ? (
+                  <figure>
+                    <img src={section.figure.src} alt={section.figure.alt} loading="lazy" width={960} height={1200} />
+                    <figcaption>
+                      {inline(section.figure.caption)}
+                      {section.figure.credit
+                        ? (
+                          <>
+                            {" "}
+                            <span className="ss-small">{inline(section.figure.credit)}</span>
+                          </>
+                        )
+                        : null}
+                    </figcaption>
+                  </figure>
+                )
+                : sectionAside(section.id)}
+          >
             {section.items?.length
               ? (
                 <Points
                   items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))}
                 />
+              )
+              : null}
+            {section.table
+              ? (
+                <div className="ss-scroll" tabIndex={0}>
+                  <table>
+                    {section.table.caption ? <caption className="ss-small">{inline(section.table.caption)}</caption> : null}
+                    <thead>
+                      <tr>
+                        {section.table.headers.map((header) => (
+                          <th key={header} scope="col">{header}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, rowIndex) => (
+                        <tr key={row[0] ?? rowIndex}>
+                          {row.map((cell, cellIndex) =>
+                            cellIndex === 0
+                              ? <th key={cellIndex} scope="row">{cell}</th>
+                              : <td key={cellIndex}>{cell}</td>,
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )
               : null}
             {section.paras?.map((para, index) => (
