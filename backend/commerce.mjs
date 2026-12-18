@@ -86,8 +86,10 @@ export async function handlePayCheckout(request, env) {
   }
   const session = await readSessionRow(env, request);
   if (!session) {
-    // A signed-out buyer signs in first; the return target is a literal path.
-    return redirect("/api/auth/google/start?returnTo=%2Fpricing%2F", origin);
+    // A signed-out buyer signs in first and comes straight back to this same
+    // checkout: the return address is the literal /api/pay/checkout path with
+    // only the already-validated plan name carried through.
+    return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${plan}`)}`, origin);
   }
   const orderId = randomUUID();
   const now = new Date().toISOString();
