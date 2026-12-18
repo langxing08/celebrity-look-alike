@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "good-selfie",
+      "id": "steps",
       "title": "Step 1: Take a good reference selfie",
       "body": "The match is only as good as the photo you feed it. Before you open the tool, get a selfie that meets three conditions:",
       "items": [
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "id": "accuracy-tips",
+      "id": "photo-tips",
       "title": "Step 3: Avoid the photo mistakes that skew results",
       "body": "Most disappointing matches trace back to one of three photo problems. If your result feels wrong, check for these before blaming the tool:",
       "items": [
@@ -89,6 +89,10 @@
         {
           "title": "Comparing yourself to someone specific?",
           "body": "If you have a particular person in mind — being told you resemble a certain star, say — the [who do I look like](/who-do-i-look-like/) page covers that framing of the question."
+        },
+        {
+          "title": "Wondering what the database actually is?",
+          "body": "Every match is only as wide as the celebrity face library behind it. The [celebrity look alike database](/celebrity-look-alike-database/) guide explains what tools really match against, and how to check a database's size and sources before trusting its rankings."
         },
         {
           "title": "Ready to try it?",

@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ActorsPage from "./ActorsPage";
 import CelebrityLookAlikeGeneratorPage from "./CelebrityLookAlikeGeneratorPage";
+import CelebrityLookAlikeDatabasePage from "./CelebrityLookAlikeDatabasePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import FaceAttractivenessTestPage from "./FaceAttractivenessTestPage";
@@ -34,6 +35,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/celebrity-look-alike-actors/": ActorsPage,
   "/celebrity-look-alike-generator/": CelebrityLookAlikeGeneratorPage,
+  "/celebrity-look-alike-database/": CelebrityLookAlikeDatabasePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/face-attractiveness-test/": FaceAttractivenessTestPage,
