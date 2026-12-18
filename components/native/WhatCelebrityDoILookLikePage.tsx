@@ -73,7 +73,7 @@ function MatchRunFigure() {
 
 function ResultPartsTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -102,7 +102,7 @@ function ResultPartsTable() {
 
 function MatchLimitsTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
