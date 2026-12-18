@@ -52,7 +52,7 @@
     {
       "id": "privacy",
       "title": "What this means for your photo",
-      "body": "The database question and the privacy question are the same question wearing different clothes. Most tools work by upload: your photo travels to a server, gets compared against a database somewhere you cannot see, and the answer comes back. With this site the database comes to you instead — it is bundled with the page, so the matching happens on your device and your photo never leaves your browser. Nothing is uploaded, nothing is stored, and no server sees your face. This is not a policy promise layered over a server pipeline; it is a structural property of how the tool is built. The detail is on the [privacy page](/privacy/)."
+      "body": "The database question and the privacy question are the same question wearing different clothes. Most tools keep their database behind their own servers, so the comparison happens somewhere you cannot see and all you get back is the answer. With this site the database comes to you instead — it is bundled with the page, so the matching happens on your device and your photo never leaves your browser. Nothing is uploaded, nothing is stored, and no server sees your face. This is not a policy promise layered over a server pipeline; it is a structural property of how the tool is built. The detail is on the [privacy page](/privacy/)."
     },
     {
       "id": "try-it",
@@ -63,7 +63,7 @@
   "faq": [
     {
       "question": "What database is behind a celebrity lookalike tool?",
-      "answer": "A celebrity face database: reference material about famous faces that the tool compares your selfie against. In modern tools this is usually a library of pre-computed face descriptors rather than live photographs, and the matching is a distance calculation between your descriptor and each celebrity's."
+      "answer": "Usually a library of pre-computed face descriptors rather than live photographs — the first section above walks through what that means. What the word \"database\" hides is the practical question: which faces are actually in it, and how openly the tool says so."
     },
     {
       "question": "How big are these celebrity doppelganger databases?",
@@ -79,7 +79,7 @@
     },
     {
       "question": "How is this site's bundled reference library different from upload-to-server tools?",
-      "answer": "In direction, not just location. Upload-to-server tools send your photo to the database; here the database comes bundled to your browser, and detection, descriptor extraction and comparison all run on your device. Your photo never leaves your browser, and what the library contains is verifiable from the build itself instead of resting on a published claim."
+      "answer": "In direction, not just location. On an upload-based tool the library sits behind the operator's API and you see only the answer that comes back; here the database comes bundled to your browser and the whole match runs on your device. What the library contains is verifiable from the build itself instead of resting on a published claim."
     }
   ]
 }
