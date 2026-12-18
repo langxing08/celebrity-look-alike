@@ -231,6 +231,61 @@ export default {
       }
       return dressResponse(apiResponse, request, env, preview);
     }
+    // GET /api/auth/config — the sign-in readiness contract the header's
+    // account area reads. This launch binds no Google client, so
+    // sign_in_ready stays false and the control renders its disabled
+    // "Sign-in coming soon" state; it links into /api/auth only once a real
+    // client id and secret are bound. Key presence is read, never the value.
+    if (url.pathname === "/api/auth/config" && request.method === "GET") {
+      return dressResponse(
+        new Response(JSON.stringify({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) }), {
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        }),
+        request,
+        env,
+        preview,
+      );
+    }
+    // GET /api/auth/me — the session read. Nobody signs in on this launch
+    // (no Google client is bound, no session cookie is ever issued), so the
+    // honest answer is always signed out.
+    if (url.pathname === "/api/auth/me" && request.method === "GET") {
+      return dressResponse(
+        new Response(JSON.stringify({ ok: false, signed_in: false }), {
+          status: 401,
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        }),
+        request,
+        env,
+        preview,
+      );
+    }
+    // POST /api/auth/logout — ends the session. With no session ever issued
+    // there is nothing to clear; answer the JSON ok the header's sign-out
+    // fetch expects.
+    if (url.pathname === "/api/auth/logout" && request.method === "POST") {
+      return dressResponse(
+        new Response(JSON.stringify({ ok: true }), {
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        }),
+        request,
+        env,
+        preview,
+      );
+    }
+    // GET /api/pay/checkout — this launch sells nothing (publicSalesAllowed
+    // is false), so a navigation that reaches the endpoint anyway returns to
+    // the pricing page, where the paid plan sits in its coming-soon state.
+    // The target is a literal same-site path, never derived from the request.
+    if (url.pathname === "/api/pay/checkout") {
+      const target = new URL("/pricing/?checkout=unavailable", url.origin);
+      return dressResponse(
+        new Response(null, { status: 303, headers: { Location: target.toString(), "Cache-Control": "no-store" } }),
+        request,
+        env,
+        preview,
+      );
+    }
     // GET /api/pay/status — the checkout status contract: every caller gets
     // one JSON answer naming whether this Worker can take payment and in
     // which mode. This launch serves no checkout at all (publicSalesAllowed
