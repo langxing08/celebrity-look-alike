@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Celebrity Look Alike — See Which Celebrity You Look Like",
-      "description": "Upload one selfie and see which celebrity you look like: ranked matches with a similarity percentage, free, no sign-up — your photo never leaves your device.",
+      "description": "Find your celebrity look alike free: upload one selfie, get ranked matches with a similarity percentage — no sign-up, your photo never leaves your device.",
       "index": true,
       "canonical": "/",
       "navLabel": "Find Your Look Alike",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:874e406a6fb63a37aa444a0564c9e22120a616485d25e253efe3bc0678bb63b3",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-17"
     },
     {
       "path": "/contact/",
@@ -220,12 +220,23 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-16",
       "canonical": "/how-does-celebrity-look-alike-work/"
+    },
+    {
+      "path": "/how-to-find-your-celebrity-look-alike/",
+      "contentKey": "how-to-find-your-celebrity-look-alike",
+      "role": "guide",
+      "title": "How to Find Your Celebrity Look Alike — Step-by-Step Guide",
+      "description": "A step-by-step guide to finding your celebrity look alike: take a good selfie, run the in-browser face match, and read your similarity scores honestly.",
+      "index": true,
+      "navLabel": "Find Your Look Alike",
+      "lastModified": "2026-12-17",
+      "canonical": "/how-to-find-your-celebrity-look-alike/"
     }
   ],
   "nav": [
     {
       "label": "Find Your Look Alike",
-      "href": "/"
+      "href": "/how-to-find-your-celebrity-look-alike/"
     },
     {
       "label": "Face Similarity Test",
@@ -263,11 +274,30 @@
         {
           "label": "Attractiveness Test",
           "href": "/face-attractiveness-test/"
+        },
+        {
+          "label": "Find Your Look Alike",
+          "href": "/how-to-find-your-celebrity-look-alike/"
         }
       ]
     }
   ],
   "navMore": [],
+  "footerGroups": [
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Find Your Look Alike",
+          "href": "/how-to-find-your-celebrity-look-alike/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-does-celebrity-look-alike-work/"
+        }
+      ]
+    }
+  ],
   "design": {
     "background": "#1c0d13",
     "surface": "#2b161d",
@@ -1282,9 +1312,11 @@
   ],
   "footerNote": "Celebrity Look Alike is an independent site run by its owner and is not affiliated with, endorsed by, or connected to any celebrity named in a result. Matches are for fun and are not a measure of identity, beauty or worth.",
   "attribution": false,
+  "contactEmail": "hello@lookalikeface.com",
   "analyticsTags": {
     "ga4": "G-F0955VWX07",
     "clarity": "zu8huovvpw",
+    "gtm": "GTM-P8BKFQ5N",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "lookalikeface.com"

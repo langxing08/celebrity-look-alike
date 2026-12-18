@@ -57,7 +57,14 @@ const primary = {
 
   // Errors
   errorNoFace: "No face found in that photo",
-  errorNoFaceFix: "The scan finds no face in a flat, dark or blurry photo — try a straight-on shot in good light: no sunglasses, no heavy shadow, one face only.",
+  errorNoFaceIntro: "The scan found no face. Try:",
+  errorNoFaceTips: [
+    "Take a straight-on shot with your face filling the frame — move closer or step back so the camera isn't far away.",
+    "Shoot in good, even light — avoid dark or heavily shadowed shots.",
+    "Remove sunglasses, masks and heavy filters.",
+    "Keep one person in the photo.",
+    "Use a sharp photo, not blurry or dim.",
+  ],
   errorMultiFace: "That photo has more than one face",
   errorMultiFaceFix: "Crop to one person and try again — the tool never guesses between faces.",
   errorGeneric: "The match could not finish",
@@ -141,10 +148,12 @@ const primary = {
   cfSuccess: "Message sent — thank you. Most messages get a reply within a few days.",
   cfError: "The message could not be sent — check the fields and try again.",
   cfRequired: "Required",
-} satisfies Record<string, string>;
+} satisfies Record<string, string | string[]>;
 
 export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+export type UiStrings = {
+  [K in UiStringKey]: (typeof primary)[K] extends string ? string : string[];
+};
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
  * for that market, not translated word for word: its examples, units and
