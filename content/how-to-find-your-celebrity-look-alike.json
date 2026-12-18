@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "good-selfie",
+      "id": "steps",
       "title": "Step 1: Take a good reference selfie",
       "body": "The match is only as good as the photo you feed it. Before you open the tool, get a selfie that meets three conditions:",
       "items": [
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "id": "accuracy-tips",
+      "id": "photo-tips",
       "title": "Step 3: Avoid the photo mistakes that skew results",
       "body": "Most disappointing matches trace back to one of three photo problems. If your result feels wrong, check for these before blaming the tool:",
       "items": [

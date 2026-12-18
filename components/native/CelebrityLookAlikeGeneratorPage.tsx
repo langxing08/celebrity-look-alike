@@ -55,7 +55,7 @@ export default function CelebrityLookAlikeGeneratorPage() {
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             {section.table
               ? (
-                <div className="ss-scroll">
+                <div className="ss-scroll" tabIndex={0}>
                   <table>
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>
