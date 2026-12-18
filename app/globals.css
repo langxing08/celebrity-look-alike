@@ -494,8 +494,42 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 
 .ss-primary:where(:hover, :focus-visible) { background: var(--accent-deep); }
 .ss-primary:active { background: var(--accent-press); transform: translateY(1px); }
-/* Not ready: the same fill and hue, faded — never greyed out. */
+/* Not ready: the same fill and hue, faded — never greyed out.
+   On the match tool's first screen the still-unavailable action instead steps
+   back to a quiet outline: the step a visitor can actually take — picking the
+   file — carries the strongest size and contrast, and the gold fill moves to
+   this button only once a photo is chosen (post-launch recheck,
+   ver_4a5b0a9a: a disabled action dominated the file picker at 1440px). */
 .ss-primary[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.ss-tool-match .ss-primary[aria-disabled="true"] {
+  opacity: 1;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+}
+.ss-tool-match .ss-primary[aria-disabled="true"]:where(:hover, :focus-visible) {
+  background: transparent;
+}
+.ss-tool-match .ss-primary[aria-disabled="true"]:active {
+  background: transparent;
+  transform: none;
+}
+/* The idle picker's button takes the primary's size and gold fill; after a
+   photo is chosen the emphasis hands back — the button returns to its
+   .ss-secondary face and the primary action takes the gold. */
+.ss-tool-match .ss-drop:not(.has-photo) .ss-secondary {
+  min-block-size: 3.5rem;
+  padding-inline: var(--space-l, 24px);
+  font-weight: 700;
+  background: var(--accent);
+  border-color: var(--accent-deep);
+  color: var(--on-accent);
+}
+.ss-tool-match .ss-drop:not(.has-photo) .ss-secondary:where(:hover, :focus-visible) {
+  background: var(--accent-deep);
+  border-color: var(--accent-press);
+  color: var(--on-accent);
+}
 a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 .ss-secondary:where(:hover, :focus-visible) { border-color: var(--accent); background: var(--accent-soft); }
 .ss-secondary:active { transform: translateY(1px); }
