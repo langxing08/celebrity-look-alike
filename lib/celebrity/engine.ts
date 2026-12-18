@@ -39,6 +39,8 @@ export type Celeb = {
   avatarSource: string;
   descriptor: number[];
   geom: Geom;
+  /** Kind in the library: "actor" (film/TV) or "musician" (recording artist). */
+  kind?: "actor" | "musician";
 };
 
 export const ROSTER: Celeb[] = ((rosterData as { celebs: Celeb[] }).celebs ?? []) as Celeb[];

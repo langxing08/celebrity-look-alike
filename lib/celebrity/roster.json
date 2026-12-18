@@ -145,7 +145,8 @@
     "eyeSpacing": 0.4314,
     "noseLength": 0.2686,
     "browTilt": -0.118
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "emma-watson",
@@ -291,7 +292,8 @@
     "eyeSpacing": 0.4271,
     "noseLength": 0.2783,
     "browTilt": 0.1088
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "margot-robbie",
@@ -437,7 +439,8 @@
     "eyeSpacing": 0.451,
     "noseLength": 0.2541,
     "browTilt": -0.0111
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "rihanna",
@@ -583,7 +586,8 @@
     "eyeSpacing": 0.4385,
     "noseLength": 0.283,
     "browTilt": 0.025
-   }
+   },
+   "kind": "musician"
   },
   {
    "id": "michelle-yeoh",
@@ -729,7 +733,8 @@
     "eyeSpacing": 0.4701,
     "noseLength": 0.2682,
     "browTilt": 0.0254
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "anya-taylor-joy",
@@ -875,7 +880,8 @@
     "eyeSpacing": 0.4389,
     "noseLength": 0.2299,
     "browTilt": -0.0652
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "timothee-chalamet",
@@ -1021,7 +1027,8 @@
     "eyeSpacing": 0.3845,
     "noseLength": 0.2807,
     "browTilt": 0.0468
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "chris-hemsworth",
@@ -1167,7 +1174,8 @@
     "eyeSpacing": 0.4216,
     "noseLength": 0.3089,
     "browTilt": 0.1306
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "idris-elba",
@@ -1313,7 +1321,8 @@
     "eyeSpacing": 0.462,
     "noseLength": 0.273,
     "browTilt": -0.024
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "keanu-reeves",
@@ -1459,7 +1468,8 @@
     "eyeSpacing": 0.4496,
     "noseLength": 0.3122,
     "browTilt": 0.0041
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "dev-patel",
@@ -1605,7 +1615,8 @@
     "eyeSpacing": 0.427,
     "noseLength": 0.2664,
     "browTilt": 0.15
-   }
+   },
+   "kind": "actor"
   },
   {
    "id": "henry-cavill",
@@ -1751,7 +1762,8 @@
     "eyeSpacing": 0.4197,
     "noseLength": 0.3217,
     "browTilt": 0.0044
-   }
+   },
+   "kind": "actor"
   }
  ]
 }

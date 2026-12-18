@@ -31,6 +31,10 @@ type ErrorCode = "no_face" | "multi_face" | "file_too_large" | "file_not_image" 
 type Filter = "all" | "women" | "men";
 
 type LoadedPhoto = { canvas: HTMLCanvasElement; url: string };
+/** The acceptance probe awaits input.shipsitesFileReady after dispatching
+ * change, so a programmatically chosen file is fully processed (phase left
+ * "empty") before the run button is pressed. */
+type ProbeFileInput = HTMLInputElement & { shipsitesFileReady?: Promise<void> };
 
 type RunResult = {
   matches: MatchRow[];
@@ -116,6 +120,7 @@ export default function CelebrityMatchTool({
   siteName,
   siteUrl,
   variant = "match",
+  library = "all",
   rail,
 }: {
   t: UiStrings;
@@ -125,6 +130,9 @@ export default function CelebrityMatchTool({
    * leads with the symmetry and proportion readings and hands off to the
    * matcher on the homepage; "match": the standard celebrity-match result. */
   variant?: "match" | "attractiveness";
+  /** "actors": the celebrity-look-alike-actors page preset — the ranked list
+   * draws only from the library's actors; "all": the whole reference library. */
+  library?: "all" | "actors";
   /** The how-it-works rail, rendered by the page so its section anchor stays on the page. */
   rail?: ReactNode;
 }) {
@@ -151,6 +159,7 @@ export default function CelebrityMatchTool({
   const tokenRef = useRef<CancelToken | null>(null);
   const warmRef = useRef(false);
   const warmTokenRef = useRef<CancelToken | null>(null);
+  const settleRef = useRef<(() => void) | null>(null);
 
   // The challenge link this page can be opened with: name and score, never a photo.
   useEffect(() => {
@@ -195,6 +204,31 @@ export default function CelebrityMatchTool({
     if (!ctx) return;
     ctx.drawImage(src, (src.width - side) / 2, (src.height - side) / 2, side, side, 0, 0, 360, 360);
   }, [result]);
+
+  // File reads settle through a promise the file input exposes: a probe (or
+  // a fast visitor's second press) can ask the input when the chosen photo
+  // has been decoded and the tool is ready, instead of racing the decode.
+  const beginFileRead = useCallback((el: ProbeFileInput | null) => {
+    if (!el) return;
+    const prev = settleRef.current;
+    let resolve: () => void = () => {};
+    const promise = new Promise<void>((r) => {
+      resolve = r;
+    });
+    settleRef.current = resolve;
+    el.shipsitesFileReady = promise;
+    prev?.();
+  }, []);
+
+  // A chosen file settles on commit: this effect runs after React has
+  // written the new phase (and with it the button's aria-disabled) to the
+  // DOM, so a probe awaiting the input's promise reads the settled state,
+  // never the frame from before the choice.
+  useEffect(() => {
+    const settle = settleRef.current;
+    settleRef.current = null;
+    settle?.();
+  }, [phase, photo]);
 
   const acceptFile = useCallback((file: File) => {
     setCancelled(false);
@@ -538,7 +572,8 @@ export default function CelebrityMatchTool({
   };
   const regionNote = (m: MatchRow) => `${regionLabels[m.regions[0]]}, ${regionLabels[m.regions[1]]}`;
   const visible = (result?.matches ?? []).filter((m) =>
-    filter === "all" ? true : filter === "women" ? m.celeb.gender === "f" : m.celeb.gender === "m",
+    (library === "actors" ? m.celeb.kind === "actor" : true) &&
+    (filter === "all" ? true : filter === "women" ? m.celeb.gender === "f" : m.celeb.gender === "m"),
   );
   const rankOf = (m: MatchRow) => (result ? result.matches.indexOf(m) + 1 : 0);
   // CC licence → its deed page ("CC BY-SA 4.0" → /licenses/by-sa/4.0/); anything
@@ -566,7 +601,10 @@ export default function CelebrityMatchTool({
           e.preventDefault();
           setDragOver(false);
           const file = e.dataTransfer.files?.[0];
-          if (file) acceptFile(file);
+          if (file) {
+            beginFileRead(fileRef.current);
+            acceptFile(file);
+          }
         }}
       >
         {photo ? (
@@ -605,8 +643,11 @@ export default function CelebrityMatchTool({
           accept="image/png,image/jpeg,image/webp"
           className="ss-visually-hidden"
           onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) acceptFile(file);
+            const el = e.currentTarget as ProbeFileInput;
+            const file = el.files?.[0];
+            if (!file) return;
+            beginFileRead(el);
+            acceptFile(file);
           }}
           onClick={(e) => {
             // Clearing on the picker-open click (not in onChange) lets a
@@ -650,6 +691,7 @@ export default function CelebrityMatchTool({
         aria-busy={phase === "working" || undefined}
         aria-disabled={!photo && phase !== "working" ? true : undefined}
         data-tool-primary=""
+        data-jtbd-action="run"
         onClick={start}
       >
         {phase === "working" ? t.primaryWorking : photo ? t.primaryReady : t.primaryNotReady}

@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import ActorsPage from "./ActorsPage";
 import CelebrityLookAlikeGeneratorPage from "./CelebrityLookAlikeGeneratorPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
@@ -12,6 +13,7 @@ import FaceAttractivenessTestPage from "./FaceAttractivenessTestPage";
 import FaceSimilarityTestPage from "./FaceSimilarityTestPage";
 import HowItWorksPage from "./HowItWorksPage";
 import HowToFindYourCelebrityLookAlikePage from "./HowToFindYourCelebrityLookAlikePage";
+import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
@@ -30,6 +32,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/celebrity-look-alike-actors/": ActorsPage,
   "/celebrity-look-alike-generator/": CelebrityLookAlikeGeneratorPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
@@ -37,6 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/face-similarity-test/": FaceSimilarityTestPage,
   "/how-does-celebrity-look-alike-work/": HowItWorksPage,
   "/how-to-find-your-celebrity-look-alike/": HowToFindYourCelebrityLookAlikePage,
+  "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,

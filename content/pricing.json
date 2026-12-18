@@ -33,6 +33,7 @@
       "table": {
         "caption": "Free match vs Full Report",
         "columns": [
+          "What you get",
           "Free face match",
           "Full Report"
         ],
@@ -40,7 +41,8 @@
           {
             "cells": [
               "Price",
-              "$0"
+              "$0",
+              "$9.99 once"
             ],
             "status": "working",
             "recordKey": "pricing-price",
@@ -50,7 +52,8 @@
           {
             "cells": [
               "Ranked matches in your result",
-              "Top matches"
+              "5",
+              "12"
             ],
             "status": "working",
             "recordKey": "pricing-matches",
@@ -60,7 +63,8 @@
           {
             "cells": [
               "Reports per purchase",
-              "Not applicable"
+              "Not applicable",
+              "1"
             ],
             "status": "working",
             "recordKey": "pricing-reports",
@@ -70,6 +74,7 @@
           {
             "cells": [
               "Shareable result card",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -80,10 +85,33 @@
           {
             "cells": [
               "Account needed",
+              "No",
               "No"
             ],
             "status": "working",
             "recordKey": "pricing-account",
+            "observedAt": "2026-12-17",
+            "sourceUrl": "https://lookalikeface.com/pricing/"
+          },
+          {
+            "cells": [
+              "Downloadable PDF",
+              "No",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "pricing-pdf",
+            "observedAt": "2026-12-17",
+            "sourceUrl": "https://lookalikeface.com/pricing/"
+          },
+          {
+            "cells": [
+              "How long you keep it",
+              "Downloads are yours; the match lives in your tab",
+              "Yours to keep"
+            ],
+            "status": "working",
+            "recordKey": "pricing-retention",
             "observedAt": "2026-12-17",
             "sourceUrl": "https://lookalikeface.com/pricing/"
           }
