@@ -1129,9 +1129,9 @@
       "Detect the face in one selfie and compute a face descriptor entirely in the visitor's browser, match it against a bundled celebrity reference library, and return ranked matches with similarity scores plus a shareable result card."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1337,19 +1337,16 @@
   "brandLogo": "/brand/logo.svg",
   "footerNote": "Celebrity Look Alike is an independent entertainment site with no affiliation or endorsement by any person named in a result. Matches are estimates for fun, not a scientific assessment.",
   "contactEmail": "hello@lookalikeface.com",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-F0955VWX07",
     "clarity": "zu8huovvpw",
+    "cloudflare": "4b1a278d7e9248b3bd5d8ab4973be68e",
     "gtm": "GTM-P8BKFQ5N",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "lookalikeface.com"
     }
   },
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  }
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }

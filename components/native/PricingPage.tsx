@@ -1,10 +1,12 @@
 // /pricing/ — free-first pricing. The free match is the product you can use
 // today; the Full Report stays on the page as coming soon with nothing to
-// buy (this launch has no sign-in and no checkout, and the build check
-// refuses a checkout control). One-time price, no billing toggle, no struck
-// price. The compare table carries the contract's numbers beside the tool's
-// own facts, checked once, dated beside the table.
+// buy today (this launch binds no payment keys, so its checkout link renders
+// its disabled coming-soon state — the price and terms never change with it).
+// One-time price, no billing toggle, no struck price. The compare table
+// carries the contract's numbers beside the tool's own facts, checked once,
+// dated beside the table.
 import { Faq, Plans, PlanCard, Section, inline } from "@/components/Layout";
+import { ReportSoonAction } from "@/components/site/ReportSoonAction";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import raw from "@/content/pricing.json";
@@ -90,9 +92,9 @@ export default function PricingPage() {
                       "Downloadable PDF",
                       "Actor and K-pop filter views",
                     ]}
+                    action={<ReportSoonAction soonLabel="Coming soon — not on sale yet" />}
                   >
                     <p>{report.body}</p>
-                    <p className="ss-plan-soon" data-shipsite-wait-offer="waitlist">Coming soon — not on sale yet. The free match is today’s way in.</p>
                   </PlanCard>
                 </Plans>
               </Section>
@@ -102,7 +104,7 @@ export default function PricingPage() {
             return (
               <Section key={section.id} id={section.id} title={section.title}>
                 {paragraphs(section.body)}
-                <div className="ss-scroll">
+                <div className="ss-scroll" tabIndex={0}>
                   <table className="ss-table">
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>

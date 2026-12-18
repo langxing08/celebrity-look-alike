@@ -594,11 +594,17 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 
 /* Header: quiet bar on the page ground; the nav links sit close together
    at the right (the kit lays the row out), the current page in gold. */
+.ss-header-nav {
+  /* keep the links grouped (24-48px apart) beside the logo instead of
+     spreading across the bar at wide viewports */
+  gap: 32px;
+}
 .ss-header-nav a {
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
   padding: 10px 10px;
   border-radius: 8px;
   transition: color 0.15s var(--ease);
