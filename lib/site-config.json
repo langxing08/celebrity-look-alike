@@ -267,6 +267,17 @@
       "navLabel": "Find Your Look Alike",
       "lastModified": "2026-12-17",
       "canonical": "/how-to-find-your-celebrity-look-alike/"
+    },
+    {
+      "path": "/celebrity-look-alike-database/",
+      "contentKey": "celebrity-look-alike-database",
+      "role": "guide",
+      "title": "Celebrity Look Alike Database: What Tools Really Match",
+      "description": "What celebrity face database does each look alike tool use, and can its size and sources be checked? A four-point checklist, plus how our own on-device matching works.",
+      "index": true,
+      "navLabel": "Databases, Compared",
+      "lastModified": "2026-12-18",
+      "canonical": "/celebrity-look-alike-database/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "How It Works",
       "href": "/how-does-celebrity-look-alike-work/"
+    },
+    {
+      "label": "Databases, Compared",
+      "href": "/celebrity-look-alike-database/"
     }
   ],
   "navGroups": [
@@ -314,6 +329,10 @@
         {
           "label": "Find Your Look Alike",
           "href": "/how-to-find-your-celebrity-look-alike/"
+        },
+        {
+          "label": "Databases, Compared",
+          "href": "/celebrity-look-alike-database/"
         }
       ]
     }
