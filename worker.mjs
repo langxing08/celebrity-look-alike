@@ -20,6 +20,18 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleContact, handleEvents } from "./backend/forms.mjs";
+import {
+  handlePayStatus,
+  handlePayCheckout,
+  handlePayReturn,
+  handlePayWebhook,
+} from "./backend/commerce.mjs";
+import {
+  handleGoogleStart,
+  handleGoogleCallback,
+  handleAuthMe,
+  handleAuthLogout,
+} from "./backend/auth.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -231,32 +243,70 @@ export default {
       }
       return dressResponse(apiResponse, request, env, preview);
     }
-    // GET /api/pay/status — the checkout status contract: every caller gets
-    // one JSON answer naming whether this Worker can take payment and in
-    // which mode. This launch serves no checkout at all (publicSalesAllowed
-    // is false in lib/site-config.json and the build check refuses a buy
-    // control), so ready stays false; keysBound and mode still report the
-    // real key state, so opening sales later is a code change on top of an
-    // honest status, never a false "ready". Key presence is read, never the
-    // value itself.
-    if (url.pathname === "/api/pay/status" && request.method === "GET") {
-      const liveKey = Boolean(env.PAYMENT_PRIVATE_KEY);
-      const testKey = Boolean(env.PAYMENT_TEST_PRIVATE_KEY);
-      const statusBody = {
-        keysBound: liveKey || testKey,
-        mode: liveKey ? "live" : testKey ? "test" : "setup",
-        ready: false,
-        project: env.SHIPSITE_PROJECT_ID ?? null,
-        products: {},
-      };
+    // GET /api/auth/config — the sign-in readiness contract the header's
+    // account area reads. This launch binds no Google client, so
+    // sign_in_ready stays false and the control renders its disabled
+    // "Sign-in coming soon" state; it links into /api/auth only once a real
+    // client id and secret are bound. Key presence is read, never the value.
+    if (url.pathname === "/api/auth/config" && request.method === "GET") {
       return dressResponse(
-        new Response(JSON.stringify(statusBody), {
+        new Response(JSON.stringify({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) }), {
           headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
         }),
         request,
         env,
         preview,
       );
+    }
+    // The sign-in routes. /api/auth/google/start sends the visitor to
+    // Google's consent screen (a 409 json when no client id/secret is
+    // bound, so the account area can show its honest not-configured state);
+    // the callback validates the state, stores the session row and sets the
+    // HttpOnly session cookie; /api/auth/me reads it back; logout clears it.
+    if (url.pathname === "/api/auth/google/start") {
+      return dressResponse(await handleGoogleStart(request, env), request, env, preview);
+    }
+    if (url.pathname === "/api/auth/google/callback") {
+      return dressResponse(await handleGoogleCallback(request, env), request, env, preview);
+    }
+    if (url.pathname === "/api/auth/me" && request.method === "GET") {
+      return dressResponse(await handleAuthMe(request, env), request, env, preview);
+    }
+    if (url.pathname === "/api/auth/logout" && request.method === "POST") {
+      return dressResponse(await handleAuthLogout(request, env), request, env, preview);
+    }
+    // POST /api/auth/logout — ends the session. With no session ever issued
+    // there is nothing to clear; answer the JSON ok the header's sign-out
+    // fetch expects.
+    if (url.pathname === "/api/auth/logout" && request.method === "POST") {
+      return dressResponse(
+        new Response(JSON.stringify({ ok: true }), {
+          headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        }),
+        request,
+        env,
+        preview,
+      );
+    }
+    // The commerce routes. /api/pay/checkout persists the opaque order in D1
+    // (bound to the buyer session, project, store, tier, amount and currency)
+    // and redirects to Waffo's hosted checkout — signed-out buyers are sent
+    // to sign-in first; /api/pay/return verifies the settled order
+    // server-side and grants once; /api/pay/webhook is the signed, deduped
+    // callback through the same idempotent grant; /api/pay/status reports
+    // the key, project and product binding. Every target is a literal
+    // same-site path or the provider's own hosted URL, never request data.
+    if (url.pathname === "/api/pay/checkout") {
+      return dressResponse(await handlePayCheckout(request, env), request, env, preview);
+    }
+    if (url.pathname === "/api/pay/status" && request.method === "GET") {
+      return dressResponse(await handlePayStatus(request, env), request, env, preview);
+    }
+    if (url.pathname === "/api/pay/return") {
+      return dressResponse(await handlePayReturn(request, env), request, env, preview);
+    }
+    if (url.pathname === "/api/pay/webhook" && request.method === "POST") {
+      return dressResponse(await handlePayWebhook(request, env), request, env, preview);
     }
     let response = await env.ASSETS.fetch(request);
     response = await retainedStyle(request, response, env, ctx);
