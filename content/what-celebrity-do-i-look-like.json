@@ -16,7 +16,7 @@
       ]
     },
     {
-      "id": "photo-tips",
+      "id": "better-match",
       "title": "How to take a better selfie",
       "body": "The matcher can only score the face your photo shows, so a better photo literally produces a fairer answer. Four habits cover almost everything:",
       "items": [
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "what-your-result-looks-like",
+      "id": "your-result",
       "title": "Understanding your top match",
       "body": "Your result comes back in two parts: the ranked list of celebrity matches, and a result card built for the top one. The list is the full answer; the card is the headline.",
       "items": [

@@ -81,7 +81,7 @@ function MatchPipelineFigure() {
 
 function PhotoPrivacyTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -110,7 +110,7 @@ function PhotoPrivacyTable() {
 
 function MatchMeaningTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
