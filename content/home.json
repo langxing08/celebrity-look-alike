@@ -43,7 +43,7 @@
       "body": "This celebrity look alike generator turns the question into numbers: it reads the layout of your face (eye spacing, nose length, jaw line), compares that layout with every portrait in its bundled celebrity library, and answers with ranked names, each carrying a similarity percentage.\n\nLook-alike matching is a long-standing idea — [Wikipedia's look-alike entry](https://en.wikipedia.org/wiki/Look-alike) traces celebrity doubles back well over a century — but here the guesswork is replaced by measured geometry, computed entirely on your own device.\n\nRun the match at the top of this page and you have a straight answer in seconds."
     },
     {
-      "id": "share-your-result",
+      "id": "more-ways",
       "title": "Share your result",
       "body": "A match is only fun once people see it. Every run produces a shareable result card: your top matches with their scores, laid out to post straight to social. Share your result with the group chat and let the arguments start. The card is built from your own photo on your own device, so nothing you didn't choose to post goes anywhere."
     },
@@ -54,7 +54,7 @@
       "body": "The photo is deleted after recognition in the only sense that matters: it was never sent.\n\nOlder tools in this category work differently. [StarByFace](https://starbyface.com), for example, uploads your photo to its servers, deletes it after recognition, and states it keeps no photos (as of 13 Dec 2026).\n\nIf you would rather not upload at all, [our privacy page](/privacy/) explains exactly what this site does and does not collect."
     },
     {
-      "id": "getting-a-good-photo",
+      "id": "photo-tips",
       "title": "Getting a good photo",
       "body": "Most disappointing results are photo problems, not match problems.",
       "items": [
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "id": "what-the-score-means",
+      "id": "reading-score",
       "title": "What the similarity percentage means",
       "body": "The score compares face geometry, not style. It reads the distances and angles between facial landmarks, so it measures structure: how close your bone layout sits to a celebrity twin's.",
       "items": [
@@ -102,7 +102,7 @@
       "body": "The things people ask before and after their first match."
     },
     {
-      "id": "start",
+      "id": "closing",
       "title": "Ready when you are",
       "body": "Scroll back up, drop in a selfie, and have your matches in seconds."
     }
