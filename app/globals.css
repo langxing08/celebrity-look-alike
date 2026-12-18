@@ -386,6 +386,17 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 .ss-chip:active { transform: translateY(1px); }
 
 .ss-matches { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+/* The ranked list beside its result-state offer card (signed-out visitors):
+   one column whenever no card renders (signed-in, loading, other pages). */
+.ss-result-duo { display: flex; flex-direction: column; gap: var(--space-s, 12px); }
+@media (min-width: 901px) {
+  .ss-result-duo:has(> [data-shipsite-paywall]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+    align-items: start;
+    gap: var(--space-m, 16px);
+  }
+}
 .ss-match {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto;

@@ -19,6 +19,7 @@ import {
 import { drawResultCard } from "@/lib/celebrity/result-card";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import { ResultOfferCard } from "@/components/site/ResultOfferCard";
 
 type FaceApi = Parameters<typeof analyzePhoto>[0];
 type CancelToken = ReturnType<typeof createCancelToken>;
@@ -856,7 +857,11 @@ export default function CelebrityMatchTool({
             ))}
           </div>
 
-          <ol className="ss-matches">
+          {/* The ranked list beside its result-state offer card: the card is
+              conversion wiring only (signed-out visitors) and renders
+              nothing on the free, signed-in path. */}
+          <div className="ss-result-duo">
+            <ol className="ss-matches">
             {visible.map((m) => (
               <li
                 key={m.celeb.id}
@@ -893,7 +898,9 @@ export default function CelebrityMatchTool({
                 </a>
               </li>
             ))}
-          </ol>
+            </ol>
+            <ResultOfferCard runKey={result?.photo.url ?? ""} />
+          </div>
         </>
       ) : null}
     </>
