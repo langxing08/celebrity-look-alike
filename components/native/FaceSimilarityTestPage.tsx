@@ -74,7 +74,7 @@ function TestFlowFigure() {
 
 function EngineStepsTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -111,7 +111,7 @@ function EngineStepsTable() {
 
 function PhotoPrivacyTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -140,7 +140,7 @@ function PhotoPrivacyTable() {
 
 function ResultReadsTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -169,7 +169,7 @@ function ResultReadsTable() {
 
 function FaqGlanceTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
