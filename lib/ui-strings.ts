@@ -64,7 +64,10 @@ const primary = {
     "Remove sunglasses, masks and heavy filters.",
     "Keep one person in the photo.",
     "Use a sharp photo, not blurry or dim.",
+    "Prefer a photo straight from your camera — screenshots and chat-app saves are missed most often.",
   ],
+  errorNoFaceRetryLine:
+    "If the photo clearly shows one face, run it again — the scan re-checks the photo at full size, and a face the first pass missed is usually found then. A copy saved from another app can lose the detail detection needs; the original camera file works best.",
   errorMultiFace: "That photo has more than one face",
   errorMultiFaceFix: "Crop to one person and try again — the tool never guesses between faces.",
   errorGeneric: "The match could not finish",
