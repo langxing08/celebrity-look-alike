@@ -64,7 +64,7 @@
     },
     {
       "question": "Does my photo get uploaded anywhere?",
-      "answer": "No. Detection, measurement and comparison all happen in your browser using browser face recognition, and nothing is sent to a server. Close the tab and the match is gone. That is also why the page works without an account: there is no sign-up and nothing to store."
+      "answer": "No. Detection, measurement and comparison all happen in your browser using browser face recognition — the detector and 68-point landmark model come from the open-source [face-api](https://github.com/vladmandic/face-api) library — and nothing is sent to a server. Close the tab and the match is gone. That is also why the page works without an account: there is no sign-up and nothing to store."
     },
     {
       "question": "Why do I get different actors than on another site?",
