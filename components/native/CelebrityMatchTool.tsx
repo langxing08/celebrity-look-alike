@@ -47,6 +47,8 @@ type RunResult = {
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const PREVIEW_MAX = 720;
+/** Second-chance detection canvas: the photo's own resolution, capped. */
+const RECHECK_MAX = 1280;
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
@@ -94,6 +96,7 @@ const ERROR_FIXES: Record<ErrorCode, (t: UiStrings) => ReactNode> = {
           <li key={tip}>{tip}</li>
         ))}
       </ul>
+      <p>{t.errorNoFaceRetryLine}</p>
     </>
   ),
   multi_face: (t) => t.errorMultiFaceFix,
@@ -103,10 +106,10 @@ const ERROR_FIXES: Record<ErrorCode, (t: UiStrings) => ReactNode> = {
 };
 
 /** One canvas holding the visitor's photo, downscaled for analysis. */
-function photoCanvas(source: HTMLImageElement | HTMLCanvasElement): HTMLCanvasElement {
+function photoCanvas(source: HTMLImageElement | HTMLCanvasElement, maxSide: number = PREVIEW_MAX): HTMLCanvasElement {
   const sw = source instanceof HTMLImageElement ? source.naturalWidth : source.width;
   const sh = source instanceof HTMLImageElement ? source.naturalHeight : source.height;
-  const scale = Math.min(1, PREVIEW_MAX / Math.max(sw, sh));
+  const scale = Math.min(1, maxSide / Math.max(sw, sh));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(sw * scale));
   canvas.height = Math.max(1, Math.round(sh * scale));
@@ -160,6 +163,9 @@ export default function CelebrityMatchTool({
   const warmRef = useRef(false);
   const warmTokenRef = useRef<CancelToken | null>(null);
   const settleRef = useRef<(() => void) | null>(null);
+  // The undecoded-downscale original: a no-face miss is retried once at the
+  // photo's own resolution (see finish), so the source image is kept here.
+  const sourceRef = useRef<HTMLImageElement | null>(null);
 
   // The challenge link this page can be opened with: name and score, never a photo.
   useEffect(() => {
@@ -247,6 +253,7 @@ export default function CelebrityMatchTool({
     const url = URL.createObjectURL(file);
     const image = new Image();
     image.onload = () => {
+      sourceRef.current = image;
       const canvas = photoCanvas(image);
       URL.revokeObjectURL(url);
       pointsRef.current = null;
@@ -298,8 +305,33 @@ export default function CelebrityMatchTool({
           return;
         }
         setProgress({ fraction: 0.5, stage: "face" });
-        const outcome: DetectOutcome = await analyzePhoto(faceapi, shot.canvas, token);
+        let outcome: DetectOutcome = await analyzePhoto(faceapi, shot.canvas, token);
         if (token.cancelled) return;
+        let working = shot;
+        if (outcome.kind === "no_face") {
+          // False-rejection guard (chg_ux_bc4b75a7d3e78987): the preview
+          // canvas is downscaled, which can shrink a face below detection
+          // size, and the detector can miss on a first pass. Before showing
+          // "No face found", re-run detection once on a canvas at the
+          // photo's own resolution — a face the first pass missed is
+          // usually found there.
+          const source = sourceRef.current;
+          if (
+            source &&
+            source.naturalWidth >= MIN_RUN_SIDE &&
+            source.naturalHeight >= MIN_RUN_SIDE
+          ) {
+            setProgress({ fraction: 0.52, stage: "face" });
+            const full = photoCanvas(source, RECHECK_MAX);
+            const retry = await analyzePhoto(faceapi, full, token);
+            if (token.cancelled) return;
+            if (retry.kind === "ok") {
+              outcome = retry;
+              working = { canvas: full, url: "" };
+              setPhoto(working);
+            }
+          }
+        }
         if (outcome.kind !== "ok") {
           setErrorCode(outcome.kind);
           setPhase("error");
@@ -308,7 +340,7 @@ export default function CelebrityMatchTool({
         pointsRef.current = outcome.points ?? null;
         setReadouts({ face: true });
         setProgress({ fraction: 0.55, stage: "features" });
-        const reading = computeReading(shot.canvas, outcome.points ?? [], outcome.geom);
+        const reading = computeReading(working.canvas, outcome.points ?? [], outcome.geom);
         if (token.cancelled) return;
         setReadouts({ face: true, embed: true });
         setProgress({ fraction: 0.7, stage: "rank" });
@@ -319,7 +351,7 @@ export default function CelebrityMatchTool({
         setResult({
           matches,
           reading,
-          photo: shot,
+          photo: working,
           geom: outcome.geom,
           symmetry: symmetryFromLandmarks(outcome.points ?? []),
         });
@@ -357,6 +389,7 @@ export default function CelebrityMatchTool({
       const url = URL.createObjectURL(file);
       const image = new Image();
       image.onload = () => {
+        sourceRef.current = image;
         const canvas = photoCanvas(image);
         URL.revokeObjectURL(url);
         const shot = { canvas, url: "" };
