@@ -2,6 +2,7 @@
   "title": "How to Find Your Celebrity Look Alike — Step-by-Step Guide",
   "description": "A step-by-step guide to finding your celebrity look alike: take a good selfie, run the in-browser face match, and read your similarity scores honestly.",
   "h1": "How to Find Your Celebrity Look Alike",
+  "updated": "19 December 2026",
   "heroText": "Finding your celebrity look alike takes about a minute: one good selfie, one run through the [celebrity look alike generator](/celebrity-look-alike-generator/), and you get a ranked list of named matches with similarity percentages. This guide walks through each step — starting with the photo, which matters more than anything else you do.",
   "ctas": [
     {
@@ -99,6 +100,63 @@
           "body": "Everything in this guide comes together on the [celebrity look alike generator](/celebrity-look-alike-generator/): upload your best selfie, get your ranked matches, share the result card."
         }
       ]
+    },
+    {
+      "id": "full-example",
+      "title": "See a full example: sample selfie to ranked results",
+      "body": "Here is what one visit looks like, end to end. You open the [celebrity look alike generator](/celebrity-look-alike-generator/) and drop a selfie into the page, and the match runs right there: your face is detected, its features measured on your device, and those measurements compared against the celebrity library the page carries — no upload, no account, nothing to install. A few seconds later the same page shows a ranked list of named celebrities with similarity scores, closest at the top. An example run reads like this (illustrative scores — your own photo decides yours):",
+      "items": [
+        {
+          "title": "1. Zendaya — 84%",
+          "body": "The top match: the closest face in the library by the measured geometry, and the model's best guess."
+        },
+        {
+          "title": "2. Emma Watson — 71%",
+          "body": "A strong runner-up: several proportions lean the same way, so the near-misses stay worth reading."
+        },
+        {
+          "title": "3. Michelle Yeoh — 63%",
+          "body": "Where the field falls away: the honest edge of the comparison, and a reminder the ranking is the answer, not just first place."
+        }
+      ]
+    },
+    {
+      "id": "photos-beyond-selfies",
+      "title": "Photos that work beyond selfies: old photos, ID photos, cropping yourself from group shots",
+      "body": "The match measures faces, not file types, so any photo with one clear, reasonably frontal face can run — including ones you did not take today. Three common sources, and how each behaves:",
+      "items": [
+        {
+          "title": "Old photos",
+          "body": "A well-lit frontal photo from a few years back runs fine — the match reads the face in the photo, and faces change slowly. Expect the result to reflect the you of that photo, not today's."
+        },
+        {
+          "title": "ID photos",
+          "body": "Passport and licence photos are frontal and evenly lit, which helps — but they are often small, so the face model has fewer pixels to measure. Crop close to the face before running one."
+        },
+        {
+          "title": "Group shots",
+          "body": "Crop yourself out of the frame first, down to a solo shot. The match locks onto one face; a crowded frame makes it guess which one is yours, and a clean crop removes the guesswork."
+        }
+      ]
+    },
+    {
+      "id": "three-fixes",
+      "title": "Three fixes when there is no ideal result",
+      "body": "Sometimes the ranked list comes back and nothing on it feels like you. That usually says more about the photo — or the read — than about your face. Three fixes, in the order to try them:",
+      "items": [
+        {
+          "title": "Retake the reference photo",
+          "body": "Most weak results trace to a soft, tilted or badly lit shot. Retake it facing the camera, evenly lit, one face in frame, and run it again — the geometry the match reads is only as clean as the photo."
+        },
+        {
+          "title": "Run two or three photos",
+          "body": "Each photo gives the model a slightly different reading of the same face. Run a few and look for the names that repeat across runs; a celebrity who shows up twice is a steadier answer than a one-photo #1."
+        },
+        {
+          "title": "Read the whole ranking, not just first place",
+          "body": "The top match is a best guess among the faces in the library, not a verdict. The ranked list — leader, near-misses, where the scores fall away — is the answer; treat it as a fun comparison, not an identity claim."
+        }
+      ]
     }
   ],
   "faq": [
@@ -113,6 +171,14 @@
     {
       "question": "Does the match work offline once the page has loaded?",
       "answer": "Yes. Detection, measurement and comparison all run on your device with the celebrity library bundled into the page, so the match itself needs no further connection."
+    },
+    {
+      "question": "Do I need to install an app?",
+      "answer": "No. The match runs in the page itself: your selfie's features are measured on your device and compared against the celebrity library the page already carries, so there is no app to download and no account to create."
+    },
+    {
+      "question": "Can I use photos from a few years ago?",
+      "answer": "Yes. The match reads the face in whatever photo you give it, and a well-lit frontal photo from a few years back runs fine. Just remember the result reflects the face in that photo — today's photo gives today's answer."
     }
   ]
 }
