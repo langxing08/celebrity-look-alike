@@ -19,6 +19,7 @@ import {
 import { drawResultCard } from "@/lib/celebrity/result-card";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import { ResultOfferCard } from "@/components/site/ResultOfferCard";
 
 type FaceApi = Parameters<typeof analyzePhoto>[0];
 type CancelToken = ReturnType<typeof createCancelToken>;
@@ -47,6 +48,8 @@ type RunResult = {
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const PREVIEW_MAX = 720;
+/** Second-chance detection canvas: the photo's own resolution, capped. */
+const RECHECK_MAX = 1280;
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
@@ -94,6 +97,7 @@ const ERROR_FIXES: Record<ErrorCode, (t: UiStrings) => ReactNode> = {
           <li key={tip}>{tip}</li>
         ))}
       </ul>
+      <p>{t.errorNoFaceRetryLine}</p>
     </>
   ),
   multi_face: (t) => t.errorMultiFaceFix,
@@ -103,10 +107,10 @@ const ERROR_FIXES: Record<ErrorCode, (t: UiStrings) => ReactNode> = {
 };
 
 /** One canvas holding the visitor's photo, downscaled for analysis. */
-function photoCanvas(source: HTMLImageElement | HTMLCanvasElement): HTMLCanvasElement {
+function photoCanvas(source: HTMLImageElement | HTMLCanvasElement, maxSide: number = PREVIEW_MAX): HTMLCanvasElement {
   const sw = source instanceof HTMLImageElement ? source.naturalWidth : source.width;
   const sh = source instanceof HTMLImageElement ? source.naturalHeight : source.height;
-  const scale = Math.min(1, PREVIEW_MAX / Math.max(sw, sh));
+  const scale = Math.min(1, maxSide / Math.max(sw, sh));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(sw * scale));
   canvas.height = Math.max(1, Math.round(sh * scale));
@@ -121,6 +125,7 @@ export default function CelebrityMatchTool({
   siteUrl,
   variant = "match",
   library = "all",
+  example,
   rail,
 }: {
   t: UiStrings;
@@ -133,6 +138,15 @@ export default function CelebrityMatchTool({
   /** "actors": the celebrity-look-alike-actors page preset — the ranked list
    * draws only from the library's actors; "all": the whole reference library. */
   library?: "all" | "actors";
+  /** The one-click example: a licensed stock portrait the tool runs through
+   * exactly the same engine path as an upload, its credit shown on the page
+   * beside the tool. */
+  example?: {
+    label: string;
+    image: string;
+    note: string;
+    credit: { name: string; photoUrl: string; licenseName: string; licenseUrl: string };
+  };
   /** The how-it-works rail, rendered by the page so its section anchor stays on the page. */
   rail?: ReactNode;
 }) {
@@ -149,6 +163,7 @@ export default function CelebrityMatchTool({
   const [shareMsg, setShareMsg] = useState("");
   const [challengeMsg, setChallengeMsg] = useState("");
   const [visitor, setVisitor] = useState<{ name: string; score: number } | null>(null);
+  const [fromExample, setFromExample] = useState(false);
 
   const fileRef = useRef<HTMLInputElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
@@ -160,6 +175,9 @@ export default function CelebrityMatchTool({
   const warmRef = useRef(false);
   const warmTokenRef = useRef<CancelToken | null>(null);
   const settleRef = useRef<(() => void) | null>(null);
+  // The undecoded-downscale original: a no-face miss is retried once at the
+  // photo's own resolution (see finish), so the source image is kept here.
+  const sourceRef = useRef<HTMLImageElement | null>(null);
 
   // The challenge link this page can be opened with: name and score, never a photo.
   useEffect(() => {
@@ -230,7 +248,21 @@ export default function CelebrityMatchTool({
     settle?.();
   }, [phase, photo]);
 
-  const acceptFile = useCallback((file: File) => {
+  const runExample = async () => {
+    if (!example) return;
+    try {
+      const res = await fetch(example.image);
+      if (!res.ok) throw new Error(`example fetch failed: ${res.status}`);
+      const blob = await res.blob();
+      acceptFile(new File([blob], "example-face.jpg", { type: blob.type || "image/jpeg" }), true);
+    } catch {
+      setErrorCode("runtime");
+      setPhase("error");
+    }
+  };
+
+  const acceptFile = useCallback((file: File, fromExample = false) => {
+    setFromExample(fromExample);
     setCancelled(false);
     setShareMsg("");
     if (!file.type.startsWith("image/")) {
@@ -247,6 +279,7 @@ export default function CelebrityMatchTool({
     const url = URL.createObjectURL(file);
     const image = new Image();
     image.onload = () => {
+      sourceRef.current = image;
       const canvas = photoCanvas(image);
       URL.revokeObjectURL(url);
       pointsRef.current = null;
@@ -298,8 +331,33 @@ export default function CelebrityMatchTool({
           return;
         }
         setProgress({ fraction: 0.5, stage: "face" });
-        const outcome: DetectOutcome = await analyzePhoto(faceapi, shot.canvas, token);
+        let outcome: DetectOutcome = await analyzePhoto(faceapi, shot.canvas, token);
         if (token.cancelled) return;
+        let working = shot;
+        if (outcome.kind === "no_face") {
+          // False-rejection guard (chg_ux_bc4b75a7d3e78987): the preview
+          // canvas is downscaled, which can shrink a face below detection
+          // size, and the detector can miss on a first pass. Before showing
+          // "No face found", re-run detection once on a canvas at the
+          // photo's own resolution — a face the first pass missed is
+          // usually found there.
+          const source = sourceRef.current;
+          if (
+            source &&
+            source.naturalWidth >= MIN_RUN_SIDE &&
+            source.naturalHeight >= MIN_RUN_SIDE
+          ) {
+            setProgress({ fraction: 0.52, stage: "face" });
+            const full = photoCanvas(source, RECHECK_MAX);
+            const retry = await analyzePhoto(faceapi, full, token);
+            if (token.cancelled) return;
+            if (retry.kind === "ok") {
+              outcome = retry;
+              working = { canvas: full, url: "" };
+              setPhoto(working);
+            }
+          }
+        }
         if (outcome.kind !== "ok") {
           setErrorCode(outcome.kind);
           setPhase("error");
@@ -308,7 +366,7 @@ export default function CelebrityMatchTool({
         pointsRef.current = outcome.points ?? null;
         setReadouts({ face: true });
         setProgress({ fraction: 0.55, stage: "features" });
-        const reading = computeReading(shot.canvas, outcome.points ?? [], outcome.geom);
+        const reading = computeReading(working.canvas, outcome.points ?? [], outcome.geom);
         if (token.cancelled) return;
         setReadouts({ face: true, embed: true });
         setProgress({ fraction: 0.7, stage: "rank" });
@@ -319,7 +377,7 @@ export default function CelebrityMatchTool({
         setResult({
           matches,
           reading,
-          photo: shot,
+          photo: working,
           geom: outcome.geom,
           symmetry: symmetryFromLandmarks(outcome.points ?? []),
         });
@@ -332,6 +390,24 @@ export default function CelebrityMatchTool({
     };
     void finish();
   }, []);
+
+  // The example is one-click: once the example photo has settled into the
+  // "ready" state (the same decode acceptFile gives a real upload), the same
+  // engine path (runMatch) starts on it without a second press, so the
+  // visitor sees the example result without running anything of their own.
+  // A real upload (fromExample false) clears the guard, so a later photo of
+  // the visitor's own never auto-runs.
+  const exampleRunRef = useRef<LoadedPhoto | null>(null);
+  useEffect(() => {
+    if (!fromExample) {
+      exampleRunRef.current = null;
+      return;
+    }
+    if (phase === "ready" && photo && exampleRunRef.current !== photo) {
+      exampleRunRef.current = photo;
+      runMatch(photo);
+    }
+  }, [fromExample, phase, photo, runMatch]);
 
   // A probe or a fast visitor can choose a file before React attaches (the
   // browser would silently drop it): the run button reads the live file
@@ -357,6 +433,7 @@ export default function CelebrityMatchTool({
       const url = URL.createObjectURL(file);
       const image = new Image();
       image.onload = () => {
+        sourceRef.current = image;
         const canvas = photoCanvas(image);
         URL.revokeObjectURL(url);
         const shot = { canvas, url: "" };
@@ -638,6 +715,18 @@ export default function CelebrityMatchTool({
         >
           {photo ? t.chooseChange : t.choose}
         </button>
+        {example ? (
+          <button
+            type="button"
+            className="ss-secondary ss-example"
+            onClick={(e) => {
+              e.stopPropagation();
+              void runExample();
+            }}
+          >
+            {example.label}
+          </button>
+        ) : null}
         <input
           ref={fileRef}
           id="selfie"
@@ -662,6 +751,15 @@ export default function CelebrityMatchTool({
           }}
         />
       </div>
+
+      {example ? (
+        <p className="ss-example-credit">
+          {"Example photo: "}
+          <a href={example.credit.photoUrl} target="_blank" rel="noreferrer noopener">{example.credit.name}</a>
+          {" · "}
+          <a href={example.credit.licenseUrl} target="_blank" rel="noreferrer noopener">{example.credit.licenseName}</a>
+        </p>
+      ) : null}
 
       {cancelled ? (
         <p className="ss-cancelled" role="status">{t.statusCancelled}</p>
@@ -704,6 +802,15 @@ export default function CelebrityMatchTool({
       {photo && phase !== "working" ? (
         <button type="button" className="ss-secondary ss-replace" onClick={reset}>{t.reset}</button>
       ) : null}
+      {example && photo && phase !== "working" ? (
+        <button
+          type="button"
+          className="ss-secondary ss-example"
+          onClick={() => void runExample()}
+        >
+          {example.label}
+        </button>
+      ) : null}
     </div>
   );
 
@@ -721,6 +828,9 @@ export default function CelebrityMatchTool({
         <h3 className="ss-result-title">{t.resultsTitle}</h3>
         <p className="ss-result-disclaimer">{t.disclaimer}</p>
       </div>
+      {fromExample && example ? (
+        <p className="ss-example-note" role="status">{example.note}</p>
+      ) : null}
 
       {variant === "attractiveness" ? (
         <div className="ss-reading" data-attractiveness="">
@@ -823,7 +933,11 @@ export default function CelebrityMatchTool({
             ))}
           </div>
 
-          <ol className="ss-matches">
+          {/* The ranked list beside its result-state offer card: the card is
+              conversion wiring only (signed-out visitors) and renders
+              nothing on the free, signed-in path. */}
+          <div className="ss-result-duo">
+            <ol className="ss-matches">
             {visible.map((m) => (
               <li
                 key={m.celeb.id}
@@ -860,7 +974,9 @@ export default function CelebrityMatchTool({
                 </a>
               </li>
             ))}
-          </ol>
+            </ol>
+            <ResultOfferCard runKey={result?.photo.url ?? ""} />
+          </div>
         </>
       ) : null}
     </>
