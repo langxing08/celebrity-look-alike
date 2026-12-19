@@ -3,7 +3,7 @@
 // site's D1 (shipsite_sessions) behind an HttpOnly cookie; the redirect target
 // is always a literal same-site relative path, never request data (P51).
 import { randomBytes, randomUUID } from "node:crypto";
-import { entitlementFor } from "./commerce.mjs";
+import { entitlementFor, recordSiteEvent } from "./commerce.mjs";
 
 const SESSION_COOKIE = "shipsite_session";
 const STATE_COOKIE = "shipsite_oauth_state";
@@ -17,6 +17,26 @@ function safeReturnTo(value) {
   const candidate = String(value ?? "");
   if (!candidate.startsWith("/") || candidate.startsWith("//") || candidate.startsWith("/\\")) return "/pricing/";
   return candidate;
+}
+
+// A sign-in failure must not dead-end the buyer on /pricing/. The first
+// failure sends them back into the checkout they were heading for — the
+// preserved returnTo plus a one-shot `sign_in=failed&reason=X` marker, so
+// /api/pay/checkout can tell which hop failed, log it, and still open the
+// hosted checkout. If the retry's own sign-in also fails, give up to
+// /pricing/ with the reason. Every failure is logged server-side (console +
+// recordSiteEvent) with its exact reason so an owner test can be diagnosed
+// from the logs alone.
+async function signInFailedRedirect(env, returnTo, reason, origin, clearState) {
+  const retried = returnTo.includes("sign_in=failed");
+  const target = retried
+    ? `/pricing/?sign_in=failed&reason=${reason}`
+    : `${returnTo}${returnTo.includes("?") ? "&" : "?"}sign_in=failed&reason=${reason}`;
+  console.error(`[auth] google sign-in failed: reason=${reason} failure=${retried ? "second" : "first"}`);
+  try {
+    await recordSiteEvent(env, "sign_in_failed", { reason, failure: retried ? "second" : "first" });
+  } catch { /* logging must never break the redirect */ }
+  return redirect(target, origin, [["Set-Cookie", clearState]]);
 }
 
 function encodeCookie(name, value, maxAgeSeconds) {
@@ -81,7 +101,7 @@ export async function handleGoogleCallback(request, env) {
   const returnTo = safeReturnTo(sep === -1 ? "" : cookieValue.slice(sep + 1));
   const clearState = encodeCookie(STATE_COOKIE, "", 0);
   if (!code || !state || state !== expectedState) {
-    return redirect("/pricing/?sign_in=failed&reason=state", origin, [["Set-Cookie", clearState]]);
+    return signInFailedRedirect(env, returnTo, "state", origin, clearState);
   }
   let accessToken = null;
   try {
@@ -111,7 +131,7 @@ export async function handleGoogleCallback(request, env) {
     }
   }
   if (!profile?.email || !profile?.sub) {
-    return redirect("/pricing/?sign_in=failed&reason=profile", origin, [["Set-Cookie", clearState]]);
+    return signInFailedRedirect(env, returnTo, "profile", origin, clearState);
   }
   const sid = randomUUID();
   const now = Date.now();

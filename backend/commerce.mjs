@@ -89,14 +89,48 @@ export async function handlePayCheckout(request, env) {
     ? `${PRICING_PATH}?checkout=unavailable&plan=${tier.tier}`
     : CHECKOUT_UNAVAILABLE_TARGET;
   if (!tier || !ctx.storeId || !(tier.productVar in env) || !env[tier.productVar] || !(ctx.merchantId && ctx.privateKey)) {
+    console.error(
+      `[pay] checkout unavailable at config: plan=${plan} hasTier=${Boolean(tier)} store=${Boolean(ctx.storeId)} productBound=${tier ? Boolean(env[tier.productVar]) : false} keysBound=${Boolean(ctx.merchantId && ctx.privateKey)}`,
+    );
+    try {
+      await recordSiteEvent(env, "checkout_unavailable", { stage: "config", plan: tier?.tier ?? "unknown" });
+    } catch { /* logging must never break the redirect */ }
     return redirect(unavailableTarget, origin);
   }
+  // Hop logging: this route is entered fresh (no marker), as the one-shot
+  // retry after a sign-in failure (?sign_in=failed&reason=X — the marker
+  // /api/auth/google/callback's failure redirect appended to the preserved
+  // returnTo), or from the pricing page's retry link. The distinct params
+  // keep each hop tellable from the logs and from the query alone.
+  const signInFailReason =
+    url.searchParams.get("sign_in") === "failed"
+      ? ((url.searchParams.get("reason") ?? "").match(/^[a-z_]{1,32}$/)?.[0] ?? "unknown")
+      : null;
   const session = await readSessionRow(env, request);
-  if (!session) {
+  try {
+    await recordSiteEvent(env, "checkout_entered", {
+      plan: tier.tier,
+      hadSession: Boolean(session),
+      signInFailReason,
+    }, session?.sid);
+  } catch { /* logging must never break checkout */ }
+  if (session) {
+    // Regression guard (owner request: sign-in state must be remembered): a
+    // valid shipsite_session cookie goes straight to the hosted checkout —
+    // no Google hop, no prompt=select_account second consent. The session
+    // cookie survives the whole OAuth detour (Path=/, SameSite=Lax, 30d),
+    // so the buyer only ever signs in once.
+    console.error(`[pay] checkout with existing session sid=${session.sid}: straight to hosted checkout`);
+  } else {
     // A signed-out buyer signs in first and comes straight back to this same
     // checkout: the return address is the literal /api/pay/checkout path with
-    // only the already-validated plan name carried through.
-    return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${plan}`)}`, origin);
+    // only the already-validated plan name (and, on a retry, the validated
+    // failure reason) carried through — never request data (P51).
+    const returnTo = signInFailReason
+      ? `/api/pay/checkout?plan=${plan}&sign_in=failed&reason=${signInFailReason}`
+      : `/api/pay/checkout?plan=${plan}`;
+    console.error(`[pay] no session: redirecting to Google sign-in, returnTo=${returnTo}`);
+    return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`, origin);
   }
   const orderId = randomUUID();
   const now = new Date().toISOString();
@@ -104,24 +138,44 @@ export async function handlePayCheckout(request, env) {
     `INSERT INTO shipsite_orders (id, project, store_id, mode, tier, period, amount_usd, currency, buyer_sid, buyer_email, status, created_at, updated_at)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'pending', ?11, ?11)`,
   ).bind(orderId, ctx.project, ctx.storeId, ctx.mode, tier.tier, tier.period, tier.amountUsd, tier.currency, session.sid, session.email, now).run();
-  let checkout;
-  try {
-    checkout = await createCheckoutSession(ctx, {
-      productId: env[tier.productVar],
-      currency: tier.currency,
-      successUrl: new URL(`/api/pay/return?order=${orderId}`, origin).toString(),
-      cancelUrl: new URL(CHECKOUT_CANCELLED_TARGET, origin).toString(),
-      buyerEmail: session.email,
-      lockBuyerEmail: false,
-      metadata: { shipsite_order_id: orderId, shipsite_project_id: String(ctx.project ?? "") },
-      orderMerchantExternalId: orderId,
-    });
-  } catch {
+  // Creation failure retries once before giving up (owner funnel fix): the
+  // first attempt often hits a momentary provider error, so the same order is
+  // tried a second time; only a second failure sends the buyer to /pricing/
+  // (with checkout=unavailable and the plan preserved), where the page's
+  // retry link re-enters this checkout. Every attempt is logged with its
+  // attempt number so the next owner test is diagnosable from the logs.
+  let checkoutUrl = null;
+  let sessionId = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    let checkout = null;
+    try {
+      checkout = await createCheckoutSession(ctx, {
+        productId: env[tier.productVar],
+        currency: tier.currency,
+        successUrl: new URL(`/api/pay/return?order=${orderId}`, origin).toString(),
+        cancelUrl: new URL(CHECKOUT_CANCELLED_TARGET, origin).toString(),
+        buyerEmail: session.email,
+        lockBuyerEmail: false,
+        metadata: { shipsite_order_id: orderId, shipsite_project_id: String(ctx.project ?? "") },
+        orderMerchantExternalId: orderId,
+      });
+    } catch (error) {
+      console.error(`[pay] checkout create attempt ${attempt} threw: ${error?.message ?? error} (order=${orderId})`);
+    }
+    checkoutUrl = checkout?.checkoutUrl ?? null;
+    sessionId = checkout?.sessionId ?? null;
+    if (checkoutUrl && sessionId) break;
+    console.error(`[pay] checkout create attempt ${attempt} failed: no checkoutUrl/sessionId (order=${orderId})`);
+    try {
+      await recordSiteEvent(env, "checkout_create_attempt_failed", { attempt, order: orderId });
+    } catch { /* logging must never break the redirect */ }
+  }
+  if (!checkoutUrl || !sessionId) {
+    try {
+      await recordSiteEvent(env, "checkout_unavailable", { stage: "create", plan: tier.tier, order: orderId });
+    } catch { /* logging must never break the redirect */ }
     return redirect(unavailableTarget, origin);
   }
-  const checkoutUrl = checkout?.checkoutUrl;
-  const sessionId = checkout?.sessionId;
-  if (!checkoutUrl || !sessionId) return redirect(unavailableTarget, origin);
   await env.DB.prepare(
     `UPDATE shipsite_orders SET provider_session_id = ?2, updated_at = ?3 WHERE id = ?1`,
   ).bind(orderId, sessionId, new Date().toISOString()).run();

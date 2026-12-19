@@ -51,6 +51,42 @@ const PREVIEW_MAX = 720;
 /** Second-chance detection canvas: the photo's own resolution, capped. */
 const RECHECK_MAX = 1280;
 
+// orq_r1x4hqsdbd: the last finished run is kept in sessionStorage — per tab,
+// never sent anywhere — so a visitor who leaves mid-funnel (to sign in for
+// the full report) and comes back via "Try the free match" finds their photo
+// and result instead of an empty upload card that forces a re-upload.
+const SAVED_RUN_KEY = "celebrity-match-saved-run";
+type SavedRun = {
+  variant: string;
+  library: string;
+  photoDataUrl: string;
+  matches: MatchRow[];
+  reading: FaceReading;
+  geom: Geom;
+  symmetry: number | null;
+  points: { x: number; y: number }[] | null;
+  savedAt: number;
+};
+function saveRun(run: SavedRun) {
+  try {
+    window.sessionStorage.setItem(SAVED_RUN_KEY, JSON.stringify(run));
+  } catch { /* storage full or unavailable: the run itself is unaffected */ }
+}
+function loadRun(variant: string, library: string): SavedRun | null {
+  try {
+    const raw = window.sessionStorage.getItem(SAVED_RUN_KEY);
+    if (!raw) return null;
+    const run = JSON.parse(raw) as SavedRun;
+    if (run.variant !== variant || run.library !== library) return null;
+    return run;
+  } catch { return null; }
+}
+function clearSavedRun() {
+  try {
+    window.sessionStorage.removeItem(SAVED_RUN_KEY);
+  } catch { /* ignore */ }
+}
+
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
 // A click on the server-rendered primary button that lands before React
@@ -262,6 +298,8 @@ export default function CelebrityMatchTool({
   };
 
   const acceptFile = useCallback((file: File, fromExample = false) => {
+    // A fresh choice replaces whatever a previous visit restored.
+    clearSavedRun();
     setFromExample(fromExample);
     setCancelled(false);
     setShareMsg("");
@@ -374,13 +412,29 @@ export default function CelebrityMatchTool({
         if (token.cancelled) return;
         setReadouts({ face: true, embed: true, ranked: matches.length });
         setProgress({ fraction: 1, stage: "rank" });
+        const symmetry = symmetryFromLandmarks(outcome.points ?? []);
         setResult({
           matches,
           reading,
           photo: working,
           geom: outcome.geom,
-          symmetry: symmetryFromLandmarks(outcome.points ?? []),
+          symmetry,
         });
+        // orq_r1x4hqsdbd: keep the finished run (photo + result) in session
+        // storage so a return via "Try the free match" restores it.
+        try {
+          saveRun({
+            variant,
+            library,
+            photoDataUrl: working.canvas.toDataURL("image/jpeg", 0.82),
+            matches,
+            reading,
+            geom: outcome.geom,
+            symmetry,
+            points: outcome.points ?? null,
+            savedAt: Date.now(),
+          });
+        } catch { /* toDataURL can throw on a tainted canvas — skip */ }
         setPhase("done");
       } catch {
         if (token.cancelled) return;
@@ -389,7 +443,7 @@ export default function CelebrityMatchTool({
       }
     };
     void finish();
-  }, []);
+  }, [library, variant]);
 
   // The example is one-click: once the example photo has settled into the
   // "ready" state (the same decode acceptFile gives a real upload), the same
@@ -430,6 +484,8 @@ export default function CelebrityMatchTool({
         setPhase("error");
         return;
       }
+      // A chosen file replaces anything a previous visit restored.
+      clearSavedRun();
       const url = URL.createObjectURL(file);
       const image = new Image();
       image.onload = () => {
@@ -459,6 +515,40 @@ export default function CelebrityMatchTool({
   useEffect(() => {
     const file = fileRef.current?.files?.[0];
     if (file) acceptFile(file);
+  }, []);
+
+  // orq_r1x4hqsdbd: a visitor who leaves mid-funnel (to sign in for the full
+  // report) and returns via "Try the free match" lands back on an empty
+  // upload card. Restore the run saved in sessionStorage — photo, matches,
+  // reading — so they continue where they left off instead of re-uploading.
+  // Only when nothing is already chosen (that choice wins) and the saved run
+  // belongs to this page's preset (variant + library).
+  useEffect(() => {
+    if (fileRef.current?.files?.[0]) return;
+    const run = loadRun(variant, library);
+    if (!run || !run.photoDataUrl) return;
+    const image = new Image();
+    image.onload = () => {
+      const canvas = photoCanvas(image);
+      // The saved landmark coordinates are in the saved canvas's pixels; use
+      // them only when the restored canvas came back at the same size.
+      const sameSize = canvas.width === image.naturalWidth && canvas.height === image.naturalHeight;
+      const shot = { canvas, url: "" };
+      sourceRef.current = image;
+      pointsRef.current = sameSize ? run.points : null;
+      setResult({
+        matches: run.matches,
+        reading: run.reading,
+        photo: shot,
+        geom: run.geom,
+        symmetry: run.symmetry,
+      });
+      setPhase("done");
+    };
+    image.onerror = () => clearSavedRun();
+    image.src = run.photoDataUrl;
+    // Runs once on mount: the restore is a hand-back, not a live effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Hydration replay: the primary button is live from first paint, its onClick
@@ -543,6 +633,8 @@ export default function CelebrityMatchTool({
     setShareMsg("");
     setChallengeMsg("");
     setCancelled(false);
+    // The visitor chose to start over: their saved run goes with it.
+    clearSavedRun();
     setPhase("reset");
     if (fileRef.current) fileRef.current.value = "";
     window.setTimeout(() => setPhase("empty"), 700);
