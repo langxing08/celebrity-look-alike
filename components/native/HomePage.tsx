@@ -81,7 +81,7 @@ function MatchPipelineFigure() {
 
 function PhotoPrivacyTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -110,7 +110,7 @@ function PhotoPrivacyTable() {
 
 function MatchMeaningTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -172,6 +172,29 @@ function SelfieGuideFigure() {
   );
 }
 
+function MatchMeasureTable() {
+  return (
+    <div className="ss-scroll" tabIndex={0}>
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">What is read</th>
+            <td>Eye spacing, nose length, jaw line</td>
+          </tr>
+          <tr>
+            <th scope="row">What it is compared with</th>
+            <td>Every portrait in the bundled celebrity library</td>
+          </tr>
+          <tr>
+            <th scope="row">What comes back</th>
+            <td>Ranked names, each carrying a similarity percentage</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** A body with blank-line-separated paragraphs reads as paragraphs, not one blob. */
 function isMultiPara(body: string | undefined): body is string {
   return !!body && body.includes("\n\n");
@@ -190,7 +213,10 @@ function sectionAside(id: string) {
   if (id === "how-it-works") return <MatchPipelineFigure />;
   if (id === "privacy") return <PhotoPrivacyTable />;
   if (id === "getting-a-good-photo") return <SelfieGuideFigure />;
-  if (id === "what-a-match-does-not-mean") return <MatchMeaningTable />;
+  if (id === "who-do-i-look-like") return <MatchMeasureTable />;
+  // "what-a-match-does-not-mean" has no aside: its MatchMeaningTable renders
+  // full-width below the prose, so the table is not squeezed into a narrow
+  // right-hand column (owner, 2026-12: the table sat too far right).
   return undefined;
 }
 
@@ -269,6 +295,7 @@ export default function HomePage() {
               {section.items?.length
                 ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
                 : null}
+              {section.id === "what-a-match-does-not-mean" ? <MatchMeaningTable /> : null}
             </Section>
           ),
         )}
