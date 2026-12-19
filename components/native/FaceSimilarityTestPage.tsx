@@ -204,11 +204,81 @@ function FaqGlanceTable() {
   );
 }
 
+function LowScoreFactsTable() {
+  return (
+    <div className="ss-scroll" tabIndex={0}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">What a low score usually describes</th>
+            <th scope="col">What to do with it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The photo, not your face</td>
+            <td>Retake it before you doubt the result</td>
+          </tr>
+          <tr>
+            <td>Shot problems deflating the reading</td>
+            <td>Frontal, unfiltered, evenly lit — then run it again</td>
+          </tr>
+          <tr>
+            <td>Two runs naming different leaders</td>
+            <td>Both results are real; quote one run with its percentage</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function EngineDoorsTable() {
+  return (
+    <div className="ss-scroll" tabIndex={0}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">The question</th>
+            <th scope="col">Where the same engine answers it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Which celebrities do I look like overall?</td>
+            <td>
+              <a href="/">Celebrity look alike generator</a>
+            </td>
+          </tr>
+          <tr>
+            <td>The full ranked field, plainly phrased</td>
+            <td>
+              <a href="/who-do-i-look-like/">Who do I look like</a>
+            </td>
+          </tr>
+          <tr>
+            <td>A single reading instead of a ranking</td>
+            <td>
+              <a href="/face-attractiveness-test/">Face attractiveness test</a>
+            </td>
+          </tr>
+          <tr>
+            <td>One photo in, every reference face scored</td>
+            <td>This page — the face similarity test</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function sectionAside(id: string) {
   if (id === "the-test") return <TestFlowFigure />;
   if (id === "what-it-measures") return <EngineStepsTable />;
   if (id === "privacy") return <PhotoPrivacyTable />;
   if (id === "your-result") return <ResultReadsTable />;
+  if (id === "low-score") return <LowScoreFactsTable />;
+  if (id === "same-engine") return <EngineDoorsTable />;
   return undefined;
 }
 

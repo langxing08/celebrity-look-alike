@@ -11,7 +11,7 @@
       "title": "What the tool matches against",
       "body": "Ask \"what celebrity do I look like?\" and this page gives you one direct answer: upload a single selfie, and a few seconds later your celebrity matches appear, ranked, with a similarity percentage on each. Free, no sign-up, and the photo never leaves this tab.",
       "paras": [
-        "The comparison is against a reference library of celebrity faces that ships with the page itself. Your selfie is measured on your device — the face is found, its features are turned into a face signature, a string of numbers rather than a picture — and that signature is scored against the library right here in your browser. Nothing is uploaded and nothing is stored; you can watch the match still run with your Wi-Fi switched off.",
+        "The comparison is against a reference library of celebrity faces. Your selfie is measured on your device — the face is found, its features are turned into a face signature, a string of numbers rather than a picture — and that signature is scored against the library right here in your browser. Nothing is uploaded and nothing is stored; you can watch the match still run with your Wi-Fi switched off.",
         "The engine is the same one our [celebrity look alike generator](/) runs; this page simply holds it to one question. You are not asked to pick categories or fill in a form: one photo in, one ranked celebrity answer out."
       ]
     },
@@ -99,7 +99,7 @@
       "title": "Can you check the answer? Two tests you can run yourself",
       "body": "Claims about privacy are cheap; this page's are testable in about a minute, with nothing but your own device. Run either of the two tests below and the tool either proves what it promises about your photo, or you have caught it.",
       "paras": [
-        "Both tests rest on one design fact: the match — the face engine and the celebrity reference library — ships inside the page itself. Nothing about a run needs a server, so a run should not notice whether you are online. Test 1 takes the connection away entirely; Test 2 keeps it on and watches what the page sends anyway."
+        "Both tests rest on the design fact the sections above set out: a run never needs a server, so a run should not notice whether you are online. Test 1 takes the connection away entirely; Test 2 keeps it on and watches what the page sends anyway."
       ]
     },
     {
@@ -150,7 +150,7 @@
       "figure": {
         "src": "/samples/actor-lookalike-sample.jpg",
         "alt": "Credited sample input: official U.S. Navy portrait photograph of Commodore Grace Hopper, the photo run through the tool for the ranked results below",
-        "caption": "The sample input: one clear, frontal, evenly lit portrait — the kind of photo the [selfie guide](#better-match) above asks for.",
+        "caption": "The sample input: an official U.S. Navy portrait of Commodore Grace Hopper. The [selfie guide](#better-match) above lists what makes a photo score fairly.",
         "credit": "Official U.S. Navy photograph by James S. Davis — public domain."
       },
       "table": {
