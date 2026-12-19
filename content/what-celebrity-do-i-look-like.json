@@ -155,13 +155,43 @@
       },
       "table": {
         "caption": "The tool's actual output for the sample photo above — full celebrity library, ranked as displayed.",
-        "headers": ["Rank", "Match", "Similarity", "Closest features"],
+        "headers": [
+          "Rank",
+          "Match",
+          "Similarity",
+          "Closest features"
+        ],
         "rows": [
-          ["1", "Michelle Yeoh", "34%", "nose length, eye spacing"],
-          ["2", "Idris Elba", "32%", "nose length, overall face proportions"],
-          ["3", "Emma Watson", "27%", "eye spacing, nose length"],
-          ["4", "Rihanna", "26%", "nose length, eye spacing"],
-          ["5", "Dev Patel", "25%", "eye spacing, nose length"]
+          [
+            "1",
+            "Michelle Yeoh",
+            "34%",
+            "nose length, eye spacing"
+          ],
+          [
+            "2",
+            "Idris Elba",
+            "32%",
+            "nose length, overall face proportions"
+          ],
+          [
+            "3",
+            "Emma Watson",
+            "27%",
+            "eye spacing, nose length"
+          ],
+          [
+            "4",
+            "Rihanna",
+            "26%",
+            "nose length, eye spacing"
+          ],
+          [
+            "5",
+            "Dev Patel",
+            "25%",
+            "eye spacing, nose length"
+          ]
         ]
       },
       "paras": [
@@ -190,7 +220,7 @@
     {
       "id": "run-the-test",
       "title": "Run the test",
-      "body": "The library is on the page and the engine is on your device, so one selfie starts it. Run the match at the top of this page — and once you have your ranked answer, the two tests above will show you it never left your browser."
+      "body": "The library is on the page and the engine is on your device, so one selfie starts it. Run the match at the top of this page — and once you have your ranked answer, the two tests above will show you it never left your browser. If you want to know who runs the site and how it decides, read [about Lookalikeface](/about/)."
     },
     {
       "id": "photo-questions",

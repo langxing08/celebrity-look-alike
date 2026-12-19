@@ -121,7 +121,7 @@
     {
       "id": "under-the-hood",
       "title": "How the generator runs under the hood",
-      "body": "The first run downloads the face model from this site once; after that it loads from your browser cache and the generator keeps working with the connection off. Every step after that — detection, feature measurement, matching — is computation in this tab, with no upload step and no queue: the run waits on nothing but your device."
+      "body": "The first run downloads the face model from this site once; after that it loads from your browser cache and the generator keeps working with the connection off. Every step after that — detection, feature measurement, matching — is computation in this tab, with no upload step and no queue: the run waits on nothing but your device. Who is behind this tool and how it reaches a result: read [about Lookalikeface](/about/)."
     },
     {
       "id": "homepage-matcher",
