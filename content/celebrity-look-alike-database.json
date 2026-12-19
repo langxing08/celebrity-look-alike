@@ -52,7 +52,7 @@
     {
       "id": "privacy",
       "title": "What this means for your photo",
-      "body": "The database question and the privacy question are the same question wearing different clothes. Most tools keep their database behind their own servers, so the comparison happens somewhere you cannot see and all you get back is the answer. With this site the database comes to you instead — it is bundled with the page, so the matching happens on your device and your photo never leaves your browser. Nothing is uploaded, nothing is stored, and no server sees your face. This is not a policy promise layered over a server pipeline; it is a structural property of how the tool is built. The detail is on the [privacy page](/privacy/)."
+      "body": "The database question and the privacy question are the same question wearing different clothes. Most tools keep their database behind their own servers, so the comparison happens somewhere you cannot see and all you get back is the answer. With this site the database comes to you instead — it is bundled with the page, so the matching happens on your device and your photo never leaves your device. Nothing is uploaded, nothing is stored, and no server sees your face. This is not a policy promise layered over a server pipeline; it is a structural property of how the tool is built. The detail is on the [privacy page](/privacy/)."
     },
     {
       "id": "try-it",

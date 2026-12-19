@@ -1,6 +1,6 @@
 {
   "title": "Celebrity Look Alike – Find Your Celebrity Twin Free",
-  "description": "Upload a selfie and get your top 5 named celebrity look alike matches in seconds. Free, no sign-up — your photo never leaves your browser.",
+  "description": "Upload a selfie and get your top 5 named celebrity look alike matches in seconds. Free, no sign-up — your photo never leaves your device.",
   "brandName": "Celebrity Look Alike",
   "domain": "lookalikeface.com",
   "language": "en",
@@ -251,7 +251,7 @@
       "contentKey": "how-does-celebrity-look-alike-work",
       "role": "guide",
       "title": "How Does a Celebrity Look Alike Work? Face Match Explained",
-      "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your browser.",
+      "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your device.",
       "index": true,
       "navLabel": "How It Works",
       "lastModified": "2026-12-16",
