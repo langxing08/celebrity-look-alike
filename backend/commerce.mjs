@@ -81,8 +81,15 @@ export async function handlePayCheckout(request, env) {
   const ctx = paymentContext(env);
   const plan = url.searchParams.get("plan") ?? "";
   const tier = TIERS[plan];
+  // When the checkout cannot be created the buyer is sent back to /pricing/
+  // with the plan preserved (never the raw query value: only a validated tier
+  // name goes into the redirect, P51) — the page renders a retry link back
+  // into this checkout instead of a dead end.
+  const unavailableTarget = tier
+    ? `${PRICING_PATH}?checkout=unavailable&plan=${tier.tier}`
+    : CHECKOUT_UNAVAILABLE_TARGET;
   if (!tier || !ctx.storeId || !(tier.productVar in env) || !env[tier.productVar] || !(ctx.merchantId && ctx.privateKey)) {
-    return redirect(CHECKOUT_UNAVAILABLE_TARGET, origin);
+    return redirect(unavailableTarget, origin);
   }
   const session = await readSessionRow(env, request);
   if (!session) {
@@ -110,11 +117,11 @@ export async function handlePayCheckout(request, env) {
       orderMerchantExternalId: orderId,
     });
   } catch {
-    return redirect(CHECKOUT_UNAVAILABLE_TARGET, origin);
+    return redirect(unavailableTarget, origin);
   }
   const checkoutUrl = checkout?.checkoutUrl;
   const sessionId = checkout?.sessionId;
-  if (!checkoutUrl || !sessionId) return redirect(CHECKOUT_UNAVAILABLE_TARGET, origin);
+  if (!checkoutUrl || !sessionId) return redirect(unavailableTarget, origin);
   await env.DB.prepare(
     `UPDATE shipsite_orders SET provider_session_id = ?2, updated_at = ?3 WHERE id = ?1`,
   ).bind(orderId, sessionId, new Date().toISOString()).run();

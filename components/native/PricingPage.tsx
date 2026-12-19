@@ -1,12 +1,13 @@
 // /pricing/ — free-first pricing. The free match is the product you can use
-// today; the Full Report stays on the page as coming soon with nothing to
-// buy today (this launch binds no payment keys, so its checkout link renders
-// its disabled coming-soon state — the price and terms never change with it).
-// One-time price, no billing toggle, no struck price. The compare table
-// carries the contract's numbers beside the tool's own facts, checked once,
-// dated beside the table.
+// today; the Full Report is the one-time $9.99 purchase, live at checkout
+// (if its payment keys are not yet bound the buy link renders its
+// non-operational state and checkout answers with a retry notice — the
+// price and terms never change with it). One-time price, no billing toggle,
+// no struck price. The compare table carries the contract's numbers beside
+// the tool's own facts, checked once, dated beside the table.
 import { Faq, Plans, PlanCard, Section, inline } from "@/components/Layout";
-import { ReportSoonAction } from "@/components/site/ReportSoonAction";
+import { ReportBuyAction } from "@/components/site/ReportBuyAction";
+import { CheckoutUnavailableNotice } from "@/components/site/CheckoutUnavailableNotice";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import raw from "@/content/pricing.json";
@@ -60,6 +61,7 @@ export default function PricingPage() {
               <a className="ss-primary-link" href={cta.href}>{cta.label}</a>
             </p>
           ) : null}
+          <CheckoutUnavailableNotice />
         </Section>
         {content.sections.map((section) => {
           if (section.id === "plans" && section.items?.length) {
@@ -92,7 +94,7 @@ export default function PricingPage() {
                       "Downloadable PDF",
                       "Actor and K-pop filter views",
                     ]}
-                    action={<ReportSoonAction soonLabel="Coming soon — not on sale yet" />}
+                    action={<ReportBuyAction />}
                   >
                     <p>{report.body}</p>
                   </PlanCard>

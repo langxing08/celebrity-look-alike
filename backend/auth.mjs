@@ -57,7 +57,13 @@ export async function handleGoogleStart(request, env) {
     headers: {
       Location: authorizeUrl.toString(),
       "Cache-Control": "no-store",
-      "Set-Cookie": encodeCookie(STATE_COOKIE, `${state}|${returnTo}`, 600),
+      // encodeURIComponent the whole "state|returnTo" payload: the raw value
+      // carries "/" "?" "=" from the returnTo path, which some browsers and
+      // proxies mangle on the way back, so the callback's state check fails
+      // and the buyer lands on ?sign_in=failed instead of the checkout.
+      // handleGoogleCallback decodes it with decodeURIComponent before
+      // splitting on "|".
+      "Set-Cookie": encodeCookie(STATE_COOKIE, encodeURIComponent(`${state}|${returnTo}`), 600),
     },
   });
 }
@@ -75,7 +81,7 @@ export async function handleGoogleCallback(request, env) {
   const returnTo = safeReturnTo(sep === -1 ? "" : cookieValue.slice(sep + 1));
   const clearState = encodeCookie(STATE_COOKIE, "", 0);
   if (!code || !state || state !== expectedState) {
-    return redirect("/pricing/?sign_in=failed", origin, [["Set-Cookie", clearState]]);
+    return redirect("/pricing/?sign_in=failed&reason=state", origin, [["Set-Cookie", clearState]]);
   }
   let accessToken = null;
   try {
@@ -105,7 +111,7 @@ export async function handleGoogleCallback(request, env) {
     }
   }
   if (!profile?.email || !profile?.sub) {
-    return redirect("/pricing/?sign_in=failed", origin, [["Set-Cookie", clearState]]);
+    return redirect("/pricing/?sign_in=failed&reason=profile", origin, [["Set-Cookie", clearState]]);
   }
   const sid = randomUUID();
   const now = Date.now();
