@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free face match — $0",
-          "body": "Run the tool as often as you like, in your browser. You get ranked celebrity matches with similarity scores and a shareable result card. No account, no sign-up."
+          "body": "Run the tool as often as you like, in your browser. You get ranked celebrity matches with similarity scores and a shareable result card."
         },
         {
           "title": "Full Report — $9.99 once",
@@ -115,8 +115,7 @@
             "observedAt": "2026-12-17",
             "sourceUrl": "https://lookalikeface.com/pricing/"
           }
-        ],
-        "lastCheckedAt": "2026-12-17"
+        ]
       }
     },
     {
@@ -128,7 +127,7 @@
   "faq": [
     {
       "question": "What exactly do I get for $9.99?",
-      "answer": "One Full Report per purchase. It lists 12 ranked matches with similarity scores, a deeper list than the free result, and includes your shareable result card. It is a one-time payment, not a subscription."
+      "answer": "One Full Report per purchase. It is a one-time payment, not a subscription."
     },
     {
       "question": "Is the free tool really free?",
