@@ -1,0 +1,85 @@
+{
+  "title": "Celebrity Look Alike Database: What Tools Really Match",
+  "description": "What celebrity face database does each look alike tool use, and can its size and sources be checked? A four-point checklist, plus how our own on-device matching works.",
+  "h1": "Celebrity Look Alike Database: What Tools Match Against",
+  "heroText": "When a lookalike tool names your celebrity match, it is comparing your face against something — but what? Every tool in this category stands on a celebrity look alike database, and almost none of them tell you anything about it. This page explains what that database actually is, what can and cannot be verified about other tools' libraries, a four-point checklist you can run on any tool, and exactly what this site matches your selfie against.",
+  "ctas": [
+    {
+      "label": "Try the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a celebrity look alike database actually is",
+      "body": "Strip away the marketing and a celebrity face database is simple: a collection of reference material about famous faces that a tool compares your selfie against. Importantly, it is not a public list you can browse — no directory of celebrities with photos you can scroll. In most modern tools the database is not even made of photographs at the matching stage. Each celebrity reference image is run through a face model ahead of time and converted into a face descriptor: a string of numbers that summarizes the geometry of that face, as we explain in [how celebrity lookalike matching works](/how-does-celebrity-look-alike-work/). Your selfie goes through the same process, and matching is a distance calculation between your descriptor and each celebrity's. So the real question behind every result is: which faces are in that library of descriptors, where did the reference images come from, and how recently were they chosen? Those are the questions most tools never answer."
+    },
+    {
+      "id": "what-tools-match-against",
+      "title": "What today's tools really match against",
+      "body": "Here is the uncomfortable finding: for most tools in this category, the contents of the celebrity doppelganger database behind your result are undisclosed. Some tools quote a library size on their marketing pages; some name the source of their images; many name neither. Without the tool's own documentation to verify a claim, there is no honest way to repeat it — a number quoted in a review or a competitor's ad is not evidence. That is why this page names no other tool's library size, image source or coverage. Anything you cannot trace to the tool's own pages should be read as undisclosed, and any result from such a tool should be read the same way: a best guess among faces the tool knows about, against a library you cannot inspect. That does not make the result worthless — it makes it unverifiable, which is a different thing."
+    },
+    {
+      "id": "checklist",
+      "title": "A four-point checklist for any lookalike tool",
+      "body": "You can put any tool to this test in a few minutes, using only its own website. Four questions, in order of how often they go unanswered:",
+      "items": [
+        {
+          "title": "Size — is a count published, and is it countable?",
+          "body": "Does the tool state how many celebrities are in its library, and can that claim be checked — for example, a browsable celebrity index where entries can actually be counted? A bare number on a landing page, with nothing behind it, is a claim rather than a fact."
+        },
+        {
+          "title": "Source — are image origins and licences stated?",
+          "body": "Where did the reference images come from, and does the tool have the right to use them? A tool that publishes its image sources and licensing has done work most skip; a tool that stays silent is asking you to assume."
+        },
+        {
+          "title": "Freshness — when was the database last updated?",
+          "body": "A celebrity face database frozen at launch drifts out of date: new stars never appear, older references never improve. Look for any statement about when the library was last revised. No date at all usually means no revisions to point to."
+        },
+        {
+          "title": "Coverage — which categories are in, and which are not?",
+          "body": "Every library leans somewhere: actors, musicians, kpop idols, sports figures. A good tool says which categories it covers and which it does not, so you know that \"no strong match\" can mean \"this kind of face is not in the library\" rather than \"you have no celebrity twin\"."
+        }
+      ]
+    },
+    {
+      "id": "our-approach",
+      "title": "What this site matches your selfie against",
+      "body": "Applying our own checklist, honestly: this site matches your selfie against a bundled celebrity reference library — a set of pre-computed celebrity descriptors that ships with the page, prepared the same way described on our [method explainer](/how-does-celebrity-look-alike-work/). Detection, descriptor extraction and comparison all run in your browser on your device; there is no server in the matching path at all. Rather than quote a library figure here that you have to take on faith, the right way to check us is the same way you would check any tool: against the shipped build itself. The celebrity reference library is bundled with the page, so what the build contains and how it is sourced can be verified directly from what loads in your browser — that auditability is the point. What we will not do is pad this section with numbers chosen to sound impressive."
+    },
+    {
+      "id": "privacy",
+      "title": "What this means for your photo",
+      "body": "The database question and the privacy question are the same question wearing different clothes. Most tools keep their database behind their own servers, so the comparison happens somewhere you cannot see and all you get back is the answer. With this site the database comes to you instead — it is bundled with the page, so the matching happens on your device and your photo never leaves your browser. Nothing is uploaded, nothing is stored, and no server sees your face. This is not a policy promise layered over a server pipeline; it is a structural property of how the tool is built. The detail is on the [privacy page](/privacy/)."
+    },
+    {
+      "id": "try-it",
+      "title": "The honest way to test a database: your own face",
+      "body": "Reading about libraries only gets you so far — the fastest test of any celebrity look alike database is to run a face you know intimately through it: yours. Upload a selfie to the [homepage tool](/) and you get a ranked list of named matches with similarity percentages, in seconds, entirely on your device. You are the world's leading expert on what your own face looks like, so you can judge the ranking directly: does the top match hold up, does the list make sense, do the categories covered fit the face you offered? If the first result feels off, try a better-lit frontal photo — the guidance in [how to find your celebrity look alike](/how-to-find-your-celebrity-look-alike/) covers the photo basics, and the [who do I look like](/who-do-i-look-like/) page explains how to read a ranked result list. A database you can test this directly, with no upload and nothing hidden on a server, is one you can actually evaluate."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What database is behind a celebrity lookalike tool?",
+      "answer": "Usually a library of pre-computed face descriptors rather than live photographs — the first section above walks through what that means. What the word \"database\" hides is the practical question: which faces are actually in it, and how openly the tool says so."
+    },
+    {
+      "question": "How big are these celebrity doppelganger databases?",
+      "answer": "It varies, and most tools do not publish a count. Where a size is stated, treat it as verified only if the tool's own pages back it up — for example with a browsable, countable celebrity index. Claims quoted anywhere else should be read as unverified, and this page deliberately quotes no figures of that kind."
+    },
+    {
+      "question": "Can I see or download the list of celebrities a tool uses?",
+      "answer": "Usually not. A celebrity look alike database is internal reference material, not a public directory, and most tools never expose it. Our own reference library ships with the page itself, so what it contains can be checked from the shipped build rather than taken from a marketing number."
+    },
+    {
+      "question": "Why do different tools give me different celebrity matches?",
+      "answer": "Because each tool matches against its own library, prepared with its own reference images and its own model. Your face descriptor is only half the calculation — the other half is the set of celebrity descriptors it is compared against. Different libraries, or the same library at different freshness levels, produce different nearest neighbours, and photo quality shifts your half of the comparison too."
+    },
+    {
+      "question": "How is this site's bundled reference library different from upload-to-server tools?",
+      "answer": "In direction, not just location. On an upload-based tool the library sits behind the operator's API and you see only the answer that comes back; here the database comes bundled to your browser and the whole match runs on your device. What the library contains is verifiable from the build itself instead of resting on a published claim."
+    }
+  ]
+}

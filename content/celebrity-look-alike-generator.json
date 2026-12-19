@@ -1,12 +1,13 @@
 {
   "title": "Celebrity Look Alike Generator — Free Selfie Match In Your Browser",
   "description": "A free celebrity look alike generator: upload one selfie and get ranked celebrity matches with similarity percentages, processed entirely in your browser — no sign-up, no upload.",
+  "updated": "18 December 2026",
   "h1": "Celebrity Look Alike Generator: Upload a Selfie, Get Ranked Matches",
   "heroText": "Upload one clear, front-facing selfie and this celebrity look alike generator answers on the spot: ranked matches, each with a similarity percentage. The whole run happens in your browser, so the photo never leaves your device.",
   "ctas": [],
   "sections": [
     {
-      "id": "one-run",
+      "id": "what-you-get",
       "title": "What one run of this generator does",
       "body": "One photo in, one ranked answer out. A single run of the celebrity look alike generator takes a few seconds and five stages, all of them on your device:",
       "table": {
@@ -60,19 +61,24 @@
       ]
     },
     {
-      "id": "matching-vs-generating",
+      "id": "what-it-is-not",
       "title": "Matching versus generating",
       "body": "The two words get used interchangeably in search, but they are different products with different promises.",
       "items": [
         {
           "title": "What a generator does",
-          "body": "It edits or synthesizes an image, putting your face on a star's body or blending the two. The output is a picture, and it usually means sending your photo to a server that does the drawing. That is what other generator tools do — not this site's tool: your photo never leaves your device."
+          "body": "It edits or synthesizes an image, putting your face on a star's body or blending the two. That is what other generator tools do — not this site's tool. Your photo never leaves your device."
         },
         {
           "title": "What this site does",
           "body": "It computes a face descriptor from your selfie on your own device and finds the closest faces in its library. The output is a measured match with a similarity score, not an edited image."
         }
       ]
+    },
+    {
+      "id": "free-and-paid",
+      "title": "Free match, optional full report",
+      "body": "The match on this page is free, in your browser, with no sign-up and no stated cap on how often you run it. A paid Full Report goes deeper — more ranked matches in one neat summary — and its price and details live on the [pricing page](/pricing/)."
     },
     {
       "id": "why-we-matched",
