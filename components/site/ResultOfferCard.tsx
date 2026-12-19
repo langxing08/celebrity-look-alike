@@ -64,7 +64,13 @@ export function ResultOfferCard({ runKey }: { runKey: string }) {
   // hosted checkout; this only counts the step.
   const onCtaClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement | null)?.closest?.("a[data-shipsite-cta]")) {
-      track("checkout_start", { where: "result", moment: "result", offer_id: "report", tier: "report" });
+      // The anchor navigates on its own; a blocked or failed analytics call
+      // must never interfere with the click, so the track is guarded.
+      try {
+        track("checkout_start", { where: "result", moment: "result", offer_id: "report", tier: "report" });
+      } catch {
+        // Analytics is best-effort: the click proceeds either way.
+      }
     }
   };
 
