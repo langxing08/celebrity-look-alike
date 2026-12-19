@@ -66,7 +66,7 @@ export default function HowItWorksPage() {
                 </ol>
               ) : null}
               {section.table ? (
-                <div className="ss-scroll">
+                <div className="ss-scroll" tabIndex={0}>
                   <table>
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>
