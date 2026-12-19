@@ -27,6 +27,7 @@ type PricingSection = {
 };
 type PricingContent = {
   h1: string;
+  updated?: string;
   heroText: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections: PricingSection[];
@@ -150,6 +151,12 @@ export default function PricingPage() {
             <Faq
               items={content.faq.map((item) => ({ key: item.question, question: item.question, answer: item.answer }))}
             />
+            {content.updated ? (
+              <p className="ss-updated">
+                Last updated:{" "}
+                <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{checkedDate(content.updated)}</time>.
+              </p>
+            ) : null}
           </Section>
         ) : null}
       </main>
