@@ -125,6 +125,7 @@ export default function CelebrityMatchTool({
   siteUrl,
   variant = "match",
   library = "all",
+  example,
   rail,
 }: {
   t: UiStrings;
@@ -137,6 +138,15 @@ export default function CelebrityMatchTool({
   /** "actors": the celebrity-look-alike-actors page preset — the ranked list
    * draws only from the library's actors; "all": the whole reference library. */
   library?: "all" | "actors";
+  /** The one-click example: a licensed stock portrait the tool runs through
+   * exactly the same engine path as an upload, its credit shown on the page
+   * beside the tool. */
+  example?: {
+    label: string;
+    image: string;
+    note: string;
+    credit: { name: string; photoUrl: string; licenseName: string; licenseUrl: string };
+  };
   /** The how-it-works rail, rendered by the page so its section anchor stays on the page. */
   rail?: ReactNode;
 }) {
@@ -153,6 +163,7 @@ export default function CelebrityMatchTool({
   const [shareMsg, setShareMsg] = useState("");
   const [challengeMsg, setChallengeMsg] = useState("");
   const [visitor, setVisitor] = useState<{ name: string; score: number } | null>(null);
+  const [fromExample, setFromExample] = useState(false);
 
   const fileRef = useRef<HTMLInputElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
@@ -237,7 +248,21 @@ export default function CelebrityMatchTool({
     settle?.();
   }, [phase, photo]);
 
-  const acceptFile = useCallback((file: File) => {
+  const runExample = async () => {
+    if (!example) return;
+    try {
+      const res = await fetch(example.image);
+      if (!res.ok) throw new Error(`example fetch failed: ${res.status}`);
+      const blob = await res.blob();
+      acceptFile(new File([blob], "example-face.jpg", { type: blob.type || "image/jpeg" }), true);
+    } catch {
+      setErrorCode("runtime");
+      setPhase("error");
+    }
+  };
+
+  const acceptFile = useCallback((file: File, fromExample = false) => {
+    setFromExample(fromExample);
     setCancelled(false);
     setShareMsg("");
     if (!file.type.startsWith("image/")) {
@@ -365,6 +390,24 @@ export default function CelebrityMatchTool({
     };
     void finish();
   }, []);
+
+  // The example is one-click: once the example photo has settled into the
+  // "ready" state (the same decode acceptFile gives a real upload), the same
+  // engine path (runMatch) starts on it without a second press, so the
+  // visitor sees the example result without running anything of their own.
+  // A real upload (fromExample false) clears the guard, so a later photo of
+  // the visitor's own never auto-runs.
+  const exampleRunRef = useRef<LoadedPhoto | null>(null);
+  useEffect(() => {
+    if (!fromExample) {
+      exampleRunRef.current = null;
+      return;
+    }
+    if (phase === "ready" && photo && exampleRunRef.current !== photo) {
+      exampleRunRef.current = photo;
+      runMatch(photo);
+    }
+  }, [fromExample, phase, photo, runMatch]);
 
   // A probe or a fast visitor can choose a file before React attaches (the
   // browser would silently drop it): the run button reads the live file
@@ -672,6 +715,18 @@ export default function CelebrityMatchTool({
         >
           {photo ? t.chooseChange : t.choose}
         </button>
+        {example ? (
+          <button
+            type="button"
+            className="ss-secondary ss-example"
+            onClick={(e) => {
+              e.stopPropagation();
+              void runExample();
+            }}
+          >
+            {example.label}
+          </button>
+        ) : null}
         <input
           ref={fileRef}
           id="selfie"
@@ -696,6 +751,15 @@ export default function CelebrityMatchTool({
           }}
         />
       </div>
+
+      {example ? (
+        <p className="ss-example-credit">
+          {"Example photo: "}
+          <a href={example.credit.photoUrl} target="_blank" rel="noreferrer noopener">{example.credit.name}</a>
+          {" · "}
+          <a href={example.credit.licenseUrl} target="_blank" rel="noreferrer noopener">{example.credit.licenseName}</a>
+        </p>
+      ) : null}
 
       {cancelled ? (
         <p className="ss-cancelled" role="status">{t.statusCancelled}</p>
@@ -738,6 +802,15 @@ export default function CelebrityMatchTool({
       {photo && phase !== "working" ? (
         <button type="button" className="ss-secondary ss-replace" onClick={reset}>{t.reset}</button>
       ) : null}
+      {example && photo && phase !== "working" ? (
+        <button
+          type="button"
+          className="ss-secondary ss-example"
+          onClick={() => void runExample()}
+        >
+          {example.label}
+        </button>
+      ) : null}
     </div>
   );
 
@@ -755,6 +828,9 @@ export default function CelebrityMatchTool({
         <h3 className="ss-result-title">{t.resultsTitle}</h3>
         <p className="ss-result-disclaimer">{t.disclaimer}</p>
       </div>
+      {fromExample && example ? (
+        <p className="ss-example-note" role="status">{example.note}</p>
+      ) : null}
 
       {variant === "attractiveness" ? (
         <div className="ss-reading" data-attractiveness="">

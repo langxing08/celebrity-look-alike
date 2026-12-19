@@ -816,3 +816,35 @@ main:has(> article.doc-body) .ss-section[data-reading]:not([data-brief]) > .ss-c
   grid-column: feature;
   margin-inline: 0;
 }
+
+/* One-click example run: the example button in the drop area keeps its
+   secondary face even while the idle picker takes the gold fill (one
+   primary entry, P39), and the credit line and run note stay small and
+   quiet beside the tool (attribution: P37/P47). */
+.ss-drop .ss-example { margin-block-start: var(--space-xs, 8px); }
+.ss-tool-match .ss-drop:not(.has-photo) .ss-secondary.ss-example {
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-m, 16px);
+  font-weight: 600;
+  background: transparent;
+  border-color: var(--accent-line);
+  color: var(--accent-strong);
+}
+.ss-tool-match .ss-drop:not(.has-photo) .ss-secondary.ss-example:where(:hover, :focus-visible) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.ss-example-credit {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.ss-example-credit a { color: var(--accent-strong); }
+.ss-example-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  border-inline-start: 3px solid var(--accent-line);
+  padding-inline-start: 10px;
+}

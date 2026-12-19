@@ -23,18 +23,23 @@
       "body": "Three steps, a few seconds, all on your own device.",
       "steps": [
         {
-          "title": "Upload one clear photo",
-          "body": "One face per photo, facing the camera, in good light. The tool needs a frontal photo to work from; sunglasses, heavy shadow and group shots make detection fail."
+          "title": "One clear photo",
+          "body": "One face, facing the camera, evenly lit. Sunglasses, heavy shadow and group shots break detection."
         },
         {
           "title": "Your face is measured on your device",
-          "body": "Facial feature detection maps the position of your eyes, eyebrows, nose, mouth and jaw, then turns that layout into a numeric face descriptor. Nothing about the picture is sent anywhere: the numbers are computed by your browser."
+          "body": "Your browser maps your eyes, eyebrows, nose, mouth and jaw into a numeric face descriptor. Nothing is sent anywhere: the numbers are computed on your device."
         },
         {
-          "title": "You get ranked matches",
-          "body": "The descriptor is compared against a bundled celebrity reference library, and the closest celebrity twins come back ranked, each with a similarity percentage. A normal run finishes in seconds on a phone."
+          "title": "Ranked matches in seconds",
+          "body": "Your descriptor runs against a bundled celebrity library. The closest twins come back ranked, each with a similarity percentage."
         }
       ]
+    },
+    {
+      "id": "example-result",
+      "title": "See the result before you upload",
+      "body": "Press \"Try an example\" beside the upload box and the page runs a licensed stock portrait through the same engine — face detection, descriptor, ranked matches. You get the top matches with their similarity percentages and the share card, exactly what your own selfie returns, and like your selfie it never leaves the page."
     },
     {
       "id": "who-do-i-look-like",
@@ -104,7 +109,11 @@
     {
       "id": "closing",
       "title": "Ready when you are",
-      "body": "Scroll back up, drop in a selfie, and have your matches in seconds."
+      "body": "The example showed you the result. Now drop in a selfie and get your own matches, in seconds, on your own device.",
+      "action": {
+        "label": "Drop in a selfie",
+        "href": "#start"
+      }
     }
   ],
   "faq": [
