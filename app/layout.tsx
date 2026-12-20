@@ -8,6 +8,7 @@
 import "./frame.css";
 import "./globals.css";
 import { Analytics } from "../components/Analytics";
+import { CheckoutOpenListener } from "../components/site/CheckoutOpenListener";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
+      <CheckoutOpenListener />
       <Analytics />
     </>
   );
