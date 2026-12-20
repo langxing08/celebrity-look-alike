@@ -1,12 +1,13 @@
 {
   "title": "Celebrity Look Alike Generator — Free Selfie Match In Your Browser",
   "description": "A free celebrity look alike generator: upload one selfie and get ranked celebrity matches with similarity percentages, processed entirely in your browser — no sign-up, no upload.",
+  "updated": "19 December 2026",
   "h1": "Celebrity Look Alike Generator: Upload a Selfie, Get Ranked Matches",
   "heroText": "Upload one clear, front-facing selfie and this celebrity look alike generator answers on the spot: ranked matches, each with a similarity percentage. The whole run happens in your browser, so the photo never leaves your device.",
   "ctas": [],
   "sections": [
     {
-      "id": "one-run",
+      "id": "what-you-get",
       "title": "What one run of this generator does",
       "body": "One photo in, one ranked answer out. A single run of the celebrity look alike generator takes a few seconds and five stages, all of them on your device:",
       "table": {
@@ -60,13 +61,13 @@
       ]
     },
     {
-      "id": "matching-vs-generating",
+      "id": "what-it-is-not",
       "title": "Matching versus generating",
       "body": "The two words get used interchangeably in search, but they are different products with different promises.",
       "items": [
         {
           "title": "What a generator does",
-          "body": "It edits or synthesizes an image, putting your face on a star's body or blending the two. The output is a picture, and it usually means sending your photo to a server that does the drawing. That is what other generator tools do — not this site's tool: your photo never leaves your device."
+          "body": "It edits or synthesizes an image, putting your face on a star's body or blending the two. That is what other generator tools do — not this site's tool. Your photo never leaves your device."
         },
         {
           "title": "What this site does",
@@ -75,17 +76,26 @@
       ]
     },
     {
-      "id": "why-we-matched",
-      "title": "Why we built the matcher instead",
-      "body": "A match you can verify beats an image you cannot. When the tool says your closest face is a certain actor, you can check the claim: the score comes from measured geometry, the same photo always produces the same ranking, and nothing about you is sent anywhere.",
+      "id": "free-and-paid",
+      "title": "Free match, optional full report",
+      "body": "The match on this page is free, in your browser, with no sign-up and no stated cap on how often you run it. A paid Full Report goes deeper — more ranked matches in one neat summary — and its price and details live on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "generator-limits",
+      "title": "The limits to know before you run it",
+      "body": "Three limits shape every answer this generator gives, and none of them is a fine-print surprise: the tool states each one on screen when it applies.",
       "items": [
         {
-          "title": "No watermark, no server round trip",
-          "body": "Because nothing is generated, there is no queue, no credit system and no photo leaving your device."
+          "title": "What it needs",
+          "body": "One face, facing the camera, in even light. A group shot, a turned-away angle or heavy shadow makes detection stop with an error that names the cause — no face found, more than one face, or a file that is not an image — plus the fix, instead of guessing at a match."
         },
         {
-          "title": "One honest output",
-          "body": "A ranked list and a shareable result card. If your friend runs the same selfie, they get the same answer."
+          "title": "What it can name",
+          "body": "Only the celebrities in its bundled reference library. The closest face in that library is the answer; whoever is not in the library never appears in it."
+        },
+        {
+          "title": "What it will not claim",
+          "body": "The similarity scale stops short of 100, so no match is presented as certain, and the result is an entertainment read to share — not a facial analysis, a beauty ranking or a verdict."
         }
       ]
     },
@@ -109,59 +119,9 @@
       ]
     },
     {
-      "id": "similarity-percentage",
-      "title": "How the similarity percentage is worked out",
-      "body": "The percentage is a measured distance, not a judgment. The engine turns your face into a signature of numbers and checks how far that signature sits from each celebrity's: the closer the two signatures, the higher the percentage. Every place below the top scores lower than the one above it, so the order always tells one story, and the scale stops short of 100 so no match is ever sold as certain.",
-      "table": {
-        "caption": "How a signature distance becomes the percentage you see",
-        "columns": [
-          "Distance between signatures",
-          "What it means",
-          "Percentage you see"
-        ],
-        "rows": [
-          [
-            "Very close",
-            "Two faces of a similar structure",
-            "in the mid-90s"
-          ],
-          [
-            "Mid-range",
-            "A clear but loose resemblance",
-            "in the 70s"
-          ],
-          [
-            "Far",
-            "A passing resemblance only",
-            "in the 40s"
-          ],
-          [
-            "Any distance beyond that",
-            "Still a real comparison, still an entertainment read",
-            "never below 20%"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "different-ranking",
-      "title": "Why everyone gets a different ranked list",
-      "body": "Two things move the ranking from run to run.",
-      "items": [
-        {
-          "title": "The first is you",
-          "body": "The signature is read from the photo you give it, so lighting, angle, expression and even a haircut change the numbers. A different selfie can put a different celebrity on top — both answers are real measurements, not a mistake."
-        },
-        {
-          "title": "The second is the reference library",
-          "body": "The generator can only name celebrities it actually compares against, so your top match says who in the library your face sits closest to, not who you are related to. Treat the result as a fun answer to share, not a facial analysis."
-        }
-      ]
-    },
-    {
-      "id": "photo-local",
-      "title": "Where your photo goes: it runs entirely in your browser",
-      "body": "The generator processes your selfie entirely in this browser tab. Your photo is never sent to a server, never stored anywhere, and disappears from memory when you close the page. That is why the tool keeps working with no connection: there is no upload step to point at. The one download is the face model, which arrives from this site once and then loads from your browser cache."
+      "id": "under-the-hood",
+      "title": "How the generator runs under the hood",
+      "body": "The first run downloads the face model from this site once; after that it loads from your browser cache and the generator keeps working with the connection off. Every step after that — detection, feature measurement, matching — is computation in this tab, with no upload step and no queue: the run waits on nothing but your device. Who is behind this tool and how it reaches a result: read [about Lookalikeface](/about/)."
     },
     {
       "id": "homepage-matcher",

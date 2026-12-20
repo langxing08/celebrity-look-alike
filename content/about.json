@@ -1,0 +1,55 @@
+{
+  "title": "About Lookalikeface — Free Celebrity Look Alike Tool",
+  "description": "Lookalikeface is a free in-browser celebrity look alike generator. Your selfie is matched on your own device — photos are never uploaded. Learn who we are.",
+  "h1": "About Lookalikeface",
+  "heroText": "Lookalikeface is a free, in-browser celebrity look alike generator: you upload a selfie, and within seconds you get a ranked list of celebrity matches with similarity percentages. There is no sign-up and no app to install. This page explains what the tool does, how it reaches a result, and who is behind it.",
+  "ctas": [
+    {
+      "label": "Try the generator",
+      "href": "/celebrity-look-alike-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What lookalikeface.com is",
+      "body": "Lookalikeface answers one question — what celebrity do I look like? — with a working tool rather than an article about one. You open the [celebrity look alike generator](/celebrity-look-alike-generator/), add a photo, and get a ranked result: named celebrities, ordered by how closely their faces measure against yours, each with a similarity percentage. The result is a card you can save or share. If you want the longer answer to the question first — which photo to use, how to read the ranking — the [what celebrity do I look like](/what-celebrity-do-i-look-like/) guide covers that."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a result is made",
+      "body": "The match is computed entirely on your own device. When your photo loads, a face model running in your browser places landmarks across your face — eyes, nose, jawline — and turns that geometry into a numeric face descriptor. That descriptor is compared against a celebrity library bundled with the page, the closest profiles are ranked, and the top of that ranking is your result. Your photo is never uploaded: detection, measurement and comparison all happen in the memory of your browser, and a network check before every release confirms the page sends no photo traffic anywhere. The step-by-step detail is in [how does a celebrity look alike work](/how-does-celebrity-look-alike-work/)."
+    },
+    {
+      "id": "free-promise",
+      "title": "What you get free",
+      "body": "The core tool is free to use without an account: no sign-up to try it, and no watermark on your results. Every match runs on your device, so giving you another match costs the site nothing — which is what keeps the free promise simple to keep."
+    },
+    {
+      "id": "full-report",
+      "title": "The optional paid upgrade",
+      "body": "If you want more from a result, there is a single paid option: a $9.99 Full Report that adds more matches, a breakdown of how your features compare, and a PDF you can download and keep. The free match stays exactly as described above — the report is an add-on, never a gate."
+    },
+    {
+      "id": "who-made-it",
+      "title": "Who made it, and why",
+      "body": "Lookalikeface was built by a small independent team who kept running into the same frustration: every lookalike tool either took your photo off your device before showing anything, or put a sign-up in the way. The answer to \"what celebrity do I look like\" should take seconds and cost nothing, and it shouldn't require handing over a photo of your face. So we built the tool we wanted to use: your photo never leaves your device, results you can share, and the method written out openly so you can check how a result is reached rather than take it on faith. It's entertainment-grade matching — a fun comparison, honestly labeled as one — not a scientific assessment of your face."
+    },
+    {
+      "id": "contact",
+      "title": "Questions, feedback, corrections",
+      "body": "If a result looks wrong to you, if you've spotted a bug, or if you're a rights-holder with a question about the library, we want to hear it. Reach us through the [contact page](/contact/) — every message is read by the same people who build the tool."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Lookalikeface affiliated with any of the celebrities in its results?",
+      "answer": "No. The celebrity profiles are reference data used for comparison only, and no celebrity listed in a result has endorsed or taken part in the tool."
+    },
+    {
+      "question": "Is there a Lookalikeface app?",
+      "answer": "No, and there is nothing to install. Lookalikeface is a website, so the generator runs in a normal browser on desktop or mobile."
+    }
+  ]
+}
