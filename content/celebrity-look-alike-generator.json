@@ -67,7 +67,7 @@
       "items": [
         {
           "title": "What a generator does",
-          "body": "It edits or synthesizes an image, putting your face on a star's body or blending the two. That is what other generator tools do — not this site's tool. Your photo never leaves your device."
+          "body": "It edits or synthesizes an image, putting your face on a star's body or blending the two. That is what other generator tools do — not this site's tool. Every step you watch on screen here, from upload to ranked list, is a measurement step; no compositing or retouching happens at any point in the run."
         },
         {
           "title": "What this site does",
@@ -137,15 +137,15 @@
   "faq": [
     {
       "question": "Is the celebrity look alike generator really free?",
-      "answer": "Yes. Every match runs in your browser and costs nothing — no account, no email, no trial to cancel."
+      "answer": "Yes. This page is a free celebrity look alike generator: there is no upload step, no account and no trial to cancel, because the whole run happens in this page on your own device. You can match as many selfies as you like without paying anything — the only paid product on the site is the deeper Full Report described on the [pricing page](/pricing/), and it never sits between you and the free match here."
     },
     {
-      "question": "Does it work on my phone?",
-      "answer": "Yes. The tool runs in your browser, so it works the same on a phone as on a computer — take or upload a selfie right from your camera roll and the match still happens on your device."
+      "question": "Does the generator work on a phone?",
+      "answer": "Yes. Take a selfie with the phone's camera or pick one from your camera roll, and the generator runs the same in the mobile browser as on a computer: your face is detected, measured and compared with the celebrity library on the device in your hand. It is one look alike generator online and on mobile — the phone does not get a stripped-down version."
     },
     {
       "question": "Where do my photo and results go?",
-      "answer": "Nowhere. The photo is processed in the tab you have open, and nothing is uploaded or stored. When you close the page, the session is gone."
+      "answer": "Nowhere you cannot see. This celebrity lookalike generator processes your selfie inside the tab you have open — detection, measurement and the library comparison all run in the page, and nothing is uploaded to a server. The results are session-only: close the tab and the photo, the face signatures and the ranked list are gone with it. So if you searched \"find my celebrity look alike\", this page can answer without ever receiving your photo."
     },
     {
       "question": "Are the celebrities in the results connected to this site?",
