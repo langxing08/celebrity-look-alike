@@ -141,8 +141,13 @@ export async function handleEvents(request, env) {
     const sid = typeof item.sid === "string" && item.sid.trim() ? item.sid.trim().slice(0, 100) : null;
     const props = item.props && typeof item.props === "object" && !Array.isArray(item.props) ? { ...item.props } : {};
     // Aggregate mode: no consented session id means no identifier of any kind.
+    // Exception: checkout_open's checkout_id is a random opaque id naming the
+    // checkout attempt, never the person (owner conversion fix
+    // orq_r1ufward1m: expired unpaid checkouts must stay auditable), so it
+    // survives aggregate mode too.
     if (!sid) {
       for (const key of Object.keys(props)) {
+        if (key === "checkout_id") continue;
         if (IDENTIFIER_KEY.test(key)) delete props[key];
       }
       delete props.sid;
