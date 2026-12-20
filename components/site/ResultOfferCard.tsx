@@ -1,16 +1,17 @@
 "use client";
 
 // The result-state offer beside the ranked match list (the funnel's result
-// moment): the OfferCard for the paid Full Report, shown to a signed-out
-// visitor only. Conversion wiring, nothing else:
+// moment): the OfferCard for the paid Full Report, shown to every visitor.
+// Conversion wiring, nothing else:
 //   - price_view — the existing paywall-shown funnel event — fires once per
 //     result, when the card actually becomes visible;
 //   - checkout_start fires when the card's buy button is clicked.
-// A signed-in visitor (and the moments before the shared account read
-// answers) sees nothing, so the free path never changes.
+// The buy path adapts to the visitor's state on its own (a signed-out buyer
+// meets Google sign-in inside /api/pay/checkout, a signed-in buyer goes
+// straight to the hosted page), so this card never gates on account status:
+// gating it hid the button from signed-in visitors (owner-reported bug).
 import { useEffect, useRef, type MouseEvent } from "react";
 import { OfferCard, type PaywallOffer } from "@/components/Paywall";
-import { useAccount } from "@/components/AccountArea";
 import { track } from "@/lib/shipsite-events";
 
 // The pricing contract's one tier (pricing.md §7): id "report" so the card's
@@ -25,14 +26,10 @@ const OFFER: PaywallOffer = {
 };
 
 export function ResultOfferCard({ runKey }: { runKey: string }) {
-  const account = useAccount();
   const holderRef = useRef<HTMLDivElement | null>(null);
   const seenFor = useRef<string | null>(null);
 
-  const show = account.status === "signed-out";
-
   useEffect(() => {
-    if (!show) return;
     const holder = holderRef.current;
     if (!holder) return;
     const emit = () => {
@@ -55,9 +52,7 @@ export function ResultOfferCard({ runKey }: { runKey: string }) {
     );
     observer.observe(holder);
     return () => observer.disconnect();
-  }, [show, runKey]);
-
-  if (!show) return null;
+  }, [runKey]);
 
   // The click bubbles from the card's own checkout anchor (data-shipsite-cta
   // from OfferCard's Checkout). Navigation proceeds — the Worker builds the

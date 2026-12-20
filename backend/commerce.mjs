@@ -183,6 +183,7 @@ export async function handlePayCheckout(request, env) {
   // attempt number so the next owner test is diagnosable from the logs.
   let checkoutUrl = null;
   let sessionId = null;
+  let createError = null;
   for (let attempt = 1; attempt <= 2; attempt++) {
     let checkout = null;
     try {
@@ -197,7 +198,8 @@ export async function handlePayCheckout(request, env) {
         orderMerchantExternalId: orderId,
       });
     } catch (error) {
-      console.error(`[pay] checkout create attempt ${attempt} threw: ${error?.message ?? error} (order=${orderId})`);
+      createError = String(error?.message ?? error);
+      console.error(`[pay] checkout create attempt ${attempt} threw: ${createError} (order=${orderId})`);
     }
     checkoutUrl = checkout?.checkoutUrl ?? null;
     sessionId = checkout?.sessionId ?? null;
@@ -208,10 +210,18 @@ export async function handlePayCheckout(request, env) {
     } catch { /* logging must never break the redirect */ }
   }
   if (!checkoutUrl || !sessionId) {
+    // The provider failure is classified into one fixed reason code so the
+    // pricing page can tell the visitor exactly what happened — a persistent
+    // store-approval problem (Waffo rejects live sessions until the store is
+    // approved for production payments) is not "usually momentary". Only the
+    // literal code travels in the redirect, never provider text (P51).
+    const reason = /not approved for production/i.test(createError ?? "")
+      ? "store_not_approved"
+      : "create";
     try {
-      await recordSiteEvent(env, "checkout_unavailable", { stage: "create", plan: tier.tier, order: orderId });
+      await recordSiteEvent(env, "checkout_unavailable", { stage: "create", plan: tier.tier, order: orderId, reason });
     } catch { /* logging must never break the redirect */ }
-    return redirect(unavailableTarget, origin);
+    return redirect(`${PRICING_PATH}?checkout=unavailable&plan=${tier.tier}&reason=${reason}`, origin);
   }
   await env.DB.prepare(
     `UPDATE shipsite_orders SET provider_session_id = ?2, updated_at = ?3 WHERE id = ?1`,

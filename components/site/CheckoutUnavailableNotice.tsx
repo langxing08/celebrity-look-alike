@@ -12,11 +12,13 @@
 import { useEffect, useState } from "react";
 
 export function CheckoutUnavailableNotice() {
-  const [show, setShow] = useState<"none" | "sign_in" | "checkout">("none");
+  const [show, setShow] = useState<"none" | "sign_in" | "checkout" | "checkout_store">("none");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("sign_in") === "failed") setShow("sign_in");
-    else if (params.get("checkout") === "unavailable") setShow("checkout");
+    else if (params.get("checkout") === "unavailable") {
+      setShow(params.get("reason") === "store_not_approved" ? "checkout_store" : "checkout");
+    }
   }, []);
   if (show === "none") return null;
   return (
@@ -24,7 +26,9 @@ export function CheckoutUnavailableNotice() {
       <p className="ss-hint">
         {show === "sign_in"
           ? "Google sign-in did not complete, so checkout could not start. You can try again:"
-          : "Secure checkout could not be opened just now — this is usually momentary. You can try again:"}
+          : show === "checkout_store"
+            ? "Checkout isn't open yet: our payment provider hasn't switched this store on for live payments. Nothing was charged. Please try again later:"
+            : "Secure checkout could not be opened just now — this is usually momentary. You can try again:"}
       </p>
       <p className="ss-doc-cta">
         <a className="ss-primary-link" href="/api/pay/checkout?plan=report">Try checkout again — Full Report, $9.99</a>
