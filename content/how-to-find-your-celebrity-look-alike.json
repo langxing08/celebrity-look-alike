@@ -178,7 +178,7 @@
     },
     {
       "question": "Can I use photos from a few years ago?",
-      "answer": "Yes. The match reads the face in whatever photo you give it, and a well-lit frontal photo from a few years back runs fine. Just remember the result reflects the face in that photo — today's photo gives today's answer."
+      "answer": "Yes. The [Photos that work beyond selfies](#photos-beyond-selfies) section above compares the three common sources and what each gives the detector. One practical addition: a haircut, new glasses or the years in between can reorder the field, so quote a result with the photo it came from — and retest if the face has changed a lot since."
     }
   ]
 }

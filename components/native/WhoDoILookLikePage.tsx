@@ -1,4 +1,57 @@
-// The who-do-i-look-like page: the same shipped celebrity-match engine as the
+// Companion tables for the four prose sections, so no section reads as a
+// lone half-width column: each aside restates only facts the section's own
+// copy already makes, in the order a visitor meets them.
+function asideTable(caption: string, rows: [string, string][]) {
+  return (
+    <div className="ss-scroll" tabIndex={0}>
+      <table>
+        <caption className="ss-small">{caption}</caption>
+        <tbody>
+          {rows.map(([key, value]) => (
+            <tr key={key}>
+              <th scope="row">{key}</th>
+              <td>{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function sectionAside(id: string) {
+  if (id === "the-ranked-answer") {
+    return asideTable("One photo's path through the ranking", [
+      ["Find the face", "detection locates the face in your photo"],
+      ["Build the signature", "its measurements become a string of numbers, not a picture"],
+      ["Score the field", "the signature is scored against the reference library of celebrity faces"],
+      ["Rank the list", "the closest names come back in order, each with its percentage"],
+    ]);
+  }
+  if (id === "go-deeper") {
+    return asideTable("The input, in brief", [
+      ["Photo", "one clear, front-facing shot"],
+      ["Light", "good light, no sunglasses"],
+      ["Wait", "the ranked field usually comes back in a few seconds"],
+      ["Next", "photo tips below; every step in order in the how-to guide"],
+    ]);
+  }
+  if (id === "what-changes-it") {
+    return asideTable("What each condition moves", [
+      ["Lighting", "changes how strongly your features read"],
+      ["Angle", "hides some measurements and exaggerates others"],
+      ["Expression", "moves the very landmarks being measured"],
+    ]);
+  }
+  if (id === "honest-limits") {
+    return asideTable("What this tool is not", [
+      ["An identifier", "it has no idea who you are"],
+      ["Beyond resemblance", "it reads nothing else from your face"],
+      ["Wider than its library", "the ranking is only as wide as the celebrity reference library"],
+    ]);
+  }
+  return undefined;
+}
 // homepage and /what-celebrity-do-i-look-like/, preset for the broader
 // "who do I look like" question — tool first, approved copy after.
 
@@ -48,7 +101,7 @@ export default function WhoDoILookLikePage() {
         </HeroTool>
 
         {sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={sectionAside(section.id)}>
             {section.items?.length
               ? (
                 <Points

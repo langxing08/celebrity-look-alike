@@ -88,8 +88,15 @@
       "id": "honest-limits",
       "title": "One face, honestly many answers",
       "body": "This is an entertainment tool, and it keeps its promises modest. It does not identify you — it has no idea who you are — and it does not read your face for anything beyond resemblance. The ranking is only as wide as the celebrity reference library it compares against, so the honest reading of any result is: of these faces, these are the nearest.",
-      "paras": [
-        "If what you actually want is a verdict on one specific comparison — a friend's claim, a comment under your photo — the ranking is the wrong instrument, and the [face similarity test](/face-similarity-test/) is the right one: it measures your face against a single photo you choose and gives that pair its own score. And when you want to know what the celebrity reference library behind any ranking actually contains, the [celebrity look alike database](/celebrity-look-alike-database/) guide breaks down what tools really match against and how to check a database's size and sources."
+      "items": [
+        {
+          "title": "Need a verdict on one specific comparison?",
+          "body": "A friend's claim, a comment under your photo — the ranking is the wrong instrument, and the [face similarity test](/face-similarity-test/) is the right one: it measures your face against a single photo you choose and gives that pair its own score."
+        },
+        {
+          "title": "Want to know what the library actually contains?",
+          "body": "The [celebrity look alike database](/celebrity-look-alike-database/) guide breaks down what tools really match against and how to check a database's size and sources."
+        }
       ]
     },
     {
