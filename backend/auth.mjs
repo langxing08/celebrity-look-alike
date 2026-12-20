@@ -140,7 +140,11 @@ export async function handleGoogleCallback(request, env) {
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`,
   ).bind(sid, String(profile.sub), String(profile.email), profile.name ? String(profile.name) : null, profile.picture ? String(profile.picture) : null, new Date(now).toISOString(), new Date(now + SESSION_TTL_MS).toISOString()).run();
   const sessionCookie = encodeCookie(SESSION_COOKIE, sid, Math.floor(SESSION_TTL_MS / 1000));
-  return redirect(returnTo, origin, [["Set-Cookie", sessionCookie], ["Set-Cookie", clearState]]);
+  // orq_r143bs1zkz: AccountArea reads document.cookie for this non-HttpOnly
+  // hint before calling /api/auth/me — without it the returned page reads as
+  // signed out even though the HttpOnly session cookie was set.
+  const hintCookie = `shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`;
+  return redirect(returnTo, origin, [["Set-Cookie", sessionCookie], ["Set-Cookie", hintCookie], ["Set-Cookie", clearState]]);
 }
 
 export async function handleAuthMe(request, env) {
@@ -181,5 +185,8 @@ export async function handleAuthLogout(request, env) {
   return json({ ok: true }, 200, [[
     "Set-Cookie",
     `${SESSION_COOKIE}=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0`,
+  ], [
+    "Set-Cookie",
+    "shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0",
   ]]);
 }
