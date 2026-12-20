@@ -1,7 +1,8 @@
 {
   "title": "How Does a Celebrity Look Alike Work? Face Match Explained",
-  "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your browser.",
+  "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your device.",
   "h1": "How Does a Celebrity Look Alike Tool Work?",
+  "updated": "18 December 2026",
   "heroText": "Every celebrity lookalike tool runs the same basic job: it turns your face into numbers, compares those numbers with a celebrity's, and shows you the closest match. This page walks through exactly what happens when you run the [free celebrity lookalike generator](/celebrity-look-alike-generator/) — and why the whole thing happens inside your browser, never on a server.",
   "ctas": [
     {
@@ -12,9 +13,9 @@
   ],
   "sections": [
     {
-      "id": "the-four-steps",
+      "id": "the-pipeline",
       "title": "The four steps, from photo to result",
-      "body": "When you upload a selfie, the tool runs a short pipeline. Every step happens in your browser — there is no upload to a server and no waiting in a queue.",
+      "body": "When you upload a selfie, the tool runs a short pipeline. Every step happens in your browser — there is no upload to a server and no waiting in a queue. For the visitor's-eye version of this pipeline — which photo to take and how to read the ranked result — see [how to find your celebrity look alike](/how-to-find-your-celebrity-look-alike/).",
       "items": [
         {
           "title": "1. Upload",
@@ -42,7 +43,7 @@
     {
       "id": "how-matching-works",
       "title": "How your measurements are matched to celebrities",
-      "body": "Celebrity faces are prepared the same way ahead of time: each reference photo becomes a pre-computed celebrity descriptor in the tool's library. Matching is then a distance calculation. The tool measures how far your face descriptor sits from each celebrity descriptor — the smaller the distance, the more alike the two faces — and ranks the library by that distance. The profiles at the top of that ranking are the matches you see. Because the library is bundled with the page, this comparison never leaves your browser either."
+      "body": "Celebrity faces are prepared the same way ahead of time: each reference photo becomes a pre-computed celebrity descriptor in the tool's library. Matching is then a distance calculation. The tool measures how far your face descriptor sits from each celebrity descriptor — the smaller the distance, the more alike the two faces — and ranks the library by that distance. The profiles at the top of that ranking are the matches you see. Because the library is bundled with the page, this comparison never leaves your device either."
     },
     {
       "id": "what-the-score-means",
@@ -50,7 +51,7 @@
       "body": "The score you see with each match is a closeness measure: how near your face descriptor sits to that celebrity's descriptor in the numeric space the model uses. That is all it is. It is not a beauty rating, not a percentage of how much of your face matches, and not an accuracy figure — no tool can honestly produce one of those, and this one doesn't claim to. A high score means the two faces measure closely by this method; a lower one means the model sees more distance. Read it as a fun comparison, and the higher-ranked match as the model's best guess among the profiles it knows."
     },
     {
-      "id": "photo-quality",
+      "id": "why-results-differ",
       "title": "Why lighting, angle and photo quality change results",
       "body": "Because everything starts with detection, the quality of your photo decides how clean the landmarks — and therefore the descriptor — will be. This is the same guidance the generator shows next to the upload area:",
       "items": [
@@ -74,13 +75,13 @@
     },
     {
       "id": "why-browser-not-server",
-      "title": "Why your photo never leaves your browser",
+      "title": "Why your photo never leaves your device",
       "body": "Everything described above — detection, measurement, comparison, result — runs in memory on your own device. Your photo is never uploaded, nothing is stored, and no server ever sees it. This is not a promise bolted on top of a server pipeline; it is how the tool is built, and it is audited with a zero-upload network check before every release to confirm the page makes no photo traffic at all. The full detail is in the [privacy policy](/privacy/)."
     },
     {
-      "id": "limits",
+      "id": "what-it-gets-wrong",
       "title": "Honest limits — and how to get a better match",
-      "body": "This is entertainment-grade matching: a fun answer to the question the [what celebrity do I look like](/what-celebrity-do-i-look-like/) tool is built for, not a scientific assessment of your face. A few things worth knowing: the reference library has grown over time, so a match is only as good as the celebrities it can compare against; results can vary between photos of the same person, for the photo-quality reasons above; and no tool in this category can honestly quote an accuracy rate — including this one. The practical upside is that a better photo reliably gives a cleaner match. When you're ready, head to the [celebrity lookalike generator](/celebrity-look-alike-generator/) and try it with your best-lit frontal selfie."
+      "body": "This is entertainment-grade matching: a fun answer to the question the [what celebrity do I look like](/what-celebrity-do-i-look-like/) tool is built for, not a scientific assessment of your face. A few things worth knowing: the reference library has grown over time, so a match is only as good as the celebrities it can compare against — what those libraries contain, and how to check a database's size and sources, is covered in the [celebrity look alike database](/celebrity-look-alike-database/) guide; results can vary between photos of the same person, for the photo-quality reasons above; and no tool in this category can honestly quote an accuracy rate — including this one. The practical upside is that a better photo reliably gives a cleaner match. When you're ready, head to the [celebrity lookalike generator](/celebrity-look-alike-generator/) and try it with your best-lit frontal selfie."
     }
   ],
   "faq": [
