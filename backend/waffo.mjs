@@ -30,6 +30,13 @@ export function paymentContext(env) {
 function signedHeaders(ctx, path, body) {
   const ts = Date.now().toString();
   const digest = createHash("sha256").update(body).digest("base64");
+  // The idempotency key must be alphanumeric only: the Waffo gateway rejects a
+  // key containing base64 characters ("+", "/", "=") with 400 "Invalid
+  // idempotency key format", which failed most create-session calls (probe:
+  // 7 of 8 attempts) and sent the buyer back to /pricing?checkout=unavailable.
+  // Hex digest slice is alphanumeric and still deterministic per body, so the
+  // Worker's own retry reuses the same key and returns the first session.
+  const idempotencyKey = createHash("sha256").update(body).digest("hex").slice(0, 32);
   const signer = createSign("RSA-SHA256");
   signer.update(`POST\n${path}\n${ts}\n${digest}`);
   return {
@@ -37,7 +44,7 @@ function signedHeaders(ctx, path, body) {
     "x-merchant-id": ctx.merchantId,
     "x-timestamp": ts,
     "x-signature": signer.sign(ctx.privateKey, "base64"),
-    "x-idempotency-key": digest.slice(0, 32),
+    "x-idempotency-key": idempotencyKey,
     "x-api-version": "2026-01-01",
   };
 }
