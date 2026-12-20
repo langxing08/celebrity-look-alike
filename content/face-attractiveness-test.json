@@ -4,7 +4,7 @@
   "h1": "Face Attractiveness Test: What Symmetry and Proportion Can Honestly Tell You",
   "heroText": "This page will not tell you how attractive you are — no tool honestly can. What it can tell you is what your face's symmetry and proportion measure. The site does not score faces, and nothing here is medical or cosmetic advice: the measurement is entertainment framing, full stop.",
   "ctas": [],
-  "toolTagline": "An on-site, in-browser face-measuring engine: this page gives the symmetry and proportion readings directly — your photo is never uploaded and never leaves your browser.",
+  "toolTagline": "An on-site, in-browser face-measuring engine: this page gives the symmetry and proportion readings directly — your photo is never uploaded and never leaves your device.",
   "updated": "16 December 2026",
   "sections": [
     {
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "id": "what-you-can-measure-here",
+      "id": "what-tests-measure",
       "title": "What the symmetry measurement actually reads",
       "body": "In plain words, the engine works through your photo in steps, entirely on your own device:",
       "items": [
@@ -46,6 +46,21 @@
         {
           "title": "It hands you the readings, uninterpreted",
           "body": "The readout is raw geometry from one photo. The tool stops there on purpose; the sections below cover what the numbers can and cannot be used for."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-does",
+      "title": "What this site measures instead",
+      "body": "This site's engine was built to answer a different question: which well-known faces does yours resemble? It compares your face signature with a reference library and returns ranked matches with similarity scores — resemblance, not attractiveness.",
+      "items": [
+        {
+          "title": "Useful, and honest about it",
+          "body": "Resemblance has a real use: a reference face for hair, styling or a character. A beauty percentile does not."
+        },
+        {
+          "title": "Free to try",
+          "body": "The match runs in your browser with no sign-up, and your photo never leaves your device. If you want the numbers behind it, see [how the score works](/face-similarity-test/)."
         }
       ]
     },
@@ -111,7 +126,7 @@
       ]
     },
     {
-      "id": "why-no-attractiveness-score",
+      "id": "limits",
       "title": "What it cannot tell you",
       "body": "Symmetry and proportion are far from the whole of attractiveness. Expression, style and character — the things people actually respond to in a face — are not in the numbers. A reading that your left and right sides are well aligned tells you one geometric fact about one photo; that is all it ever tells you.",
       "items": [

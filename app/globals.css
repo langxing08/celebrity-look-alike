@@ -386,6 +386,17 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 .ss-chip:active { transform: translateY(1px); }
 
 .ss-matches { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+/* The ranked list beside its result-state offer card (signed-out visitors):
+   one column whenever no card renders (signed-in, loading, other pages). */
+.ss-result-duo { display: flex; flex-direction: column; gap: var(--space-s, 12px); }
+@media (min-width: 901px) {
+  .ss-result-duo:has(> [data-shipsite-paywall]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+    align-items: start;
+    gap: var(--space-m, 16px);
+  }
+}
 .ss-match {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto;
@@ -494,8 +505,42 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 
 .ss-primary:where(:hover, :focus-visible) { background: var(--accent-deep); }
 .ss-primary:active { background: var(--accent-press); transform: translateY(1px); }
-/* Not ready: the same fill and hue, faded — never greyed out. */
+/* Not ready: the same fill and hue, faded — never greyed out.
+   On the match tool's first screen the still-unavailable action instead steps
+   back to a quiet outline: the step a visitor can actually take — picking the
+   file — carries the strongest size and contrast, and the gold fill moves to
+   this button only once a photo is chosen (post-launch recheck,
+   ver_4a5b0a9a: a disabled action dominated the file picker at 1440px). */
 .ss-primary[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.ss-tool-match .ss-primary[aria-disabled="true"] {
+  opacity: 1;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+}
+.ss-tool-match .ss-primary[aria-disabled="true"]:where(:hover, :focus-visible) {
+  background: transparent;
+}
+.ss-tool-match .ss-primary[aria-disabled="true"]:active {
+  background: transparent;
+  transform: none;
+}
+/* The idle picker's button takes the primary's size and gold fill; after a
+   photo is chosen the emphasis hands back — the button returns to its
+   .ss-secondary face and the primary action takes the gold. */
+.ss-tool-match .ss-drop:not(.has-photo) .ss-secondary {
+  min-block-size: 3.5rem;
+  padding-inline: var(--space-l, 24px);
+  font-weight: 700;
+  background: var(--accent);
+  border-color: var(--accent-deep);
+  color: var(--on-accent);
+}
+.ss-tool-match .ss-drop:not(.has-photo) .ss-secondary:where(:hover, :focus-visible) {
+  background: var(--accent-deep);
+  border-color: var(--accent-press);
+  color: var(--on-accent);
+}
 a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 .ss-secondary:where(:hover, :focus-visible) { border-color: var(--accent); background: var(--accent-soft); }
 .ss-secondary:active { transform: translateY(1px); }
@@ -594,11 +639,17 @@ a.ss-primary:where(:hover, :focus-visible) { color: var(--on-accent); }
 
 /* Header: quiet bar on the page ground; the nav links sit close together
    at the right (the kit lays the row out), the current page in gold. */
+.ss-header-nav {
+  /* keep the links grouped (24-48px apart) beside the logo instead of
+     spreading across the bar at wide viewports */
+  gap: 32px;
+}
 .ss-header-nav a {
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
   padding: 10px 10px;
   border-radius: 8px;
   transition: color 0.15s var(--ease);
@@ -764,4 +815,36 @@ main:has([data-capability="celebrity-match"]) .ss-section[data-reading]:not([dat
 main:has(> article.doc-body) .ss-section[data-reading]:not([data-brief]) > .ss-container {
   grid-column: feature;
   margin-inline: 0;
+}
+
+/* One-click example run: the example button in the drop area keeps its
+   secondary face even while the idle picker takes the gold fill (one
+   primary entry, P39), and the credit line and run note stay small and
+   quiet beside the tool (attribution: P37/P47). */
+.ss-drop .ss-example { margin-block-start: var(--space-xs, 8px); }
+.ss-tool-match .ss-drop:not(.has-photo) .ss-secondary.ss-example {
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-m, 16px);
+  font-weight: 600;
+  background: transparent;
+  border-color: var(--accent-line);
+  color: var(--accent-strong);
+}
+.ss-tool-match .ss-drop:not(.has-photo) .ss-secondary.ss-example:where(:hover, :focus-visible) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.ss-example-credit {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.ss-example-credit a { color: var(--accent-strong); }
+.ss-example-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  border-inline-start: 3px solid var(--accent-line);
+  padding-inline-start: 10px;
 }
