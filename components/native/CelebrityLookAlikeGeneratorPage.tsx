@@ -26,6 +26,8 @@ type SectionRow = {
 type GeneratorContent = {
   h1: string;
   heroText: string;
+  /** The date the page's own copy was last reviewed, shown near the page's end. */
+  updated?: string;
   sections: SectionRow[];
   faq: { question: string; answer: string }[];
 };
@@ -55,7 +57,7 @@ export default function CelebrityLookAlikeGeneratorPage() {
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             {section.table
               ? (
-                <div className="ss-scroll">
+                <div className="ss-scroll" tabIndex={0}>
                   <table>
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>
@@ -91,6 +93,12 @@ export default function CelebrityLookAlikeGeneratorPage() {
         {content.faq.length ? (
           <Section id="faq" title="Common questions">
             <Faq items={content.faq} />
+            {content.updated ? (
+              <p className="ss-updated">
+                Last updated:{" "}
+                <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+              </p>
+            ) : null}
           </Section>
         ) : null}
 
