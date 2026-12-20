@@ -107,11 +107,30 @@ export async function handlePayCheckout(request, env) {
       ? ((url.searchParams.get("reason") ?? "").match(/^[a-z_]{1,32}$/)?.[0] ?? "unknown")
       : null;
   const session = await readSessionRow(env, request);
+  // Funnel audit (owner conversion fix orq_r1wxsq041a, recovery orq_r1ufward1m):
+  // every entry into the paid checkout records checkout_open in the same
+  // shipsite_events sink the client kit's cta_click/task events use. The
+  // checkout id is a stable anonymous attempt id — a fresh UUID, or the one
+  // minted before a Google sign-in hop and carried back in the query (a
+  // strict-UUID match only) — so rendered / login_required rows and the
+  // persisted order can be tied together and expired unpaid checkouts
+  // audited later. It names the attempt, never the person, and never steers
+  // a redirect (P51).
+  const carriedCheckoutId =
+    (url.searchParams.get("co") ?? "").match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)?.[0] ?? null;
+  const checkoutId = carriedCheckoutId ?? randomUUID();
+  const openedAt = new Date().toISOString();
   try {
     await recordSiteEvent(env, "checkout_entered", {
       plan: tier.tier,
       hadSession: Boolean(session),
       signInFailReason,
+    }, session?.sid);
+    await recordSiteEvent(env, "checkout_open", {
+      reason: "checkout_page_rendered",
+      checkout_id: checkoutId,
+      ts: openedAt,
+      plan: tier.tier,
     }, session?.sid);
   } catch { /* logging must never break checkout */ }
   if (session) {
@@ -124,15 +143,33 @@ export async function handlePayCheckout(request, env) {
   } else {
     // A signed-out buyer signs in first and comes straight back to this same
     // checkout: the return address is the literal /api/pay/checkout path with
-    // only the already-validated plan name (and, on a retry, the validated
-    // failure reason) carried through — never request data (P51).
+    // only the already-validated plan name, the validated failure reason (on a
+    // retry) and the attempt id minted above carried through — never request
+    // data (P51).
+    try {
+      await recordSiteEvent(env, "checkout_open", {
+        reason: "login_required",
+        checkout_id: checkoutId,
+        ts: new Date().toISOString(),
+        plan: tier.tier,
+      });
+    } catch { /* logging must never break the redirect */ }
     const returnTo = signInFailReason
-      ? `/api/pay/checkout?plan=${plan}&sign_in=failed&reason=${signInFailReason}`
-      : `/api/pay/checkout?plan=${plan}`;
+      ? `/api/pay/checkout?plan=${plan}&sign_in=failed&reason=${signInFailReason}&co=${checkoutId}`
+      : `/api/pay/checkout?plan=${plan}&co=${checkoutId}`;
     console.error(`[pay] no session: redirecting to Google sign-in, returnTo=${returnTo}`);
     return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`, origin);
   }
-  const orderId = randomUUID();
+  // The attempt id minted at entry becomes the order id (bound to the buyer
+  // session, project, tier and amount below), so one id joins the audit chain
+  // from buy_click through an expired unpaid order. A carried id is adopted
+  // only when no order already holds it: a replayed or forged ?co= must never
+  // collide with a persisted order and turn this route into a 5xx.
+  let orderId = randomUUID();
+  if (carriedCheckoutId) {
+    const clash = await env.DB.prepare(`SELECT id FROM shipsite_orders WHERE id = ?1`).bind(carriedCheckoutId).first();
+    if (!clash) orderId = carriedCheckoutId;
+  }
   const now = new Date().toISOString();
   await env.DB.prepare(
     `INSERT INTO shipsite_orders (id, project, store_id, mode, tier, period, amount_usd, currency, buyer_sid, buyer_email, status, created_at, updated_at)
