@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "wrong-result",
       "title": "What you can write about",
       "body": "One kind of message per form, so it can be acted on quickly.",
       "items": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "id": "what-to-include",
+      "id": "billing",
       "title": "What to include",
       "body": "One short paragraph per message is enough if it carries these details.",
       "items": [
@@ -58,7 +58,12 @@
       ]
     },
     {
-      "id": "limits",
+      "id": "privacy",
+      "title": "Privacy and your photo",
+      "body": "The tool runs in your browser: your photo never leaves your device, so there is no photo of yours stored here to delete. If you write to us, we keep only the name, email and message you sent, and use them to answer you. Not sure where your question belongs? [About Lookalikeface](/about/) explains what the tool does and who runs it."
+    },
+    {
+      "id": "cannot-help",
       "title": "What this site cannot help with",
       "body": "Some requests the site is not the right place for:",
       "items": [
