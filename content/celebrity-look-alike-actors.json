@@ -1,13 +1,14 @@
 {
   "title": "Celebrity Look Alike: Actor Lookalike Finder for Your Selfie",
   "description": "Find which actor you look like. Celebrity Look Alike matches your selfie against well-known actors in your browser — free, no sign-up, photo never uploaded.",
-  "updated": "18 December 2026",
+  "updated": "21 December 2026",
   "h1": "Actor Lookalike Finder — See Which Actor You Look Like",
+  "toolBlurb": "Our face match tool is limited to the actor library for results: upload a photo and get your ranked actor matches straight away.",
   "heroText": "This page runs the Celebrity Look Alike match against the actors in the reference library. Add one selfie and you get your closest actor matches, each with a face similarity score. It runs in your browser, it is free, and your photo never leaves your device.",
   "ctas": [
     {
       "label": "Upload a selfie and see your actor match",
-      "href": "/",
+      "href": "#actor-match",
       "primary": true
     },
     {
@@ -18,43 +19,13 @@
   ],
   "sections": [
     {
-      "id": "library-difference",
-      "title": "Actor library vs the full match",
-      "body": "The same matching engine powers both, so what changes is only the set of faces it compares you with. Competing finders run the same kind of comparison their own way.",
-      "items": [
-        {
-          "title": "Other finders, same idea",
-          "body": "[SkinPal's celebrity test](https://skinpalai.app/tools/celebrity-look-alike), for example, matches your face against 600 well-known people on-device, free and without sign-up (read 13 Dec 2026). Libraries differ between sites, so every result is that library's best answer, not a universal one."
-        }
-      ]
-    },
-    {
-      "id": "who-this-suits",
-      "title": "Who this page suits",
-      "body": "One screen, three kinds of visitors:",
-      "items": [
-        {
-          "title": "Film and TV fans",
-          "body": "You want the fun answer for a watch-party or a group chat, and it has to be an actor, not a random famous face."
-        },
-        {
-          "title": "Profile and cosplay picks",
-          "body": "An actor match with a similar face shape gives you a reference for hair, styling or a character to aim at."
-        },
-        {
-          "title": "The curious",
-          "body": "You already ran the full match and want to see how the answer changes when only actors compete."
-        }
-      ]
-    },
-    {
-      "id": "library-size",
-      "title": "How big is the actor library, and where does it come from",
-      "body": "The actor library is a fixed set of 11 well-known film and TV actors — five women, six men. Each actor's reference face was measured once from a publicly available portrait, and those measurements ship with the tool, so the library is the same for every visitor on every run.",
+      "id": "actor-library",
+      "title": "Who the actor library covers",
+      "body": "The actor library is a fixed set of 11 well-known film and TV actors — five women, six men. Each actor's reference face was measured once from a publicly available portrait, and those measurements ship with the tool, so the library is the same for every visitor on every run. The match here compares you with actors only: the full celebrity look alike match on the home page runs the same engine against one more face — a musician — who never appears in the actor match.",
       "items": [
         {
           "title": "One entry per actor",
-          "body": "Every entry is a working film or TV actor whose career runs from the 1980s to today. The full celebrity look alike library behind the home page holds one more face — a musician — but she never appears in the actor match."
+          "body": "Every entry is a working film or TV actor whose career runs from the 1980s to today, from North America, the United Kingdom, Australia and Malaysia."
         },
         {
           "title": "Measured once, shipped with the page",
@@ -62,14 +33,13 @@
         },
         {
           "title": "Free to run, nothing to sign",
-          "body": "To find your actor look alike you add one selfie and the comparison runs on your device. This actor look alike is free — there is no account, and the photo is never uploaded or stored."
+          "body": "To find your actor look alike you add one selfie and the comparison runs on your device. This actor lookalike finder is free — there is no account, and the photo is never uploaded or stored."
+        },
+        {
+          "title": "Other finders, same idea",
+          "body": "[SkinPal's celebrity test](https://skinpalai.app/tools/celebrity-look-alike), for example, matches your face against 600 well-known people on-device, free and without sign-up (read 13 Dec 2026). Libraries differ between sites, so every result is that library's best answer, not a universal one."
         }
-      ]
-    },
-    {
-      "id": "library-makeup",
-      "title": "What's in the library: regions, genders, eras",
-      "body": "Here is the whole actor set, so you can see who a match on this page can name before you upload anything: five women and six men from North America, the United Kingdom, Australia and Malaysia, with careers running from the 1980s to today.",
+      ],
       "table": {
         "caption": "The actor library, in full",
         "headers": ["Actor", "Known for", "Home region", "Career from"],
@@ -89,47 +59,27 @@
       }
     },
     {
-      "id": "actors-only-match",
-      "title": "Actors only: what changes in the match",
+      "id": "how-to-read-actor-results",
+      "title": "How to read your actor match results",
       "body": "One thing changes and one thing does not: the measuring and scoring are the same engine that powers the full celebrity look alike match — only the names shown are filtered to actors.",
       "items": [
         {
           "title": "The engine is identical",
-          "body": "Your photo is measured on your device: face detection first, then the facial features, then a descriptor compared with every reference face. Nothing in that pipeline differs between this page and the home page."
+          "body": "Your photo is measured on your device: face detection first, then the facial features, then a descriptor compared with every reference face. Nothing in that pipeline differs between this page and the home page, so a given actor's percentage is the same one the full match would give them."
         },
         {
           "title": "The ranked list draws only from actors",
-          "body": "Scores are worked out across the whole reference library, then the list is filtered, so a musician is never named here however close the geometry — and the percentage next to a given actor is the same one the full match would give them."
+          "body": "Scores are worked out across the whole reference library, then the list is filtered, so a musician is never named here however close the geometry. If the face you resemble most in the whole library is not an actor, your top actor match here scores lower than your overall best — run the full match to see the unfiltered ranking."
         },
         {
-          "title": "The closest face can sit outside the set",
-          "body": "If the face you resemble most in the whole library is not an actor, your top actor match here scores lower than your overall best. Run the full match to see the unfiltered ranking."
+          "title": "Read the score as distance, not probability",
+          "body": "A low best score means your face is closer to someone outside the actor set; a name far down the table is a distant resemblance at best. The [step-by-step guide](/how-to-find-your-celebrity-look-alike/) on photo angles and light moves scores more than people expect."
+        },
+        {
+          "title": "What can and cannot come back",
+          "body": "If one of the 11 actors in the table above is your closest geometry, this page names them with a similarity score and the two face regions you share. Musicians, athletes, reality-TV faces and classic-era stars from before the 1980s are not part of the actor library — Rihanna, for example, sits in the full celebrity look alike library but never appears on this page."
         }
-      ]
-    },
-    {
-      "id": "actors-in-and-out",
-      "title": "Actors you can and can't find here",
-      "body": "What the answer can be — and what it never is.",
-      "items": [
-        {
-          "title": "In: the 11 actors in the table above",
-          "body": "If one of them is your closest geometry, this page names them with a similarity score and the two face regions you share."
-        },
-        {
-          "title": "Not in: everyone else",
-          "body": "Musicians, athletes, reality-TV faces and classic-era stars from before the 1980s are not part of the actor library. Rihanna, for example, sits in the full celebrity look alike library but never appears on this page."
-        },
-        {
-          "title": "If your answer has to come from outside the set",
-          "body": "Use the full celebrity look alike match on the home page: it compares you with the whole library, so a musician or any other non-actor can win."
-        }
-      ]
-    },
-    {
-      "id": "real-run",
-      "title": "A real run: one credited sample input and its actual ranked output",
-      "body": "This is the tool's own output, not an illustration: the credited sample photo below was run through this page's actor match, and the table records exactly what the ranked list returned.",
+      ],
       "figure": {
         "src": "/samples/actor-lookalike-sample.jpg",
         "alt": "Credited sample input: official U.S. Navy portrait photograph of Commodore Grace Hopper in uniform",
@@ -148,25 +98,45 @@
         ]
       },
       "paras": [
+        "This is the tool's own output, not an illustration: the credited sample photo above was run through this page's actor match, and the table records exactly what the ranked list returned.",
         "The percentages are the tool's displayed similarity — capped at the top of its scale and stepped down across the list. 34% here reads as \"the least distant face in the actor library for this photo\", not a probability that you look like Michelle Yeoh; the result panel on the page says the same thing in the same words."
       ]
     },
     {
-      "id": "library-updates",
-      "title": "Will new actors be added",
-      "body": "The library changes only when a new version of the site ships, so the answer to \"which actor do I look like\" stays reproducible: the same photo against the same celebrity look alike actors gives the same ranking.",
+      "id": "on-your-phone",
+      "title": "Using the actor match on your phone",
+      "body": "This page's own answer for phones, because most actor-match runs here start from a camera roll:",
       "items": [
         {
-          "title": "Additions ship with a site update",
-          "body": "New actors join through a published update and every visitor gets the same library at the same time. When that happens, the table above changes with the version that ships them."
+          "title": "Add the photo straight from your camera",
+          "body": "Tap the upload area and take a front-facing shot, or pick one from your camera roll — the actor match runs the same either way."
         },
         {
-          "title": "Your photo never teaches it anything",
-          "body": "There is nothing to learn from: no photo is ever uploaded, so no run can add a face to the library. The set you see is the set everyone gets."
+          "title": "The first run loads the face model",
+          "body": "A recent phone finishes a match in seconds; an older or low-power one may take longer on the first run while the 68-point landmark model loads. Every run after that is quick."
         },
         {
-          "title": "Untouched between versions",
-          "body": "No faces are swapped or re-measured quietly between releases, so a match you quote today still checks out against the version you ran it on."
+          "title": "Same library, same ranking",
+          "body": "Phone and desktop run the same bundled actor library and the same engine, so the ranking you quote from your phone is the ranking anyone gets — on any device, on this version of the page."
+        }
+      ]
+    },
+    {
+      "id": "photos-and-privacy",
+      "title": "Your photo and your privacy",
+      "body": "What this page does with the photo you give it, in this page's own words:",
+      "items": [
+        {
+          "title": "Nothing is uploaded",
+          "body": "Detection, measurement and comparison all happen in your browser using browser face recognition — the detector and 68-point landmark model come from the open-source [face-api](https://github.com/vladmandic/face-api) library — and nothing is sent to a server."
+        },
+        {
+          "title": "Close the tab and the match is gone",
+          "body": "Because the run never leaves your device, there is no server copy to request, no upload log and nothing kept once you close the page."
+        },
+        {
+          "title": "That is why there is no sign-up",
+          "body": "The page works without an account because there is nothing to store: no profile, no saved photos, no history — the actor match is free and anonymous on every run."
         }
       ]
     },
@@ -184,7 +154,7 @@
   "faq": [
     {
       "question": "Which actors are in the matching library?",
-      "answer": "The table under \"What's in the library\" is the complete answer — every actor a match on this page can name is listed there, with their region and career era, and no one is added to that set between site versions. A match is only ever as good as the library it comes from: a face whose nearest reference sits far away still gets named, just with a lower similarity score."
+      "answer": "The table under \"Who the actor library covers\" is the complete answer — every actor a match on this page can name is listed there, with their region and career era, and no one is added to that set between site versions. A match is only ever as good as the library it comes from: a face whose nearest reference sits far away still gets named, just with a lower similarity score."
     },
     {
       "question": "Does my photo get uploaded anywhere?",

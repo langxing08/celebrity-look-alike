@@ -61,6 +61,8 @@ function LibraryVsFullTable() {
 type ActorsContent = {
   h1: string;
   heroText: string;
+  /** One line naming the shipped tool, shown under the H1 beside it. */
+  toolBlurb?: string;
   /** The date the page's own copy was last reviewed, shown near the page's end. */
   updated?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
@@ -94,6 +96,7 @@ export default function ActorsPage() {
         <HeroTool
           id="actor-match"
           title={content.h1}
+          lead={content.toolBlurb}
           intro={
             <>
               {content.heroText}
@@ -129,7 +132,7 @@ export default function ActorsPage() {
                     ) : null}
                   </figcaption>
                 </figure>
-              ) : section.id === "library-difference" ? (
+              ) : section.id === "actor-library" ? (
                 <LibraryVsFullTable />
               ) : undefined
             }

@@ -20,7 +20,7 @@ function asideTable(caption: string, rows: [string, string][]) {
 }
 
 function sectionAside(id: string) {
-  if (id === "the-ranked-answer") {
+  if (id === "reading-the-ranking") {
     return asideTable("One photo's path through the ranking", [
       ["Find the face", "detection locates the face in your photo"],
       ["Build the signature", "its measurements become a string of numbers, not a picture"],
@@ -28,7 +28,7 @@ function sectionAside(id: string) {
       ["Rank the list", "the closest names come back in order, each with its percentage"],
     ]);
   }
-  if (id === "go-deeper") {
+  if (id === "free-no-signup-steps") {
     return asideTable("The input, in brief", [
       ["Photo", "one clear, front-facing shot"],
       ["Light", "good light, no sunglasses"],
@@ -36,14 +36,14 @@ function sectionAside(id: string) {
       ["Next", "photo tips below; every step in order in the how-to guide"],
     ]);
   }
-  if (id === "what-changes-it") {
+  if (id === "why-rankings-change") {
     return asideTable("What each condition moves", [
       ["Lighting", "changes how strongly your features read"],
       ["Angle", "hides some measurements and exaggerates others"],
       ["Expression", "moves the very landmarks being measured"],
     ]);
   }
-  if (id === "honest-limits") {
+  if (id === "choosing-between-top-matches") {
     return asideTable("What this tool is not", [
       ["An identifier", "it has no idea who you are"],
       ["Beyond resemblance", "it reads nothing else from your face"],
@@ -73,6 +73,8 @@ type SectionRow = {
 type WhoDoILookLikeContent = {
   h1: string;
   heroText: string;
+  /** One line naming the shipped tool, shown under the H1 beside it. */
+  toolBlurb?: string;
   /** The date the page's own copy was last reviewed, shown near the page's end. */
   updated?: string;
   sections: SectionRow[];
@@ -96,7 +98,7 @@ export default function WhoDoILookLikePage() {
       <SkipLink config={siteConfig} />
       <SiteHeader config={siteConfig} currentPath="/who-do-i-look-like/" />
       <main id="main">
-        <HeroTool id="how-to-start" title={content.h1} intro={content.heroText}>
+        <HeroTool id="how-to-start" title={content.h1} lead={content.toolBlurb} intro={content.heroText}>
           <CelebrityMatchTool t={t} siteName={siteConfig.brandName} siteUrl={SITE_URL} />
         </HeroTool>
 
@@ -110,7 +112,7 @@ export default function WhoDoILookLikePage() {
               )
               : null}
             {section.paras?.map((para, index) => (
-              <p key={index} id={section.id === "the-ranked-answer" && index === 0 ? "your-photo-stays-yours" : undefined}>
+              <p key={index} id={section.id === "photo-upload" && index === 0 ? "your-photo-stays-yours" : undefined}>
                 {inline(para)}
               </p>
             ))}
