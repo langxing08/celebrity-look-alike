@@ -8,7 +8,7 @@
   "ctas": [],
   "sections": [
     {
-      "id": "reading-the-ranking",
+      "id": "scores-here",
       "title": "Reading your celebrity look alike ranking",
       "body": "\"Who do I look like?\" is a bigger question than any single name, so the tool answers it as a ranked list, not a verdict. You give it one photo; it finds the face, turns its measurements into a face signature — a string of numbers, not a picture — and scores that signature against the reference library of celebrity faces the page carries with it. What comes back is your ranked celebrity matches, each holding the similarity percentage that decided its place. The list has a grammar:",
       "items": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "id": "why-rankings-change",
+      "id": "what-changes-it",
       "title": "Why the same face can rank differently",
       "body": "Run two different selfies through the ranking and the order can change. That is not the tool being moody — it is the comparison doing its job.",
       "paras": [

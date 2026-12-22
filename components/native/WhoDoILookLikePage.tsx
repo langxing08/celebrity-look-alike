@@ -20,7 +20,7 @@ function asideTable(caption: string, rows: [string, string][]) {
 }
 
 function sectionAside(id: string) {
-  if (id === "reading-the-ranking") {
+  if (id === "scores-here") {
     return asideTable("One photo's path through the ranking", [
       ["Find the face", "detection locates the face in your photo"],
       ["Build the signature", "its measurements become a string of numbers, not a picture"],
@@ -36,7 +36,7 @@ function sectionAside(id: string) {
       ["Next", "photo tips below; every step in order in the how-to guide"],
     ]);
   }
-  if (id === "why-rankings-change") {
+  if (id === "what-changes-it") {
     return asideTable("What each condition moves", [
       ["Lighting", "changes how strongly your features read"],
       ["Angle", "hides some measurements and exaggerates others"],
