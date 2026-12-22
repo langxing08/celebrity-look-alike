@@ -3,6 +3,7 @@
   "description": "Lookalikeface is a free in-browser celebrity look alike generator. Your selfie is matched on your own device — photos are never uploaded. Learn who we are.",
   "h1": "About Lookalikeface",
   "heroText": "Lookalikeface is a free, in-browser celebrity look alike generator: you upload a selfie, and within seconds you get a ranked list of celebrity matches with similarity percentages. There is no sign-up and no app to install. This page explains what the tool does, how it reaches a result, and who is behind it.",
+  "updated": "22 December 2026",
   "ctas": [
     {
       "label": "Try the generator",
