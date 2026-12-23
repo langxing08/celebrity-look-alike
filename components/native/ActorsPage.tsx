@@ -134,8 +134,6 @@ export default function ActorsPage() {
                     ) : null}
                   </figcaption>
                 </figure>
-              ) : section.id === "actor-library" ? (
-                <LibraryVsFullTable />
               ) : undefined
             }
           >
@@ -144,6 +142,7 @@ export default function ActorsPage() {
                 items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))}
               />
             ) : null}
+            {section.id === "actor-library" ? <LibraryVsFullTable /> : null}
             {section.table ? (
               <table className="data-table">
                 {section.table.caption ? <caption className="ss-small">{inline(section.table.caption)}</caption> : null}

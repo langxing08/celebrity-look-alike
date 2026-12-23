@@ -27,7 +27,25 @@
       "title": "Acceptable use"
     },
     {
-      "body": "If you breach these terms — including the acceptable use rules above — we may suspend or terminate your access to the service immediately, with or without notice, and block the account involved. We may also remove or take down any content you have uploaded or any results generated in breach of these terms. We reserve the right to pursue any available legal remedies for losses caused by such a breach. If your access is terminated, the no warranty and limits section and any other provisions that by their nature should continue, including disclaimers and limitations of liability, survive termination.",
+      "body": "If you breach these terms — including the acceptable use rules above — the consequences are:",
+      "items": [
+        {
+          "title": "Immediate suspension or termination",
+          "body": "We may suspend or terminate your access to the service immediately, with or without notice, and block the account involved."
+        },
+        {
+          "title": "Removal of breaching content and results",
+          "body": "We may also remove or take down any content you have uploaded or any results generated in breach of these terms."
+        },
+        {
+          "title": "Legal remedies stay open",
+          "body": "We reserve the right to pursue any available legal remedies for losses caused by such a breach."
+        },
+        {
+          "title": "What survives termination",
+          "body": "If your access is terminated, the no warranty and limits section and any other provisions that by their nature should continue, including disclaimers and limitations of liability, survive termination."
+        }
+      ],
       "id": "breaches-termination",
       "title": "Breaches & termination"
     },
