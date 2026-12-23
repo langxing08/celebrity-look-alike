@@ -21,8 +21,10 @@ type SectionRow = {
 };
 
 function LibraryVsFullTable() {
+  // The frozen page tree declares this comparison block as "library-difference";
+  // the table is that block's rendered anchor, inside the actor-library section.
   return (
-    <div className="ss-scroll" tabIndex={0}>
+    <div id="library-difference" className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>

@@ -42,19 +42,79 @@
       ],
       "table": {
         "caption": "The actor library, in full",
-        "headers": ["Actor", "Known for", "Home region", "Career from"],
+        "headers": [
+          "Actor",
+          "Known for",
+          "Home region",
+          "Career from"
+        ],
         "rows": [
-          ["Zendaya", "Film and TV", "United States", "2010s"],
-          ["Emma Watson", "Film", "United Kingdom", "2000s"],
-          ["Margot Robbie", "Film", "Australia", "2010s"],
-          ["Michelle Yeoh", "Film", "Malaysia", "1980s"],
-          ["Anya Taylor-Joy", "Film and TV", "United States", "2010s"],
-          ["Timothée Chalamet", "Film", "United States", "2010s"],
-          ["Chris Hemsworth", "Film", "Australia", "2010s"],
-          ["Idris Elba", "Film and TV", "United Kingdom", "1990s"],
-          ["Dev Patel", "Film", "United Kingdom", "2000s"],
-          ["Henry Cavill", "Film and TV", "United Kingdom", "2000s"],
-          ["Keanu Reeves", "Film", "Canada", "1980s"]
+          [
+            "Zendaya",
+            "Film and TV",
+            "United States",
+            "2010s"
+          ],
+          [
+            "Emma Watson",
+            "Film",
+            "United Kingdom",
+            "2000s"
+          ],
+          [
+            "Margot Robbie",
+            "Film",
+            "Australia",
+            "2010s"
+          ],
+          [
+            "Michelle Yeoh",
+            "Film",
+            "Malaysia",
+            "1980s"
+          ],
+          [
+            "Anya Taylor-Joy",
+            "Film and TV",
+            "United States",
+            "2010s"
+          ],
+          [
+            "Timothée Chalamet",
+            "Film",
+            "United States",
+            "2010s"
+          ],
+          [
+            "Chris Hemsworth",
+            "Film",
+            "Australia",
+            "2010s"
+          ],
+          [
+            "Idris Elba",
+            "Film and TV",
+            "United Kingdom",
+            "1990s"
+          ],
+          [
+            "Dev Patel",
+            "Film",
+            "United Kingdom",
+            "2000s"
+          ],
+          [
+            "Henry Cavill",
+            "Film and TV",
+            "United Kingdom",
+            "2000s"
+          ],
+          [
+            "Keanu Reeves",
+            "Film",
+            "Canada",
+            "1980s"
+          ]
         ]
       }
     },
@@ -88,13 +148,43 @@
       },
       "table": {
         "caption": "Actual ranked output for the sample photo",
-        "headers": ["Rank", "Actor match", "Similarity", "Closest on"],
+        "headers": [
+          "Rank",
+          "Actor match",
+          "Similarity",
+          "Closest on"
+        ],
         "rows": [
-          ["1", "Michelle Yeoh", "34%", "nose length, eye spacing"],
-          ["2", "Idris Elba", "32%", "nose length, overall face proportions"],
-          ["3", "Emma Watson", "27%", "eye spacing, nose length"],
-          ["4", "Dev Patel", "25%", "eye spacing, nose length"],
-          ["5", "Keanu Reeves", "22%", "eye spacing, nose length"]
+          [
+            "1",
+            "Michelle Yeoh",
+            "34%",
+            "nose length, eye spacing"
+          ],
+          [
+            "2",
+            "Idris Elba",
+            "32%",
+            "nose length, overall face proportions"
+          ],
+          [
+            "3",
+            "Emma Watson",
+            "27%",
+            "eye spacing, nose length"
+          ],
+          [
+            "4",
+            "Dev Patel",
+            "25%",
+            "eye spacing, nose length"
+          ],
+          [
+            "5",
+            "Keanu Reeves",
+            "22%",
+            "eye spacing, nose length"
+          ]
         ]
       },
       "paras": [
@@ -141,6 +231,25 @@
       ]
     },
     {
+      "id": "who-this-suits",
+      "title": "Who this page suits",
+      "body": "One screen, three kinds of visitors:",
+      "items": [
+        {
+          "title": "Film and TV fans",
+          "body": "You want the fun answer for a watch-party or a group chat, and it has to be an actor, not a random famous face."
+        },
+        {
+          "title": "Profile and cosplay picks",
+          "body": "An actor match with a similar face shape gives you a reference for hair, styling or a character to aim at."
+        },
+        {
+          "title": "The curious",
+          "body": "You already ran the full match and want to see how the answer changes when only actors compete."
+        }
+      ]
+    },
+    {
       "id": "faq",
       "title": "Actor lookalike questions",
       "body": "Short answers to what visitors ask before they run the actor match."
@@ -158,7 +267,7 @@
     },
     {
       "question": "Does my photo get uploaded anywhere?",
-      "answer": "No. Detection, measurement and comparison all happen in your browser using browser face recognition — the detector and 68-point landmark model come from the open-source [face-api](https://github.com/vladmandic/face-api) library — and nothing is sent to a server. Close the tab and the match is gone. That is also why the page works without an account: there is no sign-up and nothing to store."
+      "answer": "No — and the [\"Your photo and your privacy\" section](#photos-and-privacy) above is this page's full answer: the match runs on your device, your photo stays with you, and no account is needed because there is nothing to store."
     },
     {
       "question": "Why do I get different actors than on another site?",
@@ -166,7 +275,7 @@
     },
     {
       "question": "What if no actor scores highly?",
-      "answer": "A low best score means your face is closer to someone outside the actor set. Run the [full celebrity match](/) to compare against the whole library, or read the [step-by-step guide](/how-to-find-your-celebrity-look-alike/) on photo angles and light, which moves scores more than people expect."
+      "answer": "Then your closest face in the whole library is probably not an actor — which is exactly what the score's distance reading above tells you. Run the [full celebrity match](/) to compare against the unfiltered library; that is where a distant best score usually finds its closer face."
     }
   ],
   "schema": {
