@@ -1,0 +1,154 @@
+{
+  "title": "How to Find Your Celebrity Look Alike: Steps and Photo Tips",
+  "description": "Find your celebrity look alike in four steps: one clear selfie, a face match in your browser, a second photo to confirm, and photo tips that sharpen the result.",
+  "h1": "How to Find Your Celebrity Look Alike",
+  "heroText": "You can find your celebrity look alike in about a minute: take one clear, front-facing photo, run it through a face-matching tool, and read the ranked list it returns. The match on this site runs free in your browser — the photo never leaves your device — and returns 5 ranked matches with similarity percentages.",
+  "ctas": [
+    {
+      "label": "Find your match now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the matching works",
+      "href": "/how-does-celebrity-look-alike-work/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "The reliable way to find your celebrity look alike is a face-matching tool that measures the geometry of your face — spacing of the eyes, shape of the jaw, length of the nose — and compares those numbers against reference measurements of famous faces. Give it one good photo and it returns a ranked list: your closest matches first, each with a similarity percentage. A photo taken straight on, in even light, with a neutral expression gives the measurement nothing to guess about, and that is most of the quality you control. The steps below take you from taking the photo to reading the result, and the photo tips section covers the details that move a score."
+    },
+    {
+      "id": "steps",
+      "title": "Four steps to your match",
+      "body": "Each step takes less than a minute. Do them in order and your result is as good as a face match can honestly be.",
+      "steps": [
+        {
+          "title": "Take one clear, front-facing photo",
+          "body": "Stand or sit facing the camera, eyes level with the lens. Even daylight from a window works better than any ceiling light. No sunglasses, no hat, hair off the face. One photo is enough; the tool reads the face it finds and ignores the rest of the frame."
+        },
+        {
+          "title": "Pick a tool that matches how private you want to be",
+          "body": "Sites differ in where the matching happens and what it costs. [Star By Face](https://starbyface.com/) is a free web tool with no account; it matches with a facial-point neural network and says photos are deleted after recognition (read 2026-12-23). [Twin Strangers](https://www.twinstrangers.net/faq) is free to join but requires registration, and its AI searches run on paid credits under $0.50 each (read 2026-12-23). Gradient is a mobile app with a VIP plan at $57.99 a year, $14.99 a month, or a $195.99 one-time unlock (read 2026-12-23). This site's [celebrity look alike finder](/) works without an account and never uploads your photo at all, which is the strongest privacy option of the three shapes."
+        },
+        {
+          "title": "Run the match and read the ranking",
+          "body": "Add your photo and wait a few seconds. The result is a ranked list of 5 named matches, each with a similarity percentage. Read the top match as the answer and the next four as the range of faces yours sits between — a single percentage is a comparison, not a verdict."
+        },
+        {
+          "title": "Confirm with a second photo",
+          "body": "Take another photo in different light, a different day, and run it again. If the same names come back near the top, the match is stable. If the order changes a lot, your first photo was probably the weak link, so go back to the photo tips below and reshoot."
+        }
+      ]
+    },
+    {
+      "id": "photo-tips",
+      "title": "Photo tips that change the score",
+      "body": "A face-matching engine measures what the photo shows, so the photo decides the ceiling of your result. Five details matter most.",
+      "items": [
+        {
+          "title": "Lighting",
+          "body": "Face the light source. A strong light from one side creates shadows that read as a different face shape. Diffuse daylight from a window in front of you is the best setting."
+        },
+        {
+          "title": "Angle",
+          "body": "Straight on, eyes level with the camera. A shot from below or above distorts the nose-to-chin proportions the engine measures, and a three-quarter view hides one side of the face entirely."
+        },
+        {
+          "title": "Expression",
+          "body": "Neutral or a relaxed, closed-mouth smile. A big laugh compresses the eye area and widens the jaw; both shift the ratios your score is built from."
+        },
+        {
+          "title": "Glasses, hats and hair",
+          "body": "Remove what covers or reshapes the face. Frames cast shadows over the eye region, and hair across the forehead changes the face-width reading. Tie long hair back if it falls forward."
+        },
+        {
+          "title": "Framing",
+          "body": "Head and shoulders, face filling roughly the middle third of the frame. The engine finds the largest face in the photo, so keep other faces and busy backgrounds out."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Four questions decide whether a face match is worth trusting: how accurate it is, why sites disagree, what it costs, and what happens to your photo. Each is answered below with the specifics, including what competitors charge as of 23 December 2026."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate are celebrity look alike results?",
+      "answer": "Accurate enough to be fun, not accurate enough to be proof. The engine measures your face's geometry and finds the closest reference faces, so the top match is a real measurement — but a single number cannot capture a face, and lighting or angle can move a percentage. Treat the top match as the best answer the method can give and confirm it with a second photo, as the steps above describe."
+    },
+    {
+      "question": "Why do different websites give me completely different matches?",
+      "answer": "Because each tool measures faces its own way. Most modern tools convert every face into face embeddings — a string of numbers describing its geometry — and compare those, but the face model, the reference library and the scoring differ from site to site. Different embeddings and different libraries give different rankings, so the same selfie can legitimately produce different top matches on two sites."
+    },
+    {
+      "question": "Do I have to pay to find my celebrity look alike?",
+      "answer": "Not here: the match is free and the paid upgrade is a one-time Full Report at $9.99. Elsewhere the answer varies — Twin Strangers charges under $0.50 per AI search credit, and Gradient's VIP runs $57.99 a year or $195.99 one-time (all read 2026-12-23). See the full breakdown on [our pricing page](/pricing/)."
+    },
+    {
+      "question": "Is it safe to use my photo on these sites?",
+      "answer": "It depends on where the work happens. This site matches entirely in your browser, so the photo never leaves your device. Other tools work differently and state their own handling; Star By Face says photos are deleted after recognition (read 2026-12-23). If a tool's privacy page does not say what happens to your photo, that silence is the answer."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Find Your Celebrity Look Alike",
+        "description": "Four steps and photo tips for finding your celebrity look alike with a face-matching tool.",
+        "author": {
+          "@type": "Organization",
+          "name": "Celebrity Look Alike"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Celebrity Look Alike"
+        },
+        "url": "https://lookalikeface.com/how-to-find-your-celebrity-look-alike/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate are celebrity look alike results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Accurate enough to be fun, not accurate enough to be proof. The top match is a real measurement of facial geometry, but lighting and angle can move a percentage, so confirm with a second photo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do different websites give me completely different matches?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each tool uses its own face model, reference library and scoring, so the same selfie can produce different top matches on two sites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to pay to find my celebrity look alike?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not here: the match is free and the paid upgrade is a one-time Full Report at $9.99. Twin Strangers charges under $0.50 per AI search credit and Gradient's VIP runs $57.99 a year (read 2026-12-23)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to use my photo on these sites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This site matches entirely in your browser, so the photo never leaves your device. Check a tool's privacy page before uploading; Star By Face states photos are deleted after recognition."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

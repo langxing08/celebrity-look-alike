@@ -1,36 +1,57 @@
 {
   "title": "Refund Policy — Celebrity Look Alike",
-  "description": "Refund terms for the $9.99 Full Report: 14 days to request a refund if the report did not deliver or does not work as described.",
+  "description": "How refunds and cancellations work for the $9.99 Full Report and Lookalike Plus subscriptions, and how to request one.",
   "h1": "Refund Policy",
-  "heroText": "This page states when and how you can get a refund for a Full Report bought on Celebrity Look Alike.",
+  "heroText": "Purchases on Celebrity Look Alike are simple: one one-time report and one subscription. This page says when each is refunded and how to cancel.",
   "ctas": [
     {
-      "label": "Request a refund via the contact form",
+      "label": "Request a refund",
       "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "when",
-      "title": "When you can get a refund",
-      "body": "A Full Report is a one-time digital purchase of $9.99. You can request a refund within 14 days of purchase if the report never arrived, failed to open, or does not work as described on the pricing page. Requests are handled by the site's owner, not automatically declined."
+      "id": "full-report",
+      "title": "Full Report refunds",
+      "body": "The Full Report is a one-time purchase of $9.99. If you paid and the report did not generate, or you were charged twice, we refund it in full within 14 days of the purchase, no questions asked. Because a generated report is delivered at once, a completed report you received is normally not refundable — but if the result card or similarity percentages were clearly broken, write to us anyway and we will make it right."
     },
     {
-      "id": "how",
-      "title": "How to request one",
-      "body": "Use the message form on the contact page. Include the email address you paid with, the purchase date, and one line on what went wrong. Refunds go back through the payment provider to the original payment method."
+      "id": "subscription",
+      "title": "Lookalike Plus: cancelling and refunds",
+      "body": "Lookalike Plus costs $4.99 a month or $39.99 a year and renews until you cancel. Cancelling stops the next charge and keeps your access to the end of the paid period. If you are charged after cancelling, or you subscribed by mistake and have not used a report in the new period, we refund that charge. Yearly plans can be refunded proportionally within 14 days of renewal if you no longer want them.",
+      "items": [
+        {
+          "title": "How to cancel",
+          "body": "Cancel by writing to us through the contact form with the email you paid with, or through the subscription management link in your payment confirmation email. Cancellation takes effect at the end of the current billing period."
+        }
+      ]
     },
     {
-      "id": "not-covered",
-      "title": "What refunds do not cover",
-      "body": "A refund is not given because you disliked your matches: results depend on photo quality and the reference library, and every page shows sample results before purchase. If a result looks wrong in a way that seems like a fault rather than taste, describe it in the same form and it will be checked as a possible defect."
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send a message through the [contact form](/contact/) with the email address you paid with, the date and amount of the charge, and one line about what went wrong. We answer within three business days and refunds go back to the original payment method within 5 to 10 business days."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to my reports when I cancel Lookalike Plus?",
+      "answer": "Reports you already generated stay yours. You lose only the new reports a future month would have brought (4 per month while subscribed). Resubscribe any time and the allowance starts again with your next billing period."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund Policy",
-    "url": "https://lookalikeface.com/refund/"
+    "url": "https://lookalikeface.com/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Celebrity Look Alike"
+    }
   }
 }

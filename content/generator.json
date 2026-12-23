@@ -1,0 +1,68 @@
+{
+  "title": "Celebrity Look Alike Generator — Free Online Face Match",
+  "description": "A free celebrity look alike generator that runs in your browser: drop in one selfie, get ranked matches with similarity scores. No account, your photo never leaves your device.",
+  "h1": "Celebrity Look Alike Generator",
+  "heroText": "Drop in one selfie and the generator returns your five closest celebrity matches, each with a similarity score, plus a result card you can share. It runs entirely in your browser, so your photo never leaves your device — no account, no sign-up.",
+  "ctas": [
+    {
+      "label": "Match my face",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the score works",
+      "href": "/face-similarity-test/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-does",
+      "title": "What this generator does",
+      "body": "The page's tool is the same matching engine as the [homepage celebrity look alike tool](/), set up as a generator: one input, one ranked output, nothing to configure. You give it a single photo and it gives back a ranked answer you can quote and share.",
+      "steps": [
+        {
+          "title": "You drop in one photo",
+          "body": "One selfie is all the generator takes. The engine runs face detection to find the face in it, then reads the geometry of your features and turns that into a face signature — a string of numbers, not a picture."
+        },
+        {
+          "title": "It ranks you against celebrity reference faces",
+          "body": "Your face signature is compared against the bundled library of celebrity reference faces that ships with the page, and every comparison comes out as a similarity percentage."
+        },
+        {
+          "title": "You get five ranked matches",
+          "body": "The generator returns your five closest matches in order, each named and scored, with your top match leading the list — the answer to quote to friends."
+        }
+      ]
+    },
+    {
+      "id": "result-card",
+      "title": "Your result card",
+      "body": "Every run ends with a shareable result card that names your top match and its score, sized for a square post and for a story. Save it or send it straight from the result panel — the card is drawn from your run, so no two are alike."
+    },
+    {
+      "id": "where-it-runs",
+      "title": "Where the matching runs",
+      "body": "The whole match — face detection, the face signature, the ranking against the library — happens inside your browser tab on your own device. The photo is never uploaded to a server, which is why there is no waiting queue and nothing to sign up for. A recent version of Chrome, Edge, Firefox or Safari handles it."
+    },
+    {
+      "id": "is-it-free",
+      "title": "Free, with a paid option when you want more",
+      "body": "The generator is free to run, as often as you like, and every free run returns 5 ranked matches with scores and your result card. When you want a deeper answer — 12 ranked matches per report, a face analysis panel, a downloadable PDF — the Full Report is a one-time upgrade described on the [pricing page](/pricing/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this celebrity look alike generator really free?",
+      "answer": "Yes. The match runs free in your browser with no account, and a free run returns 5 ranked celebrity matches with similarity scores plus your shareable result card. The paid Full Report is optional and buys a deeper single report, not access to the tool."
+    },
+    {
+      "question": "Do I need to upload my photo anywhere?",
+      "answer": "No. The matching runs inside your browser on your own device. Your photo is never uploaded to a server, and it is still there in your photo library when the result appears."
+    },
+    {
+      "question": "What is the difference between this page and the homepage tool?",
+      "answer": "They run the same engine against the same celebrity reference library. This page is the generator entry: one photo in, one ranked result out. The homepage carries the same tool with more background on reading your result."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "Celebrity Look Alike Actors — Which Actor Do You Look Like?",
+  "description": "Run the free actor match: one selfie in your browser, your closest film and TV actors ranked by similarity score. No account, and your photo never leaves your device.",
+  "h1": "Actor Match: Which Actor Do You Look Like?",
+  "heroText": "This page runs the Celebrity Look Alike match against the actor library only. Add one selfie and you get your closest actor matches, each with a similarity score. It runs in your browser, it is free, and your photo never leaves your device.",
+  "ctas": [
+    {
+      "label": "Find my actor match",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the score works",
+      "href": "/face-similarity-test/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "actor-library",
+      "title": "Who the actor library covers",
+      "body": "The actor library is a fixed set of well-known film and TV actors whose careers run from the 1980s to today. Each actor's reference face was measured once from a publicly available portrait, and those measurements ship with the tool, so the library is the same for every visitor on every run. A match here compares you with actors only — if you want the widest roster, the [full celebrity look alike match](/) adds more faces beyond film and TV."
+    },
+    {
+      "id": "actor-vs-full",
+      "title": "How the actor match differs",
+      "body": "The engine is the same one that powers every match on this site: it finds your face, reads your features and ranks you against the library's measurements. This page simply scopes the ranking to actors. Your scores here and on the full match can differ slightly for the same actors, because a smaller library changes what sits closest."
+    },
+    {
+      "id": "reading-results",
+      "title": "Reading your actor ranking",
+      "body": "Your top match is the actor your face came closest to — quote it with its percentage, because the number is what keeps the answer honest. The names just behind the leader matter too: when the second and third scores sit within a point or two of the first, the honest read is that you share geometry with several of them, not that one is definitively your double. A score far behind the leader means the top name really stands alone."
+    },
+    {
+      "id": "run-it",
+      "title": "Try your actor match now",
+      "body": "The tool at the top of the page is ready — one photo, seconds, five ranked actors."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the actor match free?",
+      "answer": "Yes. The ranked actor matches with similarity scores run free in your browser, with no account or sign-up, and the free match includes your shareable result card. The paid upgrades on the [pricing page](/pricing/) only deepen the report; the match itself is free."
+    },
+    {
+      "question": "Why doesn't a certain actor appear in my results?",
+      "answer": "The library is a fixed set of well-known film and TV actors, not every working actor. If someone you expected is missing, they are not in the reference set this page ranks against — the full match on the homepage covers a wider roster."
+    },
+    {
+      "question": "Which photo should I use?",
+      "answer": "One clear, front-facing face in even light — a recent selfie taken at arm's length works well. Skip sunglasses, heavy shadows and cropped-off faces: the engine reads the shape and spacing of your features, and a poor photo changes what it measures."
+    },
+    {
+      "question": "Is my photo uploaded or stored?",
+      "answer": "No. The match runs entirely on your device inside the browser tab, and the photo is never uploaded, stored or seen by anyone but you. Close the tab and nothing remains."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Celebrity Look Alike — Actor Match",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Web",
+        "url": "https://lookalikeface.com/celebrity-look-alike-actors/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the actor match free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The ranked actor matches with similarity scores run free in your browser, with no account or sign-up, and the free match includes your shareable result card. The paid upgrades on the pricing page only deepen the report; the match itself is free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why doesn't a certain actor appear in my results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The library is a fixed set of well-known film and TV actors, not every working actor. If someone you expected is missing, they are not in the reference set this page ranks against — the full match on the homepage covers a wider roster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which photo should I use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One clear, front-facing face in even light — a recent selfie taken at arm's length works well. Skip sunglasses, heavy shadows and cropped-off faces: the engine reads the shape and spacing of your features, and a poor photo changes what it measures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my photo uploaded or stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The match runs entirely on your device inside the browser tab, and the photo is never uploaded, stored or seen by anyone but you. Close the tab and nothing remains."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

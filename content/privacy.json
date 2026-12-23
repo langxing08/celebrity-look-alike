@@ -1,40 +1,50 @@
 {
-  "title": "Privacy Policy — Your Photo Never Leaves Your Device",
-  "description": "Celebrity Look Alike processes your selfie in your browser: the photo is never uploaded, no account is needed, and nothing about your face is stored on a server.",
-  "h1": "Privacy Policy — Your Photo Never Leaves Your Device",
-  "heroText": "This policy explains what happens to your photo when you upload a selfie to find your celebrity look alike, and what the site does and does not keep.",
+  "title": "Privacy Policy — Celebrity Look Alike",
+  "description": "Your photo never leaves your device. How Celebrity Look Alike processes a selfie, what we store, and what we never collect.",
+  "h1": "Privacy Policy",
+  "heroText": "Celebrity Look Alike works on your photo without uploading it. This page says exactly what happens on your device and what reaches us.",
   "ctas": [
     {
-      "label": "Read how the match works",
-      "href": "/how-does-celebrity-look-alike-work/",
+      "label": "Back to the face match tool",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "photo",
-      "title": "Your photo",
-      "body": "When you upload a selfie, the picture is processed entirely in your own browser. It is never sent to a server, never stored, and never seen by anyone who runs the site. Closing or reloading the page discards it."
+      "id": "your-photo",
+      "title": "Your photo never leaves your device",
+      "body": "When you upload a selfie, the face is detected and matched entirely in your browser. The image is never transmitted to us or to any server, and no copy is stored. Close the tab and the photo is gone.",
+      "items": [
+        {
+          "title": "Matching happens locally",
+          "body": "Your browser compares the face against the bundled celebrity reference library on your device. The ranked results and the similarity score are computed there too."
+        },
+        {
+          "title": "Your result card is generated on your device",
+          "body": "The shareable result card is drawn from your local match data. We do not receive a copy of the photo or of the names you matched."
+        }
+      ]
     },
     {
-      "id": "how-matching-stays-local",
-      "title": "How the match stays on your device",
-      "body": "The browser locates your face and measures facial landmarks, the points that mark your eyes, nose, mouth and jaw. From these it computes face embeddings, a string of numbers describing the geometry of your face. Only those numbers are compared with the reference library; the photo itself plays no part in the comparison and is not transmitted."
+      "id": "what-we-store",
+      "title": "What we do and do not collect",
+      "body": "No account is needed to run a match, so we hold no profile for an anonymous visitor. If you buy the Full Report or subscribe to Lookalike Plus, payment is handled by our payment provider and we keep only the record a purchase needs: the date, the plan, and the email address you paid with.",
+      "items": [
+        {
+          "title": "Messages you send us",
+          "body": "A message through the contact form is kept so we can answer it, and deleted on request. Say \"delete my message\" in a reply or a new message and it goes."
+        },
+        {
+          "title": "Analytics",
+          "body": "We measure page use with privacy-respecting analytics that do not build advertising profiles on you. The cookies involved are listed on the [cookie notice](/cookies/) page."
+        }
+      ]
     },
     {
-      "id": "collected",
-      "title": "What the site collects",
-      "body": "No account and no sign-up are required, so the site holds no name, email or photo for visitors who only use the free tool. If you buy a Full Report, the payment provider processes the payment and keeps the records a purchase needs; the site does not receive or keep your photo, because there is no photo to receive."
-    },
-    {
-      "id": "third-parties",
-      "title": "Third parties",
-      "body": "The payment provider processes purchases. Standard, privacy-respecting analytics may record anonymised usage patterns such as which pages are visited; they do not receive your photo or your face measurements. The site carries no advertising trackers."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your choices and requests",
-      "body": "Because photo matching runs on your device, most requests do not apply: there is nothing stored about your face to inspect or delete. For a question tied to a purchase, use the contact page message form."
+      "id": "children",
+      "title": "Children",
+      "body": "Celebrity Look Alike is not directed at children under 13, and we do not knowingly collect anything from them. If a child has sent us a message, tell us and we will delete it."
     },
     {
       "id": "your-files",
@@ -42,10 +52,20 @@
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
+  "faq": [
+    {
+      "question": "Can you delete data linked to my purchase?",
+      "answer": "Yes. Send a message through the contact form with the email address you paid with, and ask for deletion. We remove the purchase record and keep only what tax or payment rules force us to keep, and we tell you which records those are."
+    }
+  ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://lookalikeface.com/privacy/"
+    "url": "https://lookalikeface.com/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Celebrity Look Alike"
+    }
   }
 }

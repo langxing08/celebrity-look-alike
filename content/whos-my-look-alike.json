@@ -1,0 +1,53 @@
+{
+  "title": "Who's My Look Alike Celebrity? Find Yours Free in Your Browser",
+  "description": "Ask who's my look alike celebrity and get a ranked answer in seconds. Free face match in your browser — one selfie, top matches with similarity scores, photo never uploaded.",
+  "h1": "Who's My Look Alike Celebrity?",
+  "heroText": "Drop in one selfie and find out. The match runs free in your browser: your five closest celebrity matches, ranked, each with a similarity score — and your photo never leaves your device.",
+  "ctas": [
+    {
+      "label": "Find my look alike",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Photo tips for a better match",
+      "href": "/how-to-find-your-celebrity-look-alike/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-ranked-answer",
+      "title": "A question answered as a ranking",
+      "body": "\"Who's my look alike celebrity?\" is a bigger question than one name, so the tool answers it as a ranked list. Your top match is the celebrity your face came closest to — the name to quote. The four names under it show which direction your features lean: a second match with a close score is worth a look before you settle on the leader."
+    },
+    {
+      "id": "what-decides-the-order",
+      "title": "What decides the order",
+      "body": "The engine reads the geometry of your face — feature shapes and spacing — and compares that signature against the celebrity reference library the page carries. The [similarity test page](/face-similarity-test/) explains the score element by element. Placement in the list comes from that comparison alone; nothing about your photo leaves the page."
+    },
+    {
+      "id": "how-to-get-a-good-answer",
+      "title": "Get an answer you can trust",
+      "body": "A straight-on, well-lit selfie with one clear face gives the sharpest result. Sunglasses, heavy shadow or a group photo make the engine guess at features it cannot see, and a guessed feature makes a weaker match. [The steps and photo tips page](/how-to-find-your-celebrity-look-alike/) walks through it before you run the match."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate is my look alike celebrity result?",
+      "answer": "It is honest about what it measures: the score says how near your face's geometry sits to each celebrity reference face, and the ranking is decided by that alone. It is entertainment framing — a fun answer built on real measurement, not a scientific identity finding."
+    },
+    {
+      "question": "Why do I get five matches instead of one name?",
+      "answer": "Faces resemble more than one famous person, and the ranking shows the range. Your top match leads with the highest score; the rest let you judge how strong that lead really is before you share the result card."
+    },
+    {
+      "question": "Can I run it more than once with different photos?",
+      "answer": "Yes. The match is free and runs in your browser, so you can try another selfie straight away. A better-lit, straight-on photo will move the scores more than any other change."
+    },
+    {
+      "question": "Do I have to sign up to see my result?",
+      "answer": "No. There is no account and no sign-up. The match runs on your device and your photo is never uploaded, so nothing waits behind a registration step."
+    }
+  ]
+}

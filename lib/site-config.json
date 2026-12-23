@@ -1,6 +1,6 @@
 {
-  "title": "Celebrity Look Alike – Find Your Celebrity Twin Free",
-  "description": "Upload a selfie and get your top 5 named celebrity look alike matches in seconds. Free, no sign-up — your photo never leaves your browser.",
+  "title": "Celebrity Look Alike — Free Face Match in Your Browser",
+  "description": "Upload a selfie and get your top 5 named celebrity look alike matches in seconds. Free, no sign-up — your photo never leaves your device.",
   "brandName": "Celebrity Look Alike",
   "domain": "lookalikeface.com",
   "language": "en",
@@ -150,7 +150,7 @@
       "copyContractRef": "copy:fb530809a67c4ae274c212bc123ae42e1e6c80bd575a0cb4d66d7b443fe46f96",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/cookies/",
@@ -195,8 +195,8 @@
       "path": "/face-similarity-test/",
       "contentKey": "face-similarity-test",
       "role": "tool_adjacent",
-      "title": "Face Similarity Test — Free, In Your Browser",
-      "description": "Run a free face similarity test right in your browser. Upload one photo, get a similarity percentage against celebrity faces — no account, no upload to any server.",
+      "title": "Face Similarity Test Online — See Your Similarity Percentage",
+      "description": "Upload one photo, get your similarity percentage against celebrity faces — free, in your browser, no account, your photo never leaves your device.",
       "index": true,
       "navLabel": "Face Similarity Test",
       "lastModified": "2026-12-13",
@@ -251,7 +251,7 @@
       "contentKey": "how-does-celebrity-look-alike-work",
       "role": "guide",
       "title": "How Does a Celebrity Look Alike Work? Face Match Explained",
-      "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your browser.",
+      "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your device.",
       "index": true,
       "navLabel": "How It Works",
       "lastModified": "2026-12-16",
@@ -267,6 +267,39 @@
       "navLabel": "Find Your Look Alike",
       "lastModified": "2026-12-17",
       "canonical": "/how-to-find-your-celebrity-look-alike/"
+    },
+    {
+      "path": "/celebrity-look-alike-database/",
+      "contentKey": "celebrity-look-alike-database",
+      "role": "guide",
+      "title": "Celebrity Look Alike Database: What Tools Really Match",
+      "description": "What celebrity face database does each look alike tool use, and can its size and sources be checked? A four-point checklist, plus how our own on-device matching works.",
+      "index": true,
+      "navLabel": "Databases, Compared",
+      "lastModified": "2026-12-18",
+      "canonical": "/celebrity-look-alike-database/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Lookalikeface — Free Celebrity Look Alike Tool",
+      "description": "Lookalikeface is a free in-browser celebrity look alike generator. Your selfie is matched on your own device — photos are never uploaded. Learn who we are.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-19",
+      "canonical": "/about/"
+    },
+    {
+      "path": "/whos-my-look-alike-celebrity/",
+      "contentKey": "whos-my-look-alike-celebrity",
+      "role": "guide",
+      "title": "Who's My Look Alike Celebrity? Find Your Famous Face Match",
+      "description": "Upload one selfie and see which celebrity you look like: ranked named matches with a similarity percentage, matched on your own device with no sign-up.",
+      "index": true,
+      "navLabel": "Who's My Celebrity Look Alike",
+      "lastModified": "2026-12-23",
+      "canonical": "/whos-my-look-alike-celebrity/"
     }
   ],
   "nav": [
@@ -287,12 +320,20 @@
       "href": "/what-celebrity-do-i-look-like/"
     },
     {
+      "label": "Who's My Celebrity Look Alike",
+      "href": "/whos-my-look-alike-celebrity/"
+    },
+    {
       "label": "Look Alike Generator",
       "href": "/celebrity-look-alike-generator/"
     },
     {
       "label": "How It Works",
       "href": "/how-does-celebrity-look-alike-work/"
+    },
+    {
+      "label": "Databases, Compared",
+      "href": "/celebrity-look-alike-database/"
     }
   ],
   "navGroups": [
@@ -314,6 +355,10 @@
         {
           "label": "Find Your Look Alike",
           "href": "/how-to-find-your-celebrity-look-alike/"
+        },
+        {
+          "label": "Databases, Compared",
+          "href": "/celebrity-look-alike-database/"
         }
       ]
     }
@@ -363,12 +408,20 @@
         {
           "label": "Find Your Look Alike",
           "href": "/how-to-find-your-celebrity-look-alike/"
+        },
+        {
+          "label": "Who's My Celebrity Look Alike",
+          "href": "/whos-my-look-alike-celebrity/"
         }
       ]
     },
     {
       "title": "Site",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Pricing",
           "href": "/pricing/"
@@ -397,81 +450,88 @@
     }
   ],
   "design": {
-    "background": "#12241e",
-    "surface": "#1b352b",
-    "text": "#f2ede2",
-    "accent": "#e9b44c",
+    "background": "#2b0f18",
+    "surface": "#3a1622",
+    "text": "#f6efe4",
+    "accent": "#e8b54b",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "A single centred stage column: every tool page is one bounde",
-    "navigationModel": "Header: brand left, four links grouped close, Pricing on the",
-    "heroComposition": "One compact H1 line naming the tool, then the tool card fill",
-    "radiusFamily": "One family: 10px on controls, 16px on the tool card and figu",
-    "buttonGeometry": "Flat gold fill with near-black ink label, 48px minimum heigh",
-    "surfaceTreatment": "Surfaces are fills one tone step from the deep-green ground;",
-    "backgroundTexture": "None — the ground stays one flat deep green; the gold light",
-    "dataDisplay": "Ranked matches as rows: rank number, name, similarity bar in",
-    "iconLanguage": "No icon tiles; the only recurring glyph is the twin-frame ma",
+    "layoutArchetype": "A stage-card archetype: every tool page is one bounded stage",
+    "navigationModel": "Header: brand mark left, grouped links (Look Alike, How It W",
+    "heroComposition": "One compact Young Serif line, ivory on burgundy, directly ab",
+    "radiusFamily": "One family: 10px on controls and inputs, 16px on the stage c",
+    "buttonGeometry": "Flat marquee-gold fill with deep-burgundy ink label, 48px mi",
+    "surfaceTreatment": "Surfaces are fills one tone step from the burgundy ground, n",
+    "backgroundTexture": "None — the ground stays one flat burgundy; gold appears only",
+    "dataDisplay": "Data reads as theatre-bill rows: the similarity numeral in d",
+    "iconLanguage": "One recurring glyph: the bulb-dot mark — a small row of gold",
     "sectionSequence": [
       "hero-tool",
-      "short-answer",
-      "how-it-works-beside-photo-tips",
-      "reading-the-score",
-      "other-ways-to-match",
-      "closing-action",
-      "footer"
+      "how-it-works-steps",
+      "what-you-get",
+      "why-this-site",
+      "reading-the-result",
+      "privacy",
+      "closing-action-back-to-the-tool"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "The result card prints in: name, score and bars rise in with",
-      "The working state names each stage in words with one bar fil",
-      "A press deepens the gold slightly; no hover lifts"
+      "the marquee numeral and ranked rows rise in a staggered fade",
+      "the working state names its step above a filling progress ba",
+      "presses answer by deepening the fill"
     ],
     "typeScale": 1.4,
     "headingWeight": 400,
     "headingCase": "none",
     "contentMeasure": 72,
-    "maxWidth": 1120,
+    "maxWidth": 1160,
     "colors": {
-      "background": "#12241e",
-      "surface": "#1b352b",
-      "text": "#f2ede2",
-      "accent": "#e9b44c",
-      "secondary": "#afc6b8",
+      "background": "#2b0f18",
+      "surface": "#3a1622",
+      "text": "#f6efe4",
+      "accent": "#e8b54b",
+      "secondary": "#e98fa0",
       "gradient": {
         "angle": 165,
-        "from": "#2c3524",
-        "to": "#534f2c"
+        "from": "#42231e",
+        "to": "#644127"
       },
-      "font": "'Karla', 'Segoe UI', sans-serif",
-      "headingFont": "'Yeseva One', serif"
+      "font": "'Public Sans', 'Segoe UI', Arial, sans-serif",
+      "headingFont": "'Young Serif', 'Iowan Old Style', Georgia, serif"
     },
     "variantDefaults": {
       "hero": "H1 alone above the tool; no eyebrow, badge, picture or parag",
-      "tool": "one bounded stage card; dropzone and primary on the left, re"
+      "tool": "one bounded stage card, input left and marquee result right,",
+      "faq": "single-column questions that open to answers",
+      "table": "surface fills, labelled row cards on a phone",
+      "input": "surface fill, 1px line edge at 3:1, gold border on hover, 44",
+      "select": "same fill and edge as inputs, custom gold chevron, opens the",
+      "slider": "8px surface-alt track, 24px gold thumb with dark ink edge, c",
+      "primary": "flat gold fill, deep-burgundy ink label, 48px min height; ho",
+      "secondary": "underlined quiet text link in gold on transparent ground, 44"
     },
-    "aestheticDirection": "backstage marquee",
+    "aestheticDirection": "marquee bill",
     "customDialect": {
       "space": {
         "related": 1,
-        "group": 1.15,
+        "group": 1.1,
         "section": 1.2
       },
       "headingTracking": "-0.01em",
       "displayFloorBoost": 1.1,
       "textureOpacity": 0,
       "motion": {
-        "duration": 1,
+        "duration": 0.9,
         "distance": 1,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Your twin is in the marquee.",
-      "lede": "Upload one selfie and get your top five celebrity matches in seconds, right in your browser."
+      "headline": "Your face, top billing.",
+      "lede": "Upload one selfie and meet your five closest celebrity matches, ranked and scored, with your photo never leaving your browser."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -485,49 +545,45 @@
         },
         {
           "type": "hero",
-          "variant": "one compact centred line naming the tool, nothing else above",
-          "source": "how-it-works",
-          "emphasis": "lead"
+          "variant": "one compact ivory display line that reads as the tool's titl"
         },
         {
           "type": "tool",
-          "variant": "one bounded stage card: dropzone and primary action on the l",
-          "capability": "celebrity-match",
-          "motion": "the result card prints in: name and score rise 400ms stagger"
+          "variant": "one full-width stage card, gold-trimmed: input column left (",
+          "source": "try-it",
+          "capability": "cla-match",
+          "motion": "on success the top-match numeral and ranked rows rise in a s"
         },
         {
-          "type": "prose",
-          "source": "privacy",
-          "emphasis": "quiet"
-        },
-        {
-          "type": "row",
+          "type": "stack",
           "children": [
             {
-              "type": "prose",
-              "source": "how-it-works",
-              "span": 7
+              "type": "steps",
+              "variant": "four plain numbered steps at text size",
+              "source": "how-it-works"
             },
             {
-              "type": "media",
-              "source": "photo-tips",
-              "span": 5
+              "type": "prose",
+              "source": "what-you-get"
+            },
+            {
+              "type": "prose",
+              "source": "why-here"
+            },
+            {
+              "type": "prose",
+              "source": "reading-results"
+            },
+            {
+              "type": "prose",
+              "source": "privacy"
+            },
+            {
+              "type": "actions",
+              "variant": "one closing action in the tool's own verb, anchoring back to",
+              "source": "try-it"
             }
           ]
-        },
-        {
-          "type": "prose",
-          "source": "reading-score"
-        },
-        {
-          "type": "cards",
-          "variant": "quiet surface cards, no icon tiles",
-          "source": "more-ways"
-        },
-        {
-          "type": "prose",
-          "variant": "closing column whose one action says Find your look alike an",
-          "source": "closing"
         },
         {
           "type": "footer"
@@ -536,98 +592,6 @@
     }
   },
   "routeCompositions": {
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "capability": "celebrity-match"
-          },
-          {
-            "type": "prose",
-            "source": "privacy",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "source": "photo-tips",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "reading-score"
-          },
-          {
-            "type": "cards",
-            "source": "more-ways"
-          },
-          {
-            "type": "prose",
-            "source": "closing"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/celebrity-look-alike-actors/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "the same stage card preset to the actors-only library; place",
-            "capability": "celebrity-match"
-          },
-          {
-            "type": "prose",
-            "source": "library-difference"
-          },
-          {
-            "type": "prose",
-            "source": "who-this-suits"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "prose",
-            "variant": "closing action linking to this page's tool",
-            "source": "try-actors"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/what-celebrity-do-i-look-like/": {
       "root": {
         "type": "shell",
@@ -637,152 +601,38 @@
           },
           {
             "type": "hero",
-            "emphasis": "lead"
+            "variant": "one compact line naming this page's question"
           },
           {
             "type": "tool",
-            "variant": "same stage card, phrase-preset copy",
-            "capability": "celebrity-match"
+            "variant": "the home's stage card preset for this question; examples and",
+            "source": "try-it",
+            "capability": "cla-match"
           },
           {
-            "type": "prose",
-            "source": "your-result"
-          },
-          {
-            "type": "prose",
-            "source": "better-match"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/who-do-i-look-like/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "same stage card, phrase-preset copy",
-            "capability": "celebrity-match"
-          },
-          {
-            "type": "prose",
-            "source": "scores-here"
-          },
-          {
-            "type": "prose",
-            "source": "what-changes-it"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/celebrity-look-alike-generator/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "same stage card, phrase-preset copy",
-            "capability": "celebrity-match"
-          },
-          {
-            "type": "prose",
-            "source": "what-you-get"
-          },
-          {
-            "type": "prose",
-            "source": "what-it-is-not"
-          },
-          {
-            "type": "prose",
-            "source": "free-and-paid"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/face-similarity-test/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "same stage card preset so the similarity score is the headli",
-            "capability": "celebrity-match"
-          },
-          {
-            "type": "prose",
-            "source": "how-the-score-is-computed"
-          },
-          {
-            "type": "prose",
-            "source": "reading-your-score"
-          },
-          {
-            "type": "prose",
-            "source": "what-the-score-is-not"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/face-attractiveness-test/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "same stage card as the honest alternative to a attractivenes",
-            "capability": "celebrity-match"
-          },
-          {
-            "type": "prose",
-            "source": "what-tests-measure"
-          },
-          {
-            "type": "prose",
-            "source": "what-this-site-does"
-          },
-          {
-            "type": "prose",
-            "source": "limits"
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works"
+              },
+              {
+                "type": "prose",
+                "source": "reading-your-answer"
+              },
+              {
+                "type": "prose",
+                "source": "share-it"
+              },
+              {
+                "type": "prose",
+                "source": "privacy"
+              },
+              {
+                "type": "actions",
+                "source": "try-it"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -798,20 +648,55 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "hero"
           },
           {
-            "type": "steps",
-            "source": "the-pipeline"
-          },
-          {
-            "type": "prose",
-            "source": "why-results-differ"
-          },
-          {
-            "type": "prose",
-            "source": "what-it-gets-wrong"
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "answer"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 7,
+                    "children": [
+                      {
+                        "type": "steps",
+                        "variant": "the match pipeline as numbered stages at text size",
+                        "source": "pipeline"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 5,
+                    "children": [
+                      {
+                        "type": "media",
+                        "variant": "the marquee photograph as an attributed figure at the column",
+                        "source": "pipeline"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "prose",
+                "source": "accuracy"
+              },
+              {
+                "type": "faq",
+                "source": "faq"
+              },
+              {
+                "type": "actions",
+                "source": "answer"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -827,24 +712,32 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "hero"
           },
           {
-            "type": "steps",
-            "source": "steps"
-          },
-          {
-            "type": "prose",
-            "source": "photo-tips"
-          },
-          {
-            "type": "prose",
-            "source": "reading-scores"
-          },
-          {
-            "type": "prose",
-            "variant": "one action into the tool on the home"
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "answer"
+              },
+              {
+                "type": "steps",
+                "source": "steps"
+              },
+              {
+                "type": "prose",
+                "source": "photo-tips"
+              },
+              {
+                "type": "faq",
+                "source": "faq"
+              },
+              {
+                "type": "actions",
+                "source": "steps"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -852,7 +745,7 @@
         ]
       }
     },
-    "/contact/": {
+    "/celebrity-look-alike-generator/": {
       "root": {
         "type": "shell",
         "children": [
@@ -860,24 +753,298 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "hero"
           },
           {
-            "type": "prose",
-            "source": "wrong-result"
+            "type": "tool",
+            "variant": "the home's stage card, wording speaking the generator frame",
+            "source": "is-it-free",
+            "capability": "cla-match"
           },
           {
-            "type": "prose",
-            "source": "billing"
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-this-does"
+              },
+              {
+                "type": "prose",
+                "source": "result-card"
+              },
+              {
+                "type": "prose",
+                "source": "where-it-runs"
+              },
+              {
+                "type": "actions",
+                "source": "is-it-free"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "privacy"
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/face-similarity-test/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
           },
           {
-            "type": "prose",
-            "source": "cannot-help"
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "the stage card with the similarity percentage foregrounded i",
+            "capability": "cla-match"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-it-measures"
+              },
+              {
+                "type": "prose",
+                "source": "reading-the-number"
+              },
+              {
+                "type": "prose",
+                "source": "what-moves-your-score"
+              },
+              {
+                "type": "faq",
+                "source": "faq"
+              },
+              {
+                "type": "actions",
+                "source": "reading-the-number"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/face-attractiveness-test/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "the stage card with the symmetry-and-proportion readings for",
+            "capability": "cla-match"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-it-measures"
+              },
+              {
+                "type": "prose",
+                "source": "what-it-cannot-tell-you"
+              },
+              {
+                "type": "prose",
+                "source": "how-it-relates-to-matching"
+              },
+              {
+                "type": "faq",
+                "source": "faq"
+              },
+              {
+                "type": "actions",
+                "source": "what-it-measures"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/celebrity-look-alike-actors/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "the stage card preset to match against the actor-only librar",
+            "source": "run-it",
+            "capability": "cla-match"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "actor-library"
+              },
+              {
+                "type": "prose",
+                "source": "actor-vs-full"
+              },
+              {
+                "type": "prose",
+                "source": "reading-results"
+              },
+              {
+                "type": "actions",
+                "source": "run-it"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/who-do-i-look-like/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "the stage card, ranked-list result",
+            "source": "run-it",
+            "capability": "cla-match"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "ranked-list"
+              },
+              {
+                "type": "prose",
+                "source": "with-your-result"
+              },
+              {
+                "type": "actions",
+                "source": "run-it"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/whos-my-look-alike-celebrity/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "the stage card, wording speaking the who's-my question",
+            "capability": "cla-match"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-ranked-answer"
+              },
+              {
+                "type": "prose",
+                "source": "what-decides-the-order"
+              },
+              {
+                "type": "prose",
+                "source": "how-to-get-a-good-answer"
+              },
+              {
+                "type": "actions",
+                "source": "the-ranked-answer"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/celebrity-look-alike-database/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-a-database-is"
+              },
+              {
+                "type": "steps",
+                "variant": "the four-point checklist as numbered rows",
+                "source": "how-to-check"
+              },
+              {
+                "type": "table",
+                "variant": "comparison of tools as ledger rows: library, source, sign-up",
+                "source": "tool-comparison",
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "prose",
+                "source": "what-one-result-says"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-match-against"
+              },
+              {
+                "type": "actions",
+                "source": "what-we-match-against"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -894,21 +1061,149 @@
           },
           {
             "type": "hero",
-            "emphasis": "lead"
+            "variant": "one short pricing headline"
           },
           {
             "type": "cards",
-            "variant": "two plan cards side by side at 1440px, prices visible on the",
-            "source": "plans"
+            "variant": "four plan cards side by side on one desktop screen: Free, Fu",
+            "source": "plans",
+            "collapse": "stack"
           },
           {
             "type": "table",
-            "source": "compare",
+            "variant": "quota and feature rows, the recommended column tinted; label",
+            "source": "plans-detail",
             "mobilePresentation": "cards"
           },
           {
-            "type": "faq",
-            "source": "trust"
+            "type": "dataGrid",
+            "variant": "comparison rows grouped under small headings",
+            "source": "comparison"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "who-this-is-for"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "the red-curtain photograph as an attributed figure",
+                    "source": "who-this-is-for"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "how-a-result-is-made"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-does-not-do"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "one bounded message card",
+                    "capability": "contact-form",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "response-times"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help"
           },
           {
             "type": "footer"
@@ -924,28 +1219,19 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "hero"
           },
           {
             "type": "prose",
-            "source": "photo"
+            "source": "your-photo"
           },
           {
             "type": "prose",
-            "source": "how-matching-stays-local"
+            "source": "what-we-store"
           },
           {
             "type": "prose",
-            "source": "collected"
-          },
-          {
-            "type": "prose",
-            "source": "third-parties"
-          },
-          {
-            "type": "prose",
-            "source": "your-rights"
+            "source": "children"
           },
           {
             "type": "footer"
@@ -961,32 +1247,19 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "hero"
           },
           {
             "type": "prose",
-            "source": "the-service"
+            "source": "what-the-service-is"
           },
           {
             "type": "prose",
-            "source": "no-affiliation"
+            "source": "paid-plans"
           },
           {
             "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "purchases"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "prose",
-            "source": "changes"
+            "source": "ip-and-liability"
           },
           {
             "type": "footer"
@@ -1002,16 +1275,19 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "hero"
           },
           {
             "type": "prose",
-            "source": "what-is-stored"
+            "source": "essential"
           },
           {
             "type": "prose",
-            "source": "control"
+            "source": "analytics"
+          },
+          {
+            "type": "prose",
+            "source": "managing"
           },
           {
             "type": "footer"
@@ -1027,20 +1303,74 @@
             "type": "nav"
           },
           {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "full-report"
+          },
+          {
+            "type": "prose",
+            "source": "subscription"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
             "type": "hero",
-            "emphasis": "lead"
+            "variant": "one compact ivory display line that reads as the tool's titl"
           },
           {
-            "type": "prose",
-            "source": "when"
+            "type": "tool",
+            "variant": "one full-width stage card, gold-trimmed: input column left (",
+            "source": "try-it",
+            "capability": "cla-match",
+            "motion": "on success the top-match numeral and ranked rows rise in a s"
           },
           {
-            "type": "prose",
-            "source": "how"
-          },
-          {
-            "type": "prose",
-            "source": "not-covered"
+            "type": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "four plain numbered steps at text size",
+                "source": "how-it-works"
+              },
+              {
+                "type": "prose",
+                "source": "what-you-get"
+              },
+              {
+                "type": "prose",
+                "source": "why-here"
+              },
+              {
+                "type": "prose",
+                "source": "reading-results"
+              },
+              {
+                "type": "prose",
+                "source": "privacy"
+              },
+              {
+                "type": "actions",
+                "variant": "one closing action in the tool's own verb, anchoring back to",
+                "source": "try-it"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -1049,100 +1379,176 @@
       }
     }
   },
-  "capabilities": [],
-  "toolSpecs": [
+  "capabilities": [
     {
-      "id": "celebrity-match",
-      "title": "Celebrity Look Alike Finder",
-      "jtbd": "Detect the face in one selfie and compute a face descriptor entirely in the visitor's browser, match it against a bundled celebrity reference library, and return ranked matches with similarity scores plus a shareable result card.",
+      "id": "contact-form",
+      "title": "Write to the site",
+      "summary": "The contact page's message form: collects name, email and message and hands them to the site's contact handler.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message is sent only to the site owner's contact inbox; nothing is stored in the browser.",
       "inputs": [
         {
-          "id": "selfie",
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Your message"
+        }
+      ],
+      "states": {
+        "idle": "The form waits with labelled fields and a Send message button",
+        "working": "The button says Sending…",
+        "success": "An inline status line confirms the message was sent",
+        "error": "The status line says what went wrong and the fields keep their values",
+        "empty": "No result yet"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "must be a valid email address",
+          "message": "Enter a valid email so we can reply"
+        },
+        {
+          "id": "message-length",
+          "rule": "at least 20 characters",
+          "message": "Tell us a little more so we can help"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "One message per submission"
+      },
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "cla-match",
+      "title": "Celebrity look alike match",
+      "jtbd": "Detect the face in one selfie in the visitor's browser, compute its face descriptor, rank it against the bundled celebrity reference library, and render 5 ranked named matches with similarity percentages plus a shareable result card.",
+      "inputs": [
+        {
+          "id": "cla-file",
           "kind": "file",
-          "label": "Upload a selfie",
+          "label": "Your selfie",
           "required": true,
           "typical": {
             "kind": "photo",
-            "profile": "JPEG or PNG portrait, under 10 MB",
-            "content": "one clear front-facing selfie, face well lit and unobstructed"
+            "profile": "a straight-on, well-lit phone selfie, 1-8 MB JPG, PNG or WebP"
           }
         }
       ],
       "output": {
-        "label": "Top 5 ranked matches with similarity scores and a shareable result card",
-        "description": "A ranked list of named celebrity matches, best first, each with a 0-100 similarity score and bar, plus Download result card (PNG) and Copy result text actions."
+        "label": "Ranked look alike matches",
+        "description": "A marquee result area with the top match's giant similarity numeral and name, then 5 ranked named matches with similarity percentages, a face-reading strip (face shape, eye shape, colouring), and a do"
       },
       "acceptance": [
         {
-          "id": "sample-match",
+          "id": "five-ranked-matches",
           "given": {},
-          "files": {
-            "selfie": {
-              "name": "sample-face.jpg",
-              "mimeType": "image/jpeg",
-              "base64": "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"
-            }
-          },
           "expect": [
             {
-              "kind": "non-empty"
+              "kind": "json-has-fields",
+              "fields": [
+                "matches",
+                "matches.0.name",
+                "matches.0.similarity",
+                "matches.1.name",
+                "matches.4.similarity",
+                "resultCard"
+              ]
             },
             {
               "kind": "contains",
               "value": "%"
             },
             {
-              "kind": "contains",
-              "value": "1."
+              "kind": "non-empty"
             }
           ],
-          "expectedState": "success"
+          "files": {
+            "cla-file": {
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHe",
+              "mimeType": "image/png",
+              "name": "sample-selfie.png"
+            }
+          }
         },
         {
-          "id": "flat-image-error",
+          "id": "unusable-input",
           "given": {},
           "expect": [
             {
               "kind": "contains",
-              "value": "no face"
+              "value": "photo"
+            },
+            {
+              "kind": "non-empty"
             }
           ],
           "files": {
-            "selfie": {
-              "name": "flat-grey.png",
-              "mimeType": "image/png",
-              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            "cla-file": {
+              "base64": "aGkK",
+              "mimeType": "text/csv",
+              "name": "notes.csv"
             }
-          },
-          "expectedState": "error"
+          }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The photo is decoded, embedded and matched entirely in the visitor's browser; nothing is uploaded, stored or sent."
+      "privacyNote": "Face detection, descriptor and ranking run entirely in this browser against a bundled reference library; the photo is never uploaded."
     }
   ],
   "runtimeRequirements": {
     "requiresCapability": true,
     "requiredCapabilityOperations": [],
     "toolPromises": [
-      "Detect the face in one selfie and compute a face descriptor entirely in the visitor's browser, match it against a bundled celebrity reference library, and return ranked matches with similarity scores plus a shareable result card."
+      "Detect the face in one selfie in the visitor's browser, compute its face descriptor, rank it against the bundled celebrity reference library, and render 5 ranked named matches with similarity percentages plus a shareable result card."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": "d8421477afecad11f1949624e07fb1d03719dccb75c0ebfae61446d222eb8987",
+  "demandSelectionHash": "48cebddc0c28045c1cd2e3205dd786f5fa4f847666db8fbc9613030959ff413f",
   "assetPlan": [
     {
-      "path": "/images/entities/detect.svg",
-      "subject": "Detect",
+      "path": "/images/entities/star-by-face.svg",
+      "subject": "Star By Face",
       "purpose": "",
-      "alt": "Detect",
+      "alt": "Star By Face",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1151,16 +1557,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Detect",
+      "recordKey": "star-by-face",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/measure.svg",
-      "subject": "Measure",
+      "path": "/images/entities/twin-strangers.svg",
+      "subject": "Twin Strangers",
       "purpose": "",
-      "alt": "Measure",
+      "alt": "Twin Strangers",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1169,16 +1575,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Measure",
+      "recordKey": "twin-strangers",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/compare.svg",
-      "subject": "Compare",
+      "path": "/images/entities/gradient.svg",
+      "subject": "Gradient",
       "purpose": "",
-      "alt": "Compare",
+      "alt": "Gradient",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1187,16 +1593,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Compare",
+      "recordKey": "gradient",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/rank.svg",
-      "subject": "Rank",
+      "path": "/images/entities/lookalike-own.svg",
+      "subject": "Celebrity Look Alike",
       "purpose": "",
-      "alt": "Rank",
+      "alt": "Celebrity Look Alike",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1205,31 +1611,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Rank",
+      "recordKey": "lookalike-own",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/share.svg",
-      "subject": "Share",
-      "purpose": "",
-      "alt": "Share",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Share",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-price.svg",
+      "path": "/images/entities/cmp-price.svg",
       "subject": "Price",
       "purpose": "",
       "alt": "Price",
@@ -1241,16 +1629,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-price",
+      "recordKey": "cmp-price",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-matches.svg",
-      "subject": "Ranked matches in your result",
+      "path": "/images/entities/cmp-matches.svg",
+      "subject": "Ranked matches per run",
       "purpose": "",
-      "alt": "Ranked matches in your result",
+      "alt": "Ranked matches per run",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1259,16 +1647,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-matches",
+      "recordKey": "cmp-matches",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-reports.svg",
-      "subject": "Reports per purchase",
+      "path": "/images/entities/cmp-reports.svg",
+      "subject": "Full reports included",
       "purpose": "",
-      "alt": "Reports per purchase",
+      "alt": "Full reports included",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1277,16 +1665,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-reports",
+      "recordKey": "cmp-reports",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-card.svg",
-      "subject": "Shareable result card",
+      "path": "/images/entities/cmp-panel.svg",
+      "subject": "Face analysis panel",
       "purpose": "",
-      "alt": "Shareable result card",
+      "alt": "Face analysis panel",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1295,16 +1683,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-card",
+      "recordKey": "cmp-panel",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-account.svg",
-      "subject": "Account needed",
+      "path": "/images/entities/cmp-pdf.svg",
+      "subject": "Downloadable PDF",
       "purpose": "",
-      "alt": "Account needed",
+      "alt": "Downloadable PDF",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1313,43 +1701,58 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-account",
+      "recordKey": "cmp-pdf",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-views.svg",
+      "subject": "Actor and K-pop filter views",
+      "purpose": "",
+      "alt": "Actor and K-pop filter views",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-views",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#12241E;--surface:#1B352B;--surface-alt:#24453A;--text:#F2EDE2;--text-dim:#AFC6B8;--accent:#E9B44C;--on-accent:#221A05;--line:#3A5647;--radius:10px;--radius-lg:16px;--display:'Yeseva One',serif;--body:'Karla',sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--body);line-height:1.6;}h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-0.01em;}button.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius);font:inherit;font-weight:700;min-height:48px;padding:12px 28px;cursor:pointer;}button.ss-primary:hover{filter:brightness(1.06);}button.ss-primary:active{filter:brightness(.9);transform:translateY(1px);}button.ss-primary:focus-visible{outline:3px solid var(--text);outline-offset:3px;}button.ss-primary[aria-disabled='true']{filter:saturate(.4) brightness(.6);cursor:not-allowed;}.ss-secondary{background:none;border:none;color:var(--accent);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;min-height:44px;padding:8px 12px;}.ss-secondary:hover{color:var(--text);}.ss-secondary:focus-visible{outline:3px solid var(--text);outline-offset:2px;}.ss-drop{border:2px dashed var(--accent);border-radius:var(--radius-lg);min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;transition:background .18s ease,border-color .18s ease;}.ss-drop:hover,.ss-drop.is-dragover{background:var(--surface-alt);border-color:var(--text);}.ss-drop:focus-visible{outline:3px solid var(--text);outline-offset:3px;}select.ss-input,input.ss-input,textarea.ss-input{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);font:inherit;min-height:44px;padding:10px 14px;}select.ss-input:hover,input.ss-input:hover{border-color:var(--accent);}select.ss-input:focus-visible,input.ss-input:focus-visible,textarea.ss-input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent);}input[type='range'].ss-range{accent-color:var(--accent);height:32px;width:100%;}.ss-card{background:var(--surface);border-radius:var(--radius-lg);}.ss-bar{height:8px;border-radius:999px;background:var(--surface-alt);}.ss-bar>i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .5s cubic-bezier(0.3,0,0.2,1);}figure{margin:0;}figcaption{color:var(--text-dim);font-size:0.875rem;margin-top:8px;}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}",
+  "recipeCss": ":root{--background:#2B0F18;--surface:#3A1622;--surface-alt:#471D2B;--text:#F6EFE4;--text-dim:#C9B4AE;--accent:#E8B54B;--accent-strong:#F2C766;--on-accent:#2B1405;--secondary:#E98FA0;--line:#5A2A38;--radius:10px;--radius-lg:16px;--display:'Young Serif',serif;--body:'Public Sans',sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;}body{margin:0;}h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;letter-spacing:-0.01em;}a{color:var(--accent);}a:hover{color:var(--accent-strong);}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--text);outline-offset:2px;}.ss-header{border-bottom:1px solid var(--line);}.ss-header-row .ss-brand{font-family:var(--display);font-size:18px;color:var(--text);text-decoration:none;}button.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius);font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:14px 30px;cursor:pointer;transition:filter .15s ease,transform .1s ease;}button.ss-primary:hover{filter:brightness(1.08);}button.ss-primary:active{filter:brightness(.9);transform:translateY(1px);}button.ss-primary[aria-disabled=\"true\"],button.ss-primary:disabled{filter:saturate(.3) brightness(.6);cursor:not-allowed;}button.ss-secondary,.ss-secondary{background:none;border:none;color:var(--accent);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;padding:8px 10px;min-height:44px;}button.ss-secondary:hover,.ss-secondary:hover{color:var(--accent-strong);}button.ss-secondary:disabled,.ss-secondary[aria-disabled=\"true\"]{color:var(--text-dim);text-decoration:none;cursor:not-allowed;}input[type=text],input[type=email],input[type=search],input[type=tel],input[type=url],input[type=number],input[type=file],select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);font:inherit;padding:12px 14px;min-height:44px;max-width:100%;transition:border-color .15s ease;}input:hover,select:hover,textarea:hover{border-color:var(--accent);}input:disabled,select:disabled,textarea:disabled{background:var(--background);color:var(--text-dim);cursor:not-allowed;}select{accent-color:var(--accent);padding-right:36px;}textarea{min-height:120px;resize:vertical;}input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:20px;height:20px;}input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:8px;background:var(--surface-alt);border-radius:999px;}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent);cursor:pointer;}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent);cursor:pointer;}input[type=range]:disabled{opacity:.45;}.ss-drop{border:2px dashed var(--accent);border-radius:var(--radius-lg);background:var(--surface);min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;transition:background .18s ease,border-color .18s ease;}.ss-drop:hover,.ss-drop.is-dragover{background:var(--surface-alt);border-color:var(--text);}.ss-chip{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--text-dim);font:inherit;font-size:14px;padding:9px 16px;min-height:44px;cursor:pointer;transition:border-color .15s ease,color .15s ease;}.ss-chip:hover{border-color:var(--accent);color:var(--accent);}.ss-chip[aria-pressed=\"true\"]{border-color:var(--accent);color:var(--on-accent);background:var(--accent);}[data-match]{display:flex;align-items:baseline;gap:14px;padding:10px 0;}[data-match] .match-score{font-family:var(--display);color:var(--accent);font-size:26px;min-width:76px;}[data-match]:first-child .match-score{font-size:56px;}table,.ss-table{width:100%;border-collapse:collapse;font-size:15px;}table th{text-align:left;color:var(--text-dim);font-weight:600;}table td,table th{padding:12px 14px;border-bottom:1px solid var(--line);}tr:last-child td{border-bottom:none;}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "celebrity-match"
+      "contact-form",
+      "cla-match"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap"
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"
   ],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
-  "footerNote": "Celebrity Look Alike is an independent entertainment site with no affiliation or endorsement by any person named in a result. Matches are estimates for fun, not a scientific assessment.",
-  "contactEmail": "hello@lookalikeface.com",
+  "footerNote": "Free matches run entirely in your browser; results are for entertainment and are not identification. Independent site, not affiliated with any celebrity or platform named here.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-F0955VWX07",
     "clarity": "zu8huovvpw",
+    "cloudflare": "4b1a278d7e9248b3bd5d8ab4973be68e",
     "gtm": "GTM-P8BKFQ5N",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "lookalikeface.com"
     }
   },
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  }
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }

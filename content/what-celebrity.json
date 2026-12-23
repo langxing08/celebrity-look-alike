@@ -1,0 +1,154 @@
+{
+  "title": "What Celebrity Do I Look Like? Free Match in Your Browser",
+  "description": "Ask what celebrity do I look like and get a ranked answer in seconds: upload a selfie, see your top matches with percentages, free in your browser, photo never uploaded.",
+  "h1": "What Celebrity Do I Look Like?",
+  "heroText": "Ask the question, get the ranked answer. Drop one selfie into the tool and it names the celebrities your face most resembles, each with a similarity percentage — the closest first. It is free, there is no sign-up, and the match runs in your browser, so your photo is never uploaded. This page is the same celebrity look alike test as the [homepage tool](/), set up for exactly this question.",
+  "ctas": [
+    {
+      "label": "Show my matches",
+      "href": "/what-celebrity-do-i-look-like/",
+      "primary": true
+    },
+    {
+      "label": "How the matching works",
+      "href": "/how-does-celebrity-look-alike-work/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From question to ranked answer",
+      "body": "The engine answers in one pass, on your device, in seconds.",
+      "steps": [
+        {
+          "title": "Upload a selfie",
+          "body": "One clear photo, face forward, good light. It stays in your browser tab the whole time."
+        },
+        {
+          "title": "The face is measured",
+          "body": "Face detection finds your face and places landmarks on your features; the measurements become a face signature — numbers, not an image."
+        },
+        {
+          "title": "The library is searched",
+          "body": "Your signature is scored against the bundled celebrity reference library, right here on your device."
+        },
+        {
+          "title": "The answer appears",
+          "body": "5 ranked matches with a similarity percentage on each, closest first, plus a result card."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-answer",
+      "title": "How strong is my resemblance?",
+      "body": "Read the ranking as a neighbourhood of your face, not a single verdict.",
+      "items": [
+        {
+          "title": "The leader",
+          "body": "Your top match is the closest answer this photo produced. Quote it with its percentage so nobody overclaims."
+        },
+        {
+          "title": "The close field",
+          "body": "Names bunched just below mean several celebrities sit nearly as near — \"a mix\" is the honest answer, and the top name is the tie-breaker."
+        },
+        {
+          "title": "The gap",
+          "body": "Where percentages drop away marks the edge of your look-alike neighbourhood; names below it are distant resemblances."
+        },
+        {
+          "title": "Want the number explained?",
+          "body": "The [face similarity test](/face-similarity-test/) page walks through what the percentage measures, band by band."
+        }
+      ]
+    },
+    {
+      "id": "share-it",
+      "title": "Share the answer",
+      "body": "Every run produces a result card: your photo beside your top match with the percentage on it. Save it or post it straight from the page — the number keeps the conversation honest, and no copy of your photo exists anywhere else to find."
+    },
+    {
+      "id": "privacy",
+      "title": "The photo stays yours",
+      "body": "This page has no upload step in the network sense: the photo is read, measured and compared inside your browser, on your device. Nothing is sent to a server, nothing is stored, and no account is asked for, so no email sits behind your result. When you close the tab, the photo and the whole run disappear with it. The [privacy policy](/privacy/) has the complete statement."
+    },
+    {
+      "id": "try-it",
+      "title": "Get your answer now",
+      "body": "One photo below, and the ranked list is yours."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What photo works best?",
+      "answer": "A front-facing selfie in even light, with your whole face in frame and a neutral expression. Sunglasses, heavy shadow and extreme angles all hide the measurements the match needs. If your first result looks off, try a second photo before you quote it — the [full photo guide](/how-to-find-your-celebrity-look-alike/) covers this in detail."
+    },
+    {
+      "question": "Can it match me with an actor specifically?",
+      "answer": "Yes. The [actor match page](/celebrity-look-alike-actors/) runs the same engine against the actors in the library, so the ranked list shows only film and TV names."
+    },
+    {
+      "question": "Do I need to pay or create an account?",
+      "answer": "No. The match is free with no sign-up, because it runs on your device. A one-time Full Report and a subscription exist for deeper results, and both are described on the pricing page."
+    },
+    {
+      "question": "Will the same face get the same answer every time?",
+      "answer": "The same photo will: the library is fixed and the measuring never changes. A different photo — new angle, new light — can reorder the list, because it shows a slightly different face. That movement is information, not randomness."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "What Celebrity Do I Look Like — Face Match",
+        "url": "https://lookalikeface.com/what-celebrity-do-i-look-like/",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Any browser",
+        "description": "Upload a selfie and get your ranked celebrity matches with similarity percentages, free in your browser. The photo never leaves your device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What photo works best?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A front-facing selfie in even light, with your whole face in frame and a neutral expression. Sunglasses, heavy shadow and extreme angles hide the measurements the match needs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it match me with an actor specifically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The actor match page runs the same engine against the actors in the library, so the ranked list shows only film and TV names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to pay or create an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The match is free with no sign-up, because it runs on your device. A one-time Full Report and a subscription exist for deeper results."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the same face get the same answer every time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The same photo will: the library is fixed and the measuring never changes. A different photo can reorder the list, because it shows a slightly different face."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

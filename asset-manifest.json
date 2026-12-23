@@ -1,15 +1,15 @@
 {
   "available": [
-    "/images/entities/detect.svg",
-    "/images/entities/measure.svg",
-    "/images/entities/compare.svg",
-    "/images/entities/rank.svg",
-    "/images/entities/share.svg",
-    "/images/entities/pricing-price.svg",
-    "/images/entities/pricing-matches.svg",
-    "/images/entities/pricing-reports.svg",
-    "/images/entities/pricing-card.svg",
-    "/images/entities/pricing-account.svg"
+    "/images/entities/star-by-face.svg",
+    "/images/entities/twin-strangers.svg",
+    "/images/entities/gradient.svg",
+    "/images/entities/lookalike-own.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-matches.svg",
+    "/images/entities/cmp-reports.svg",
+    "/images/entities/cmp-panel.svg",
+    "/images/entities/cmp-pdf.svg",
+    "/images/entities/cmp-views.svg"
   ],
   "missing": []
 }
