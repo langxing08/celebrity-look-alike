@@ -1,7 +1,7 @@
 "use client";
 
-// The result-state offer beside the ranked match list (the funnel's result
-// moment): the OfferCard for the paid Full Report, shown to every visitor.
+// The result-state offer below the tool card (the funnel's result moment):
+// the OfferCard for the paid Full Report, shown to every visitor.
 // Conversion wiring, nothing else:
 //   - price_view — the existing paywall-shown funnel event — fires once per
 //     result, when the card actually becomes visible;

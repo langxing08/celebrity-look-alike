@@ -375,7 +375,18 @@ async function idleContract(page) {
       .querySelector(".ss-drop")
       ?.dispatchEvent(new Event("dragover", { bubbles: true, cancelable: true }));
   });
-  const drag = await page.evaluate(() => document.querySelector(".ss-drop").classList.contains("is-dragover"));
+  // React schedules the dragover state update at continuous-event priority,
+  // so the class lands in a later task; poll for it (same expectation, no
+  // false negative from reading one tick early).
+  let drag = false;
+  try {
+    await page.waitForFunction(
+      () => document.querySelector(".ss-drop")?.classList.contains("is-dragover") === true,
+      undefined,
+      { timeout: 5000 },
+    );
+    drag = true;
+  } catch {}
   ok("dropzone drag-over state", drag, drag ? "is-dragover set" : "class missing");
   return notReady;
 }
@@ -395,17 +406,34 @@ async function scanDesktop(page) {
 
 async function driveContact(page) {
   await page.goto(BASE + "/contact/", { waitUntil: "load" });
+  // Hydration barrier: the form sets data-hydrated in its own effect once
+  // the submit handler is attached. Without it a fast click can hit the
+  // native submit (WebKit repro: a pre-hydration click did a native GET and
+  // left the status line empty for the whole wait).
+  await page.waitForFunction(
+    () =>
+      document.querySelector("form[data-shipsite-contact]")?.getAttribute("data-hydrated") === "1",
+    null,
+    { timeout: 20000 },
+  );
   await page.fill('form[data-shipsite-contact] input[name="name"]', "Verify Live");
   await page.fill('form[data-shipsite-contact] input[name="email"]', "verify-live@example.com");
   await page.fill('form[data-shipsite-contact] textarea[name="message"]', "Automated end-to-end check — please ignore.");
   await page.click('form[data-shipsite-contact] button[type="submit"]');
+  // The form sets data-state="result" only after the Worker answered 200 —
+  // "Sending…" never satisfies it, so the check proves storage, not the click.
   await page.waitForFunction(
-    () => (document.querySelector("[data-shipsite-status]")?.textContent ?? "").trim().length > 3,
+    () =>
+      document.querySelector("form[data-shipsite-contact]")?.getAttribute("data-state") === "result",
     null,
     { timeout: 20000 },
   );
   const status = ((await page.textContent("[data-shipsite-status]")) ?? "").trim();
-  ok("contact form stores", !/fail|error|not stored|could not/i.test(status), status.slice(0, 90));
+  ok(
+    "contact form stores",
+    /\bsent\b/i.test(status) && !/fail|error|not stored|could not/i.test(status),
+    status.slice(0, 90),
+  );
 }
 
 async function drivePricing(page) {

@@ -4,7 +4,7 @@
 // site's own code to the site's own Worker (POST /api/_site/contact), which
 // stores the message in the site's D1 database. The status line reports what
 // happened, next to the form. Every word comes from lib/ui-strings.ts.
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type FieldErrors = { name?: string; email?: string; message?: string };

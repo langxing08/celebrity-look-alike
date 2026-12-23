@@ -419,17 +419,12 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
   scrollbar-width: thin;
   padding-inline-end: 2px;
 }
-/* The ranked list beside its result-state offer card (signed-out visitors):
-   one column whenever no card renders (signed-in, loading, other pages). */
+/* The ranked list. The result-moment offer is NOT beside it: a 16rem
+   sidebar column wraps the card's bullets into a 568px tower and pushes the
+   tool past one 1440×900 screen (verify-live's first-screen rule). The card
+   sits below the tool card at result-area width (~310px tall) instead. */
 .ss-result-duo { display: flex; flex-direction: column; gap: var(--space-s, 12px); }
-@media (min-width: 901px) {
-  .ss-result-duo:has(> [data-shipsite-paywall]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
-    align-items: start;
-    gap: var(--space-m, 16px);
-  }
-}
+.ss-after-result { margin-block-start: var(--space-m, 16px); max-width: 44rem; }
 .ss-match {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto;

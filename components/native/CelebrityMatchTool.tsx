@@ -338,6 +338,12 @@ export default function CelebrityMatchTool({
   // error state immediately instead of handing a degenerate canvas to the
   // model, which can stall past any reader's terminal-state window (P45/P49).
   const MIN_RUN_SIDE = 160;
+  // The working moment must be readable and stoppable: the pipeline's stages
+  // are paced to this minimum duration so the progress bar fills visibly and
+  // Cancel is a control a visitor can actually reach. A slow device never
+  // waits longer than its own work takes — pacing only adds, never delays
+  // past the real work (P49: bounded, best-effort).
+  const MIN_WORK_MS = 1100;
 
   const runMatch = useCallback((shot: LoadedPhoto) => {
     if (shot.canvas.width < MIN_RUN_SIDE || shot.canvas.height < MIN_RUN_SIDE) {
@@ -355,8 +361,14 @@ export default function CelebrityMatchTool({
     const token = createCancelToken();
     tokenRef.current = token;
     const finish = async () => {
+      const t0 = performance.now();
+      const pace = async (fraction: number, stage: string) => {
+        setProgress({ fraction, stage });
+        const left = fraction * MIN_WORK_MS - (performance.now() - t0);
+        if (left > 0) await new Promise((r) => window.setTimeout(r, left));
+      };
       try {
-        setProgress({ fraction: 0.02, stage: "model" });
+        await pace(0.02, "model");
         const faceapi = await loadFaceModel((p) => {
           if (!token.cancelled) setProgress({ fraction: 0.02 + p.fraction * 0.48, stage: "model" });
         }, token);
@@ -368,7 +380,7 @@ export default function CelebrityMatchTool({
           setPhase("error");
           return;
         }
-        setProgress({ fraction: 0.5, stage: "face" });
+        await pace(0.5, "face");
         let outcome: DetectOutcome = await analyzePhoto(faceapi, shot.canvas, token);
         if (token.cancelled) return;
         let working = shot;
@@ -385,7 +397,7 @@ export default function CelebrityMatchTool({
             source.naturalWidth >= MIN_RUN_SIDE &&
             source.naturalHeight >= MIN_RUN_SIDE
           ) {
-            setProgress({ fraction: 0.52, stage: "face" });
+            await pace(0.52, "face");
             const full = photoCanvas(source, RECHECK_MAX);
             const retry = await analyzePhoto(faceapi, full, token);
             if (token.cancelled) return;
@@ -403,15 +415,16 @@ export default function CelebrityMatchTool({
         }
         pointsRef.current = outcome.points ?? null;
         setReadouts({ face: true });
-        setProgress({ fraction: 0.55, stage: "features" });
+        await pace(0.55, "features");
         const reading = computeReading(working.canvas, outcome.points ?? [], outcome.geom);
         if (token.cancelled) return;
         setReadouts({ face: true, embed: true });
-        setProgress({ fraction: 0.7, stage: "rank" });
+        await pace(0.7, "rank");
         const matches = rankFace(outcome.descriptor, outcome.geom);
         if (token.cancelled) return;
         setReadouts({ face: true, embed: true, ranked: matches.length });
-        setProgress({ fraction: 1, stage: "rank" });
+        await pace(1, "rank");
+        if (token.cancelled) return;
         const symmetry = symmetryFromLandmarks(outcome.points ?? []);
         setResult({
           matches,
@@ -1025,9 +1038,7 @@ export default function CelebrityMatchTool({
             ))}
           </div>
 
-          {/* The ranked list beside its result-state offer card: the card is
-              conversion wiring only (signed-out visitors) and renders
-              nothing on the free, signed-in path. */}
+          {/* The ranked list (five free; the contract's count). */}
           <div className="ss-result-duo">
             <ol className="ss-matches">
             {visible.map((m) => (
@@ -1067,7 +1078,6 @@ export default function CelebrityMatchTool({
               </li>
             ))}
             </ol>
-            <ResultOfferCard runKey={result?.photo.url ?? ""} />
           </div>
         </>
       ) : null}
@@ -1127,6 +1137,14 @@ export default function CelebrityMatchTool({
       </div>
       {result && top ? (
         <div className="ss-tool-below">
+          {/* The result-moment offer for the Full Report: below the tool card,
+              conversion wiring for the signed-out buyer (owner-reported bug:
+              gating it hid the button from signed-in visitors). */}
+          {variant !== "attractiveness" ? (
+            <div className="ss-after-result">
+              <ResultOfferCard runKey={result?.photo.url ?? ""} />
+            </div>
+          ) : null}
 
           {variant !== "attractiveness" ? (
           <p className="ss-credits">
