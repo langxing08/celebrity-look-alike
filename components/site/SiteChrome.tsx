@@ -8,6 +8,7 @@
 // the look lives in app/globals.css.
 
 import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
 import { Brand, Footer, Header } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
@@ -57,6 +58,11 @@ export function SiteHeader({
     <Header
       className={className}
       menuLabel={t.menuLabel}
+      // The account area sits at the header's right end. This launch connects
+      // no Google sign-in, so it renders its own "Sign-in coming soon" state
+      // (GET /api/auth/config answers sign_in_ready:false) until sign-in is
+      // ready, and links into /api/auth only then.
+      actions={<AccountArea />}
       brand={
         <Brand
           name={config.brandName}
