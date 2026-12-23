@@ -100,7 +100,7 @@ export default function ActorsPage() {
           title={content.h1}
           lead={content.toolBlurb}
           intro={
-            <>
+            <p>
               {content.heroText}
               {quietCta ? (
                 <>
@@ -108,7 +108,7 @@ export default function ActorsPage() {
                   <a className="ss-quiet-link" href={quietCta.href}>{quietCta.label}</a>
                 </>
               ) : null}
-            </>
+            </p>
           }
         >
           <CelebrityMatchTool t={t} siteName={siteConfig.brandName} siteUrl={SITE_URL} library="actors" />

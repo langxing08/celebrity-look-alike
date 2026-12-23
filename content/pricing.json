@@ -1,9 +1,9 @@
 {
-  "title": "Celebrity Look Alike Pricing — Free Matches, $9.99 Full Report",
-  "description": "The face match is free in your browser, no sign-up. Get a Full Report for $9.99 once: 12 ranked matches with similarity scores in one shareable result.",
-  "h1": "Pricing — free matches, one paid Full Report",
-  "updated": "2026-12-19",
-  "heroText": "Celebrity Look Alike is for anyone who wants to know which celebrity they resemble. Matching stays free; the Full Report is the one-time upgrade when you want the complete ranked list.",
+  "title": "Pricing — Free Matches, Full Report & Lookalike Plus",
+  "description": "Free face matches in your browser, a one-time $9.99 Full Report with 12 ranked matches, and Lookalike Plus at $4.99 a month or $39.99 a year. Cancel anytime.",
+  "h1": "Pricing",
+  "updated": "2026-12-23",
+  "heroText": "Matching stays free for everyone; the paid plans are for when you want a deeper, downloadable answer. Pick a one-time report or a monthly plan — no subscription needed to run the tool.",
   "ctas": [
     {
       "label": "Try the free match",
@@ -15,158 +15,184 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "",
+      "body": "Three ways to use Celebrity Look Alike, in the visitor's terms: run the free match 20 times a month on your device, buy one deep report, or subscribe for a set of reports every month.",
       "items": [
         {
           "title": "Free face match — $0",
-          "body": "Run the tool as often as you like, in your browser. You get ranked celebrity matches with similarity scores and a shareable result card."
+          "body": "5 ranked matches with similarity scores · your shareable result card · no account, no sign-up · your photo never leaves your device. 20 match runs a month, counted in your browser and reset monthly."
         },
         {
-          "title": "Full Report — $9.99 once",
-          "body": "One detailed report per purchase with 12 ranked matches per report, deeper than the free result, plus your shareable card. Pay once, keep the report."
+          "title": "Full Report — $9.99 one time",
+          "body": "12 ranked matches · face analysis panel: face shape, eye shape, eye colour, skin tone · downloadable PDF · actor and K-pop filter views. One detailed report per purchase; pay once, keep it."
+        },
+        {
+          "title": "Lookalike Plus — $3.33/month",
+          "body": "$39.99 billed yearly (save 33% vs monthly) · 4 full reports each month · 12 ranked matches per report · everything the Full Report includes. The steady choice if you and your friends keep matching."
         }
       ]
     },
     {
-      "id": "compare",
+      "id": "plans-detail",
+      "title": "Choose your paid plan",
+      "body": "Both paid plans return the same depth per report; the difference is how many you buy.",
+      "items": [
+        {
+          "title": "Full Report",
+          "body": "$9.99 one time · 1 full report · 12 ranked matches per report · face analysis panel · PDF download · actor and K-pop filter views."
+        },
+        {
+          "title": "Lookalike Plus",
+          "body": "$4.99 a month · 4 full reports per month · 12 ranked matches per report · everything the Full Report includes · cancel anytime."
+        },
+        {
+          "title": "Lookalike Plus (yearly)",
+          "body": "$39.99 a year — $3.33 a month, save 33% · 4 full reports per month · 12 ranked matches per report · cancel anytime."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
       "title": "What separates the plans",
-      "body": "",
+      "body": "Secure card checkout, cancel anytime.",
       "table": {
-        "caption": "Free match vs Full Report",
+        "caption": "Free match vs Full Report vs Lookalike Plus",
         "columns": [
           "What you get",
           "Free face match",
-          "Full Report"
+          "Full Report",
+          "Lookalike Plus"
         ],
         "rows": [
           {
             "cells": [
               "Price",
               "$0",
-              "$9.99 once"
+              "$9.99 one time",
+              "$4.99/mo or $39.99/yr"
             ],
             "status": "working",
-            "recordKey": "pricing-price",
-            "observedAt": "2026-12-17",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-23",
             "sourceUrl": "https://lookalikeface.com/pricing/"
           },
           {
             "cells": [
-              "Ranked matches in your result",
+              "Ranked matches per run",
               "5",
+              "12",
               "12"
             ],
             "status": "working",
-            "recordKey": "pricing-matches",
-            "observedAt": "2026-12-17",
+            "recordKey": "cmp-matches",
+            "observedAt": "2026-12-23",
             "sourceUrl": "https://lookalikeface.com/pricing/"
           },
           {
             "cells": [
-              "Reports per purchase",
-              "Not applicable",
-              "1"
+              "Full reports included",
+              "—",
+              "1 total",
+              "4 per month"
             ],
             "status": "working",
-            "recordKey": "pricing-reports",
-            "observedAt": "2026-12-17",
+            "recordKey": "cmp-reports",
+            "observedAt": "2026-12-23",
             "sourceUrl": "https://lookalikeface.com/pricing/"
           },
           {
             "cells": [
-              "Shareable result card",
+              "Face analysis panel",
+              "—",
               "Yes",
               "Yes"
             ],
             "status": "working",
-            "recordKey": "pricing-card",
-            "observedAt": "2026-12-17",
-            "sourceUrl": "https://lookalikeface.com/pricing/"
-          },
-          {
-            "cells": [
-              "Account needed",
-              "No",
-              "No"
-            ],
-            "status": "working",
-            "recordKey": "pricing-account",
-            "observedAt": "2026-12-17",
+            "recordKey": "cmp-panel",
+            "observedAt": "2026-12-23",
             "sourceUrl": "https://lookalikeface.com/pricing/"
           },
           {
             "cells": [
               "Downloadable PDF",
-              "No",
+              "—",
+              "Yes",
               "Yes"
             ],
             "status": "working",
-            "recordKey": "pricing-pdf",
-            "observedAt": "2026-12-17",
+            "recordKey": "cmp-pdf",
+            "observedAt": "2026-12-23",
             "sourceUrl": "https://lookalikeface.com/pricing/"
           },
           {
             "cells": [
-              "How long you keep it",
-              "Downloads are yours; the match lives in your tab",
-              "Yours to keep"
+              "Actor and K-pop filter views",
+              "—",
+              "Yes",
+              "Yes"
             ],
             "status": "working",
-            "recordKey": "pricing-retention",
-            "observedAt": "2026-12-17",
+            "recordKey": "cmp-views",
+            "observedAt": "2026-12-23",
             "sourceUrl": "https://lookalikeface.com/pricing/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-23"
       }
-    },
-    {
-      "id": "trust",
-      "title": "Trust",
-      "body": "Payments are processed by a verified payment provider. Refunds and cancellations are covered in the questions below."
     }
   ],
   "faq": [
     {
-      "question": "What exactly do I get for $9.99?",
-      "answer": "One Full Report per purchase. It is a one-time payment, not a subscription."
+      "question": "What does Lookalike Plus cost and how often is it charged?",
+      "answer": "$4.99 a month, charged each month until you cancel, or $39.99 a year, charged once a year. Both include 4 full reports a month with 12 ranked matches per report."
     },
     {
-      "question": "Is the free tool really free?",
-      "answer": "Yes. The face match runs in your browser, costs the visitor nothing, and needs no account or sign-up. The Full Report is optional and separate."
+      "question": "How do I cancel Lookalike Plus?",
+      "answer": "Cancel in the payment provider's secure billing portal — the link is in your purchase receipt email — at any time; no email or phone call needed. Cancelling stops the next charge; you keep full access to the end of the period you already paid for."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Yes, within 14 days of purchase if the report failed to deliver or does not work as described. See the refund policy for the full terms and how to request one."
+      "answer": "The Full Report is a one-time purchase, kept once delivered, and refunds follow the refund policy linked in the footer. For Lookalike Plus, a cancelled plan is not charged again; refund requests for a just-started period are handled under the same policy."
     },
     {
-      "question": "Do I need an account or subscription?",
-      "answer": "No. There is no account and nothing to cancel, because the Full Report is a one-time purchase. Once you have your report, there are no further charges."
+      "question": "Is payment secure?",
+      "answer": "Checkout runs over a secure, encrypted payment flow with recognised card payment methods. Your card details go to the payment provider, never to this site."
     },
     {
-      "question": "Can the report find my actor lookalike?",
-      "answer": "Yes. The 12 ranked matches in a Full Report are drawn from the same reference library the free match uses, which includes well-known actors, so an actor lookalike appears in the ranked list whenever the library holds a close match."
+      "question": "Do free matches expire or run out?",
+      "answer": "You get 20 free match runs a month, counted in your own browser — no account involved. The counter resets on the first of the next month, and the tool shows that date when you reach the limit. The paid plans' reports don't count against it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Celebrity Look Alike Full Report",
-    "url": "https://lookalikeface.com/pricing/",
-    "offers": {
-      "@type": "Offer",
-      "price": "9.99",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://lookalikeface.com/pricing/"
-    },
-    "brand": {
-      "@type": "Brand",
-      "name": "Celebrity Look Alike"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Celebrity Look Alike",
-      "url": "https://lookalikeface.com/"
-    }
+    "@type": "SoftwareApplication",
+    "name": "Celebrity Look Alike",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web browser",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free face match",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Full Report",
+        "price": "9.99",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Lookalike Plus",
+        "price": "4.99",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Lookalike Plus yearly",
+        "price": "39.99",
+        "priceCurrency": "USD"
+      }
+    ]
   }
 }

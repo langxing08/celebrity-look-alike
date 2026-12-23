@@ -15,8 +15,20 @@ import {
   createCheckoutSession,
   fetchOnetimeOrder,
   findOnetimeOrderByExternalId,
+  fetchSubscriptionOrder,
+  findSubscriptionOrderByExternalId,
   verifyWebhookSignature,
 } from "./waffo.mjs";
+import {
+  TIERS,
+  tierFor,
+  isSubscriptionTier,
+  grantExpiryFor,
+  FREE_RUNS_PER_MONTH,
+  FREE_MATCHES_PER_RUN,
+  PAID_MATCHES_PER_RUN,
+  PLUS_REPORTS_PER_MONTH,
+} from "./tiers.mjs";
 
 const PRICING_PATH = "/pricing/";
 const CHECKOUT_SUCCESS_TARGET = `${PRICING_PATH}?checkout=success`;
@@ -24,10 +36,9 @@ const CHECKOUT_CANCELLED_TARGET = `${PRICING_PATH}?checkout=cancelled`;
 const CHECKOUT_UNAVAILABLE_TARGET = `${PRICING_PATH}?checkout=unavailable`;
 const CHECKOUT_PENDING_TARGET = `${PRICING_PATH}?checkout=pending`;
 
-// The pricing contract's one tier: a one-time $9.99 full report.
-const TIERS = {
-  report: { tier: "report", period: "onetime", amountUsd: "9.99", currency: "USD", productVar: "WAFFO_PRODUCT_REPORT" },
-};
+// The pricing contract's tiers live in tiers.mjs — shared with entitlements.mjs
+// and /api/pay/plan so the site cannot sell a limit the plan route does not
+// publish: the one-time Full Report and Lookalike Plus (monthly and yearly).
 
 function redirect(path, origin) {
   return new Response(null, { status: 303, headers: { Location: new URL(path, origin).toString(), "Cache-Control": "no-store" } });
@@ -59,12 +70,15 @@ export async function readSessionRow(env, request) {
 export function payStatusPayload(env) {
   const ctx = paymentContext(env);
   const keysBound = Boolean(ctx.merchantId && ctx.privateKey);
-  const products = {};
-  if (ctx.productId) products.report = ctx.productId;
+  // One product per pricing-contract tier, so /api/pay/status reports what
+  // checkout actually charges with: the one-time report and both Plus periods.
+  const products = Object.fromEntries(
+    Object.entries({ ...ctx.productIds }).filter(([, id]) => Boolean(id)),
+  );
   return {
     keysBound,
     mode: ctx.mode,
-    ready: keysBound && Boolean(ctx.storeId && ctx.productId),
+    ready: keysBound && Boolean(ctx.storeId && products.report),
     project: ctx.project,
     store: ctx.storeId,
     products,
@@ -80,7 +94,7 @@ export async function handlePayCheckout(request, env) {
   const origin = url.origin;
   const ctx = paymentContext(env);
   const plan = url.searchParams.get("plan") ?? "";
-  const tier = TIERS[plan];
+  const tier = tierFor(plan);
   // When the checkout cannot be created the buyer is sent back to /pricing/
   // with the plan preserved (never the raw query value: only a validated tier
   // name goes into the redirect, P51) — the page renders a retry link back
@@ -230,10 +244,33 @@ export async function handlePayCheckout(request, env) {
 }
 
 // One shared atomic idempotent grant, keyed by store, mode and order. Both the
-// verified return and the verified webhook land here.
+// verified return and the verified webhook land here. A one-time purchase is
+// granted once (ON CONFLICT DO NOTHING); a subscription grant is EXTENDED by
+// each renewal — the renewal webhook carries the same subscription order id,
+// so the same key moves expires_at forward one period plus grace, and a stale
+// event that would shorten the grant neither grants nor reports a purchase.
 async function grantOrder(env, grant) {
   const key = `${grant.storeId}:${grant.mode}:${grant.orderId}`;
   const now = new Date().toISOString();
+  if (grant.period) {
+    const existing = await env.DB.prepare(
+      `SELECT expires_at FROM shipsite_entitlements WHERE id = ?1`,
+    ).bind(key).first().catch(() => null);
+    if (existing?.expires_at && grant.expiresAt && existing.expires_at >= grant.expiresAt) return false;
+    await env.DB.prepare(
+      `INSERT INTO shipsite_entitlements (id, store_id, mode, order_id, tier, period, expires_at, amount_usd, currency, buyer_sid, buyer_email, granted_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)
+       ON CONFLICT (id) DO UPDATE SET period = excluded.period, expires_at = excluded.expires_at, granted_at = excluded.granted_at`,
+    ).bind(key, grant.storeId, grant.mode, grant.orderId, grant.tier, grant.period, grant.expiresAt ?? null, grant.amountUsd, grant.currency, grant.buyerSid ?? null, grant.buyerEmail ?? null, now).run();
+    await recordSiteEvent(env, "purchase", {
+      offer: grant.tier,
+      tier: grant.tier,
+      amount_usd: Number(grant.amountUsd),
+      currency: grant.currency,
+      mode: grant.mode,
+    }, grant.buyerSid ?? null);
+    return true;
+  }
   const result = await env.DB.prepare(
     `INSERT INTO shipsite_entitlements (id, store_id, mode, order_id, tier, amount_usd, currency, buyer_sid, buyer_email, granted_at)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
@@ -274,11 +311,55 @@ function orderMatches(order, ctx, tier, orderId) {
   return PAID_STATUS.test(String(order.status ?? ""));
 }
 
+// A settled subscription order: "active" (or "canceling" — paid to the end
+// of its period). past_due is not settled access and is never granted.
+const SUB_ACTIVE_STATUS = /^(active|canceling)$/i;
+
+// A subscription order passes the same binding checks as a one-time order
+// minus the amount: the subscription product itself carries the contract
+// price (created from the same pricing contract), the currency is on the
+// order. Store, mode, external id and settled status must still match.
+function subscriptionOrderMatches(order, ctx, orderId) {
+  if (!order || typeof order !== "object") return false;
+  if (order.storeId !== ctx.storeId) return false;
+  if (Boolean(order.testMode) !== (ctx.mode === "test")) return false;
+  if (order.orderMerchantExternalId && order.orderMerchantExternalId !== orderId) return false;
+  if (String(order.currency ?? "").toUpperCase() !== "USD") return false;
+  return SUB_ACTIVE_STATUS.test(String(order.status ?? ""));
+}
+
 async function settleReturn(env, ctx, orderId, tier, session) {
   let order = null;
   const row = await env.DB.prepare(
     `SELECT provider_order_id, provider_session_id FROM shipsite_orders WHERE id = ?1 AND store_id = ?2 AND mode = ?3 AND tier = ?4`,
   ).bind(orderId, ctx.storeId, ctx.mode, tier.tier).first();
+  if (isSubscriptionTier(tier)) {
+    // Same retrieval as the one-time path: by the stored provider id first,
+    // then by the merchant external id this site persisted before the
+    // redirect. The grant runs one billing period plus grace (grantExpiryFor).
+    if (row?.provider_order_id) {
+      try { order = await fetchSubscriptionOrder(ctx, row.provider_order_id); } catch { order = null; }
+    }
+    if (!order) {
+      try { order = await findSubscriptionOrderByExternalId(ctx, orderId); } catch { order = null; }
+    }
+    if (!order || !subscriptionOrderMatches(order, ctx, orderId)) return false;
+    await env.DB.prepare(
+      `UPDATE shipsite_orders SET status = 'paid', provider_order_id = ?2, updated_at = ?3 WHERE id = ?1`,
+    ).bind(orderId, order.id, new Date().toISOString()).run();
+    return grantOrder(env, {
+      storeId: ctx.storeId,
+      mode: ctx.mode,
+      orderId,
+      tier: tier.tier,
+      amountUsd: tier.amountUsd,
+      currency: tier.currency,
+      period: tier.period,
+      expiresAt: grantExpiryFor(tier.period),
+      buyerSid: session?.sid ?? null,
+      buyerEmail: order.buyerEmail ?? session?.email ?? null,
+    });
+  }
   if (row?.provider_order_id) {
     try { order = await fetchOnetimeOrder(ctx, row.provider_order_id); } catch { order = null; }
   }
@@ -306,8 +387,18 @@ export async function handlePayReturn(request, env) {
   const origin = url.origin;
   const ctx = paymentContext(env);
   const orderId = url.searchParams.get("order") ?? "";
-  const tier = TIERS.report;
   if (!orderId || !ctx.storeId || !(ctx.merchantId && ctx.privateKey)) return redirect(CHECKOUT_UNAVAILABLE_TARGET, origin);
+  // The return's tier is the one the persisted order was created for — the
+  // same lookup the webhook does. A constant here would settle a Plus return
+  // against the report order row, or grant the wrong tier.
+  let tier = null;
+  try {
+    const orderRow = await env.DB.prepare(
+      `SELECT tier FROM shipsite_orders WHERE id = ?1 AND store_id = ?2`,
+    ).bind(orderId, ctx.storeId).first();
+    tier = (orderRow?.tier && (TIERS[orderRow.tier] ?? tierFor(orderRow.tier))) || null;
+  } catch { tier = null; }
+  if (!tier) return redirect(CHECKOUT_PENDING_TARGET, origin);
   const session = await readSessionRow(env, request);
   let settled = false;
   try { settled = await settleReturn(env, ctx, orderId, tier, session); } catch { settled = false; }
@@ -334,9 +425,47 @@ export async function handlePayWebhook(request, env) {
 
   const data = event.data ?? event.order ?? {};
   const orderId = String(data.orderId ?? data.id ?? "");
-  const tier = TIERS.report;
+  // The tier is the one the persisted order was created for, looked up by the
+  // merchant external id this site set at checkout — never guessed from the
+  // event payload. An unknown order is never granted.
+  let tier = null;
   try {
-    if (orderId && /^order\.(completed|paid)|payment\.(succeeded|captured)/i.test(type)) {
+    const orderRow = orderId
+      ? await env.DB.prepare(`SELECT tier FROM shipsite_orders WHERE id = ?1`).bind(orderId).first()
+      : null;
+    tier = (orderRow?.tier && TIERS[orderRow.tier]) || null;
+  } catch { tier = null; }
+  try {
+    if (orderId && tier && isSubscriptionTier(tier) && /^subscription\.(activated|payment_succeeded|renewed|recovered)/i.test(type)) {
+      // Subscription activations and renewals settle through the same
+      // verified grant: the subscription order is retrieved server-side, its
+      // bindings checked, and the grant extended one period plus grace. The
+      // event-id dedupe above stops replays; canceling/canceled need no
+      // action (the grant already runs to the period's end).
+      let order = null;
+      try { order = await fetchSubscriptionOrder(ctx, orderId); } catch { order = null; }
+      const externalId = order?.orderMerchantExternalId ?? data.metadata?.shipsite_order_id ?? data.orderMetadata?.shipsite_order_id;
+      if (!order && externalId && externalId !== orderId) {
+        try { order = await findSubscriptionOrderByExternalId(ctx, externalId); } catch { order = null; }
+      }
+      const bound = externalId || orderId;
+      if (order && subscriptionOrderMatches(order, ctx, bound)) {
+        await env.DB.prepare(
+          `UPDATE shipsite_orders SET status = 'paid', provider_order_id = ?2, updated_at = ?3 WHERE id = ?1`,
+        ).bind(bound, order.id, new Date().toISOString()).run();
+        await grantOrder(env, {
+          storeId: ctx.storeId,
+          mode: ctx.mode,
+          orderId: bound,
+          tier: tier.tier,
+          amountUsd: tier.amountUsd,
+          currency: tier.currency,
+          period: tier.period,
+          expiresAt: grantExpiryFor(tier.period),
+          buyerEmail: order.buyerEmail ?? data.buyerEmail ?? null,
+        });
+      }
+    } else if (orderId && tier && /^order\.(completed|paid)|payment\.(succeeded|captured)/i.test(type)) {
       // Settle the same way the return does: verify server-side, grant once.
       let order = null;
       try { order = await fetchOnetimeOrder(ctx, orderId); } catch { order = null; }
@@ -363,7 +492,7 @@ export async function handlePayWebhook(request, env) {
       await env.DB.prepare(`UPDATE shipsite_orders SET status = 'refunded', updated_at = ?2 WHERE id = ?1`).bind(orderId, new Date().toISOString()).run();
       await env.DB.prepare(`DELETE FROM shipsite_entitlements WHERE store_id = ?1 AND mode = ?2 AND order_id = ?3`)
         .bind(ctx.storeId, ctx.mode, orderId).run();
-      await recordSiteEvent(env, "refund", { offer: tier.tier, tier: tier.tier, amount_usd: Number(tier.amountUsd), mode: ctx.mode }, null);
+      await recordSiteEvent(env, "refund", { offer: tier?.tier ?? "unknown", tier: tier?.tier ?? "unknown", amount_usd: Number(tier?.amountUsd ?? 0), mode: ctx.mode }, null);
     }
   } catch { /* a grant failure must not fail the webhook ack; the event is deduped */ }
   return json({ ok: true });
@@ -372,9 +501,12 @@ export async function handlePayWebhook(request, env) {
 export async function entitlementFor(env, session) {
   if (!session) return null;
   try {
+    // Only a grant still inside its period is a plan: an expired subscription
+    // (the renewal never arrived) answers free again, while a one-time grant
+    // (expires_at NULL) never lapses.
     return await env.DB.prepare(
-      `SELECT tier, granted_at FROM shipsite_entitlements WHERE buyer_sid = ?1 OR buyer_email = ?2 ORDER BY granted_at DESC LIMIT 1`,
-    ).bind(session.sid, session.email).first();
+      `SELECT tier, period, expires_at, granted_at FROM shipsite_entitlements WHERE (buyer_sid = ?1 OR buyer_email = ?2) AND (expires_at IS NULL OR expires_at > ?3) ORDER BY (expires_at IS NULL) DESC, granted_at DESC LIMIT 1`,
+    ).bind(session.sid, session.email, new Date().toISOString()).first();
   } catch {
     return null;
   }
@@ -384,23 +516,115 @@ export async function entitlementFor(env, session) {
 // out, it answers the free plan; signed in with a settled purchase (the same
 // lookup the tool area uses), it answers the report plan. The limits come
 // from one place so the answer cannot drift from what checkout actually
-// sells: the free tier runs 5 ranked matches on the device with no quota,
-// and the one-time report extends that to the 12-match list, face analysis
-// and the PDF report (pricing.md, monetization/1.3).
+// sells: the free tier runs 5 ranked matches, 20 runs a month, counted on
+// the device (the server keeps no usage ledger — backend-contract.md), and
+// the one-time report extends a run to the 12-match list, face analysis and
+// the PDF report (pricing.md, monetization/1.3).
 const PLAN_LIMITS = {
-  free: { rankedMatches: 5, faceAnalysis: false, resultCard: true, pdfReport: false, quota: null },
-  report: { rankedMatches: 12, faceAnalysis: true, resultCard: true, pdfReport: true, quota: null },
+  free: { rankedMatches: FREE_MATCHES_PER_RUN, faceAnalysis: false, resultCard: true, pdfReport: false, watermarkFreeCard: false, runsPerMonth: FREE_RUNS_PER_MONTH, monthlyFullReports: 0 },
+  report: { rankedMatches: 12, faceAnalysis: true, resultCard: true, pdfReport: true, quota: null, monthlyFullReports: 1 },
+  plus: { rankedMatches: 12, faceAnalysis: true, resultCard: true, pdfReport: true, quota: null, monthlyFullReports: PLUS_REPORTS_PER_MONTH },
+  "plus-annual": { rankedMatches: 12, faceAnalysis: true, resultCard: true, pdfReport: true, quota: null, monthlyFullReports: PLUS_REPORTS_PER_MONTH },
 };
+
+// How many deep reports this buyer can still open: a Plus grant counts
+// against the calendar month, a one-time Full Report is one redemption for
+// good ("pay once, keep the report" — the bought report stays theirs, the
+// credit does not renew). Free visitors own none. The key is the buyer's
+// email when the session has one, else the session id.
+async function reportsRemainingFor(env, entitlement, session) {
+  if (!entitlement) return 0;
+  const key = session?.email ?? session?.sid;
+  if (!key) return 0;
+  const month = entitlement.tier === "report" ? "lifetime" : new Date().toISOString().slice(0, 7);
+  try {
+    const row = await env.DB.prepare(
+      `SELECT uses FROM shipsite_report_uses WHERE buyer_key = ?1 AND month = ?2`,
+    ).bind(key, month).first();
+    const used = row?.uses ?? 0;
+    return Math.max(0, (entitlement.tier === "report" ? 1 : PLUS_REPORTS_PER_MONTH) - used);
+  } catch { return 0; }
+}
+
+// POST /api/pay/report/use — the tool debits one deep report when a signed-in
+// buyer opens a 12-match result. The debit never goes below zero and never
+// grants; a free or exhausted buyer gets a machine-readable refusal the tool
+// turns into its limit notice.
+export async function handleReportUse(request, env) {
+  const ctx = paymentContext(env);
+  if (!ctx.storeId) return json({ ok: false, error: "not_configured" }, 503);
+  let session = null;
+  try { session = await readSessionRow(env, request); } catch { session = null; }
+  if (!session) return json({ ok: false, error: "sign_in_required" }, 401);
+  const entitlement = await entitlementFor(env, session);
+  if (!entitlement) return json({ ok: false, error: "free" }, 402);
+  const remaining = await reportsRemainingFor(env, entitlement, session);
+  if (remaining <= 0) return json({ ok: false, error: "exhausted", reportsRemaining: 0 }, 409);
+  const key = session.email ?? session.sid;
+  const month = entitlement.tier === "report" ? "lifetime" : new Date().toISOString().slice(0, 7);
+  try {
+    await env.DB.prepare(
+      `INSERT INTO shipsite_report_uses (buyer_key, month, uses, updated_at) VALUES (?1, ?2, 1, ?3)
+       ON CONFLICT (buyer_key, month) DO UPDATE SET uses = uses + 1, updated_at = excluded.updated_at`,
+    ).bind(key, month, new Date().toISOString()).run();
+  } catch { return json({ ok: false, error: "storage" }, 500); }
+  const after = await reportsRemainingFor(env, entitlement, session);
+  await recordSiteEvent(env, "report_use", { tier: entitlement.tier, remaining: after }, session.sid);
+  return json({ ok: true, plan: entitlement.tier, reportsRemaining: after });
+}
 
 export async function handlePayPlan(request, env) {
   const ctx = paymentContext(env);
   let session = null;
   try { session = await readSessionRow(env, request); } catch { session = null; }
   const entitlement = await entitlementFor(env, session);
-  const paid = Boolean(entitlement && ctx.storeId);
+  const plan = entitlement && ctx.storeId ? entitlement.tier : "free";
+  const paid = plan !== "free";
   return json({
     paid,
-    plan: paid ? TIERS.report.tier : "free",
-    limits: paid ? PLAN_LIMITS.report : PLAN_LIMITS.free,
+    plan,
+    freeRunsRemaining: paid ? null : FREE_RUNS_PER_MONTH,
+    fullReportOwned: plan === "report",
+    plusActive: plan === "plus" || plan === "plus-annual",
+    reportsRemaining: await reportsRemainingFor(env, entitlement, session),
+    limits: PLAN_LIMITS[plan] ?? PLAN_LIMITS.free,
+    // Every tier the contract sells, with its own limits — QA reads this map
+    // so a benefit the pricing page promises must appear here with the
+    // contract's number (monetization/1.3).
+    plans: {
+      free: {
+        id: "free",
+        name: "Free",
+        amountUsd: 0,
+        billingPeriod: "free",
+        limits: {
+          rankedMatchesPerRun: FREE_MATCHES_PER_RUN,
+          faceAnalysis: false,
+          pdfReport: false,
+          watermarkFreeCard: false,
+          runsPerMonth: FREE_RUNS_PER_MONTH,
+          monthlyFullReports: 0,
+        },
+      },
+      ...Object.fromEntries(Object.values(TIERS).map((tier) => [
+        tier.tier,
+        {
+          id: tier.tier,
+          name: tier.name,
+          amountUsd: Number(tier.amountUsd),
+          billingPeriod: tier.period,
+          ...(tier.monthlyEquivalentUsd ? { monthlyEquivalentUsd: Number(tier.monthlyEquivalentUsd) } : {}),
+          ...(tier.annualTierId ? { annualTierId: tier.annualTierId } : {}),
+          limits: {
+            rankedMatchesPerRun: PAID_MATCHES_PER_RUN,
+            faceAnalysis: true,
+            pdfReport: true,
+            watermarkFreeCard: true,
+            runsPerMonth: null,
+            monthlyFullReports: isSubscriptionTier(tier) ? PLUS_REPORTS_PER_MONTH : 1,
+          },
+        },
+      ])),
+    },
   });
 }

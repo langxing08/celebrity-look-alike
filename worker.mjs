@@ -26,6 +26,7 @@ import {
   handlePayCheckout,
   handlePayReturn,
   handlePayWebhook,
+  handleReportUse,
 } from "./backend/commerce.mjs";
 import {
   handleGoogleStart,
@@ -33,6 +34,7 @@ import {
   handleAuthMe,
   handleAuthLogout,
 } from "./backend/auth.mjs";
+import { handlePayPortal } from "./backend/entitlements.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -300,11 +302,17 @@ export default {
     if (url.pathname === "/api/pay/checkout") {
       return dressResponse(await handlePayCheckout(request, env), request, env, preview);
     }
+    if (url.pathname === "/api/pay/portal") {
+      return dressResponse(await handlePayPortal(request, env), request, env, preview);
+    }
     if (url.pathname === "/api/pay/status" && request.method === "GET") {
       return dressResponse(await handlePayStatus(request, env), request, env, preview);
     }
     if (url.pathname === "/api/pay/plan" && request.method === "GET") {
       return dressResponse(await handlePayPlan(request, env), request, env, preview);
+    }
+    if (url.pathname === "/api/pay/report/use" && request.method === "POST") {
+      return dressResponse(await handleReportUse(request, env), request, env, preview);
     }
     if (url.pathname === "/api/pay/return") {
       return dressResponse(await handlePayReturn(request, env), request, env, preview);

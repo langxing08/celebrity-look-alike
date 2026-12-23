@@ -23,6 +23,11 @@ export function paymentContext(env) {
     privateKey: privateKey ?? null,
     storeId: env.WAFFO_STORE_ID ?? null,
     productId: env.WAFFO_PRODUCT_REPORT ?? null,
+    productIds: {
+      report: env.WAFFO_PRODUCT_REPORT ?? null,
+      plus: env.WAFFO_PRODUCT_PLUS_MONTHLY ?? null,
+      "plus-annual": env.WAFFO_PRODUCT_PLUS_YEARLY ?? null,
+    },
     project: env.SHIPSITE_PROJECT_ID ?? null,
   };
 }
@@ -118,4 +123,47 @@ export function verifyWebhookSignature(rawBody, signatureHeader, mode) {
   } catch {
     return false;
   }
+}
+
+// ---- Lookalike Plus subscriptions (pricing contract monetization/1.3) ----
+
+// The buyer's billing portal: a scoped session token against the buyer's own
+// identity (their email), so a subscriber can manage or cancel at the provider
+// without the site ever storing card data.
+export async function createCustomerPortalLink(ctx, params) {
+  const storeId = params?.storeId ?? ctx.storeId;
+  const data = await waffoPost(ctx, "/v1/actions/auth/issue-session-token", {
+    purpose: "portal",
+    buyerIdentity: params?.buyerIdentity,
+    ...(storeId ? { storeId } : {}),
+  });
+  const portalUrl = data?.portalUrl ?? null;
+  if (!portalUrl) throw new Error("waffo:portal:no_portal_url");
+  return { portalUrl, expiresAt: data?.expiresAt ?? null };
+}
+
+// Cancel an active subscription order. The site's grant already runs one
+// period plus grace, so cancelling never cuts off a paid cycle mid-way.
+export async function cancelSubscriptionOrder(ctx, orderId) {
+  return waffoPost(ctx, "/v1/actions/subscription-order/cancel-order", { orderId });
+}
+
+// Server-side retrieval for subscription orders, with the same test/live
+// credentials the checkout was created with, never from the browser.
+export async function fetchSubscriptionOrder(ctx, orderId) {
+  const query = `query($id: String!) { subscriptionOrder(id: $id) { id status orderMerchantExternalId testMode storeId buyerEmail currency billingPeriod metadata willRenew } }`;
+  const data = await waffoPost(ctx, "/v1/graphql", { query, variables: { id: orderId } });
+  return data?.subscriptionOrder ?? null;
+}
+
+// A return (or a renewal webhook) that arrives without the provider order id
+// finds the subscription in the store's recent subscription orders and matches
+// it on its merchant external id — the opaque order id this site persisted
+// before the redirect. Bounded: 20 most recent orders.
+export async function findSubscriptionOrderByExternalId(ctx, externalId) {
+  const query = `query($store: String!, $limit: Int) { subscriptionOrders(storeId: $store, limit: $limit) { id status orderMerchantExternalId testMode storeId buyerEmail currency billingPeriod metadata willRenew } }`;
+  const data = await waffoPost(ctx, "/v1/graphql", { query, variables: { store: ctx.storeId, limit: 20 } });
+  const list = data?.subscriptionOrders ?? [];
+  const rows = Array.isArray(list) ? list : (list.nodes ?? []);
+  return rows.find((row) => row?.orderMerchantExternalId === externalId) ?? null;
 }
