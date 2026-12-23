@@ -15,7 +15,7 @@
     {
       "id": "the-pipeline",
       "title": "The four steps, from photo to result",
-      "body": "When you upload a selfie, the tool runs a short pipeline. Every step happens in your browser — there is no upload to a server and no waiting in a queue. For the visitor's-eye version of this pipeline — which photo to take and how to read the ranked result — see [how to find your celebrity look alike](/how-to-find-your-celebrity-look-alike/).",
+      "body": "When you upload a selfie, the tool runs a short pipeline. Every step happens in your browser — there is no upload to a server and no waiting in a queue. For the visitor's-eye version of this pipeline — which photo to take and how to read the ranked result — see [how to find your celebrity look alike](/how-to-find-your-celebrity-look-alike/). And if you came with the question itself — who's my look alike celebrity? — the [Who's My Look Alike Celebrity?](/whos-my-look-alike-celebrity/) page goes straight from the question to a run.",
       "items": [
         {
           "title": "1. Upload",

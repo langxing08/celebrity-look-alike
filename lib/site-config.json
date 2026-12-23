@@ -289,6 +289,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-19",
       "canonical": "/about/"
+    },
+    {
+      "path": "/whos-my-look-alike-celebrity/",
+      "contentKey": "whos-my-look-alike-celebrity",
+      "role": "guide",
+      "title": "Who's My Look Alike Celebrity? Find Your Famous Face Match",
+      "description": "Upload one selfie and see which celebrity you look like: ranked named matches with a similarity percentage, matched on your own device with no sign-up.",
+      "index": true,
+      "navLabel": "Who's My Celebrity Look Alike",
+      "lastModified": "2026-12-23",
+      "canonical": "/whos-my-look-alike-celebrity/"
     }
   ],
   "nav": [
@@ -307,6 +318,10 @@
     {
       "label": "What celebrity do I look like?",
       "href": "/what-celebrity-do-i-look-like/"
+    },
+    {
+      "label": "Who's My Celebrity Look Alike",
+      "href": "/whos-my-look-alike-celebrity/"
     },
     {
       "label": "Look Alike Generator",
@@ -393,6 +408,10 @@
         {
           "label": "Find Your Look Alike",
           "href": "/how-to-find-your-celebrity-look-alike/"
+        },
+        {
+          "label": "Who's My Celebrity Look Alike",
+          "href": "/whos-my-look-alike-celebrity/"
         }
       ]
     },
