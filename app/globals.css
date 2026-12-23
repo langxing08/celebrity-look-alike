@@ -176,7 +176,21 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
   background: var(--accent-soft);
 }
 .ss-drop-view { position: relative; inline-size: 100%; }
-.ss-drop-photo { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius); }
+/* The preview keeps a bounded height: a full-width portrait canvas made the
+   drop area ~480px tall and the post-run card 1181px, pushing the loop past
+   one desktop screen (1440×900). Aspect is kept; the canvas centres. */
+.ss-drop-photo {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 15rem;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+/* Once a photo is in, the upload box hugs its content instead of growing
+   into the frame's room (the kit grows the empty drop; a filled one that
+   grows pushed the primary and the result head off the first screen). */
+.ss-hero-tool .ss-tool-body > .ss-tool-part > .ss-drop.has-photo { flex-grow: 0; }
 .ss-drop-scan {
   position: absolute;
   inset-inline: 0;
@@ -326,7 +340,14 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 @media (max-width: 720px) {
   .ss-billing { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
 }
-.ss-billing-photo canvas { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius); }
+.ss-billing-photo canvas {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 7.5rem;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
 .ss-billing-score { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-inline-size: 0; }
 .ss-billing-rank { margin: 0; color: var(--accent); font-family: var(--font-display); letter-spacing: 0.05em; }
 .ss-billing-name { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; text-wrap: balance; }
@@ -389,6 +410,15 @@ main .ss-lead { max-inline-size: var(--ss-measure); }
 .ss-chip:active { transform: translateY(1px); }
 
 .ss-matches { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+/* The roster scrolls inside its own box so the post-run card holds one
+   desktop screen (1440×900): the free roster (5 names) fits without
+   scrolling; a Full Report roster of 12 scrolls. */
+.ss-matches {
+  max-block-size: 23rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-inline-end: 2px;
+}
 /* The ranked list beside its result-state offer card (signed-out visitors):
    one column whenever no card renders (signed-in, loading, other pages). */
 .ss-result-duo { display: flex; flex-direction: column; gap: var(--space-s, 12px); }
@@ -816,6 +846,25 @@ main thead th { white-space: nowrap; }
    the same lurch, so every page of the site keeps one content edge. */
 main:has([data-capability="celebrity-match"]) .ss-section[data-reading]:not([data-brief]) > .ss-container,
 main:has(> article.doc-body) .ss-section[data-reading]:not([data-brief]) > .ss-container {
+  grid-column: feature;
+  margin-inline: 0;
+}
+
+/* The kit also centres a plain prose section (h2 + lead, no cards, asides or
+   tool) under a tool hero: inline-size min(100%, 64rem), margin-inline auto —
+   at 1440 that lands at x=208 while the header, the hero, the tool and the
+   footer share x=120 (measure 2026-12-23: mixed 120/208 edges on /, the
+   generator and four more tool pages). The page keeps one content edge, as
+   above: these sections sit on the feature column too, keeping the kit's
+   64rem reading measure; --ss-measure still caps the prose lines themselves.
+   The :root prefix and the doubled classes raise specificity above the kit's
+   nested &:has() rule (frame.css): CSS nesting repeats the parent selector
+   inside :is(), which scores higher than a plain restatement of the same
+   selector. */
+:root main
+  > .ss-hero:has(.ss-tool)
+  ~ .ss-section:not(.ss-band):not(.ss-closing)
+  > .ss-container.ss-container:has(> .ss-head.ss-head > h2 + .ss-lead) {
   grid-column: feature;
   margin-inline: 0;
 }
