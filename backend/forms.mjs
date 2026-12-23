@@ -6,14 +6,16 @@
 //   Rate limited per visitor; email must contain @, message must be present.
 // Events (POST /api/_site/events): the page kit's { name, path, props, sid }
 //   -> shipsite_events (id evt_…, name, path, props JSON, occurred_at, sid).
-//   The four names the Worker itself owns (purchase, refund, checkout_started,
-//   checkout_completed) are refused with a 400 so a page can never record a
-//   payment the payment platform did not verify. In aggregate mode (no sid)
+//   The five names the Worker itself owns (purchase, refund, checkout_started,
+//   checkout_completed, trial_task) are refused with a 400 so a page can never
+//   record a payment the payment platform did not verify or synthesise a
+//   trial_task row (server-only settlement, see backend/trial-task.mjs). In
+//   aggregate mode (no sid)
 //   no identifier survives: sid, attempt_id and checkout references are
 //   stripped from the stored props.
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
-const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 const IDENTIFIER_KEY = /sid|attempt|checkout/i;
 
 const hexId = (prefix) => `${prefix}${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`;
