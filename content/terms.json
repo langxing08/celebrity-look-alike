@@ -12,34 +12,39 @@
   ],
   "sections": [
     {
+      "body": "Celebrity Look Alike is a free browser tool that matches the face in a photo you supply against a reference library and returns ranked matches with similarity scores. Results are for entertainment. A high similarity score is not a claim about identity, ancestry, or any real connection to the people named.",
       "id": "the-service",
-      "title": "The service",
-      "body": "Celebrity Look Alike is a free browser tool that matches the face in a photo you supply against a reference library and returns ranked matches with similarity scores. Results are for entertainment. A high similarity score is not a claim about identity, ancestry, or any real connection to the people named."
+      "title": "The service"
     },
     {
+      "body": "The site is independent and run by its owner. It is not affiliated with, endorsed by, or connected to any celebrity, actor, musician, agency, or studio whose name appears in a result. Those names identify the reference entries the tool matches against.",
       "id": "no-affiliation",
-      "title": "No affiliation with celebrities",
-      "body": "The site is independent and run by its owner. It is not affiliated with, endorsed by, or connected to any celebrity, actor, musician, agency, or studio whose name appears in a result. Those names identify the reference entries the tool matches against."
+      "title": "No affiliation with celebrities"
     },
     {
+      "body": "Upload only photos you have the right to use, normally your own face. Do not use the tool to identify other people without their consent, do not upload images of children, and do not attempt to disrupt or reverse-engineer the site.",
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Upload only photos you have the right to use, normally your own face. Do not use the tool to identify other people without their consent, do not upload images of children, and do not attempt to disrupt or reverse-engineer the site."
+      "title": "Acceptable use"
     },
     {
+      "body": "If you breach these terms — including the acceptable use rules above — we may suspend or terminate your access to the service immediately, with or without notice, and block the account involved. We may also remove or take down any content you have uploaded or any results generated in breach of these terms. We reserve the right to pursue any available legal remedies for losses caused by such a breach. If your access is terminated, the no warranty and limits section and any other provisions that by their nature should continue, including disclaimers and limitations of liability, survive termination.",
+      "id": "breaches-termination",
+      "title": "Breaches & termination"
+    },
+    {
+      "body": "The optional Full Report is a one-time digital purchase described on the pricing page. Payment is handled by a third-party payment provider. Refunds follow the refund policy.",
       "id": "purchases",
-      "title": "Purchases",
-      "body": "The optional Full Report is a one-time digital purchase described on the pricing page. Payment is handled by a third-party payment provider. Refunds follow the refund policy."
+      "title": "Purchases"
     },
     {
+      "body": "The tool is provided as is, without warranty of any kind. Match results depend on photo quality and the reference library and can be wrong. To the fullest extent the law allows, the site's owner is not liable for decisions made or losses suffered on the basis of a result.",
       "id": "liability",
-      "title": "No warranty and limits",
-      "body": "The tool is provided as is, without warranty of any kind. Match results depend on photo quality and the reference library and can be wrong. To the fullest extent the law allows, the site's owner is not liable for decisions made or losses suffered on the basis of a result."
+      "title": "No warranty and limits"
     },
     {
+      "body": "These terms may be updated as the site changes. The version on this page is the one that applies to your visit. Questions go through the contact page.",
       "id": "changes",
-      "title": "Changes to these terms",
-      "body": "These terms may be updated as the site changes. The version on this page is the one that applies to your visit. Questions go through the contact page."
+      "title": "Changes to these terms"
     }
   ],
   "schema": {
