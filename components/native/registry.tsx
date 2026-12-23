@@ -4,9 +4,11 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
+import AboutPage from "./AboutPage";
 import HomePage from "./HomePage";
 import ActorsPage from "./ActorsPage";
 import CelebrityLookAlikeGeneratorPage from "./CelebrityLookAlikeGeneratorPage";
+import CelebrityLookAlikeDatabasePage from "./CelebrityLookAlikeDatabasePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import FaceAttractivenessTestPage from "./FaceAttractivenessTestPage";
@@ -19,6 +21,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import WhatCelebrityDoILookLikePage from "./WhatCelebrityDoILookLikePage";
 import WhoDoILookLikePage from "./WhoDoILookLikePage";
+import WhosMyLookAlikeCelebrityPage from "./WhosMyLookAlikeCelebrityPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -32,8 +35,10 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/about/": AboutPage,
   "/celebrity-look-alike-actors/": ActorsPage,
   "/celebrity-look-alike-generator/": CelebrityLookAlikeGeneratorPage,
+  "/celebrity-look-alike-database/": CelebrityLookAlikeDatabasePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/face-attractiveness-test/": FaceAttractivenessTestPage,
@@ -46,5 +51,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/what-celebrity-do-i-look-like/": WhatCelebrityDoILookLikePage,
   "/who-do-i-look-like/": WhoDoILookLikePage,
+  "/whos-my-look-alike-celebrity/": WhosMyLookAlikeCelebrityPage,
 };
 
