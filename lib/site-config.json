@@ -1,6 +1,6 @@
 {
   "title": "Celebrity Look Alike – Find Your Celebrity Twin Free",
-  "description": "Upload a selfie and get your top 5 named celebrity look alike matches in seconds. Free, no sign-up — your photo never leaves your browser.",
+  "description": "Upload a selfie and get your top 5 named celebrity look alike matches in seconds. Free, no sign-up — your photo never leaves your device.",
   "brandName": "Celebrity Look Alike",
   "domain": "lookalikeface.com",
   "language": "en",
@@ -150,7 +150,7 @@
       "copyContractRef": "copy:fb530809a67c4ae274c212bc123ae42e1e6c80bd575a0cb4d66d7b443fe46f96",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/cookies/",
@@ -195,8 +195,8 @@
       "path": "/face-similarity-test/",
       "contentKey": "face-similarity-test",
       "role": "tool_adjacent",
-      "title": "Face Similarity Test — Free, In Your Browser",
-      "description": "Run a free face similarity test right in your browser. Upload one photo, get a similarity percentage against celebrity faces — no account, no upload to any server.",
+      "title": "Face Similarity Test Online — See Your Similarity Percentage",
+      "description": "Upload one photo, get your similarity percentage against celebrity faces — free, in your browser, no account, your photo never leaves your device.",
       "index": true,
       "navLabel": "Face Similarity Test",
       "lastModified": "2026-12-13",
@@ -251,7 +251,7 @@
       "contentKey": "how-does-celebrity-look-alike-work",
       "role": "guide",
       "title": "How Does a Celebrity Look Alike Work? Face Match Explained",
-      "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your browser.",
+      "description": "Face detection, feature measurement, matching and scoring explained step by step — and why your photo never leaves your device.",
       "index": true,
       "navLabel": "How It Works",
       "lastModified": "2026-12-16",
@@ -267,6 +267,39 @@
       "navLabel": "Find Your Look Alike",
       "lastModified": "2026-12-17",
       "canonical": "/how-to-find-your-celebrity-look-alike/"
+    },
+    {
+      "path": "/celebrity-look-alike-database/",
+      "contentKey": "celebrity-look-alike-database",
+      "role": "guide",
+      "title": "Celebrity Look Alike Database: What Tools Really Match",
+      "description": "What celebrity face database does each look alike tool use, and can its size and sources be checked? A four-point checklist, plus how our own on-device matching works.",
+      "index": true,
+      "navLabel": "Databases, Compared",
+      "lastModified": "2026-12-18",
+      "canonical": "/celebrity-look-alike-database/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Lookalikeface — Free Celebrity Look Alike Tool",
+      "description": "Lookalikeface is a free in-browser celebrity look alike generator. Your selfie is matched on your own device — photos are never uploaded. Learn who we are.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-19",
+      "canonical": "/about/"
+    },
+    {
+      "path": "/whos-my-look-alike-celebrity/",
+      "contentKey": "whos-my-look-alike-celebrity",
+      "role": "guide",
+      "title": "Who's My Look Alike Celebrity? Find Your Famous Face Match",
+      "description": "Upload one selfie and see which celebrity you look like: ranked named matches with a similarity percentage, matched on your own device with no sign-up.",
+      "index": true,
+      "navLabel": "Who's My Celebrity Look Alike",
+      "lastModified": "2026-12-23",
+      "canonical": "/whos-my-look-alike-celebrity/"
     }
   ],
   "nav": [
@@ -287,12 +320,20 @@
       "href": "/what-celebrity-do-i-look-like/"
     },
     {
+      "label": "Who's My Celebrity Look Alike",
+      "href": "/whos-my-look-alike-celebrity/"
+    },
+    {
       "label": "Look Alike Generator",
       "href": "/celebrity-look-alike-generator/"
     },
     {
       "label": "How It Works",
       "href": "/how-does-celebrity-look-alike-work/"
+    },
+    {
+      "label": "Databases, Compared",
+      "href": "/celebrity-look-alike-database/"
     }
   ],
   "navGroups": [
@@ -314,6 +355,10 @@
         {
           "label": "Find Your Look Alike",
           "href": "/how-to-find-your-celebrity-look-alike/"
+        },
+        {
+          "label": "Databases, Compared",
+          "href": "/celebrity-look-alike-database/"
         }
       ]
     }
@@ -363,12 +408,20 @@
         {
           "label": "Find Your Look Alike",
           "href": "/how-to-find-your-celebrity-look-alike/"
+        },
+        {
+          "label": "Who's My Celebrity Look Alike",
+          "href": "/whos-my-look-alike-celebrity/"
         }
       ]
     },
     {
       "title": "Site",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Pricing",
           "href": "/pricing/"
@@ -1129,9 +1182,9 @@
       "Detect the face in one selfie and compute a face descriptor entirely in the visitor's browser, match it against a bundled celebrity reference library, and return ranked matches with similarity scores plus a shareable result card."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1337,19 +1390,16 @@
   "brandLogo": "/brand/logo.svg",
   "footerNote": "Celebrity Look Alike is an independent entertainment site with no affiliation or endorsement by any person named in a result. Matches are estimates for fun, not a scientific assessment.",
   "contactEmail": "hello@lookalikeface.com",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-F0955VWX07",
     "clarity": "zu8huovvpw",
+    "cloudflare": "4b1a278d7e9248b3bd5d8ab4973be68e",
     "gtm": "GTM-P8BKFQ5N",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "lookalikeface.com"
     }
   },
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  }
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
