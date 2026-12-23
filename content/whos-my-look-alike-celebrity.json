@@ -1,0 +1,91 @@
+{
+  "title": "Who's My Look Alike Celebrity? Find Your Famous Face Match",
+  "description": "Upload one selfie and see which celebrity you look like: ranked named matches with a similarity percentage, matched on your own device with no sign-up.",
+  "h1": "Who's My Look Alike Celebrity?",
+  "heroText": "You find out who your look alike celebrity is by uploading one selfie to the [free celebrity look alike generator](/) on the homepage. The tool reads your face, compares it against its bundled celebrity library and shows you a ranked list of named matches, each with a similarity percentage. There is no form, no sign-up and no waiting — the answer appears in seconds. If you're ready, [run your match now](/); the rest of this page explains how to get the best result from it.",
+  "ctas": [
+    {
+      "label": "Find my look alike celebrity",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-the-match-works",
+      "title": "How the tool decides who you look like",
+      "body": "When your photo loads, a face detection model runs inside your browser. It finds the face, places landmarks on it — eye corners, nose bridge, jawline — and turns that geometry into a numeric face descriptor: 128 numbers that summarize the shape and proportions of your face. Your descriptor is then compared against the celebrity library bundled with the page, and the library is ranked by how close each celebrity's descriptor sits to yours. The top of that ranking is your result: the five closest named matches, each with a similarity percentage derived from that distance.\n\nBecause every step — detection, measurement, comparison — happens on your own device, there is no account to create and nothing to log into. The tool never needs to know who you are to match your face, which is exactly why no sign-up stands between you and the answer. If you want the technical detail behind each step, the page on [how celebrity look alike matching works](/how-does-celebrity-look-alike-work/) walks through the full pipeline."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from photo to checked result",
+      "body": "Say you snap a selfie by a window, facing the camera straight on, hair away from your face. Here's what a run looks like:",
+      "items": [
+        {
+          "title": "1. The photo loads",
+          "body": "You pick the file and it appears in the page. Nothing is transmitted — the image sits in your browser's memory on your device."
+        },
+        {
+          "title": "2. The face is detected",
+          "body": "The model finds one face, reasonably frontal, nothing covering it. Detection succeeds, so the tool moves on to measurement."
+        },
+        {
+          "title": "3. The match comes back",
+          "body": "A ranked card of five named celebrities appears, the top match carrying the highest similarity percentage — clamped to a 20–96% window so the score always reads as a comparison, not a verdict."
+        },
+        {
+          "title": "4. You sanity-check it",
+          "body": "Look at the top match's shared features rather than just the name: same eye spacing, same jawline width, similar nose. If the ranking feels off, the photo is the first thing to change — reshoot it and run again."
+        }
+      ]
+    },
+    {
+      "id": "photo-expectations",
+      "title": "The photo that gets the best match",
+      "body": "The descriptor is only as good as the photo it's built from, so most disappointing results trace back to the shot, not the face. The tool's own guidance next to the upload area asks for one thing above all: a front-facing photo with a single face, lit evenly from the front. That gives the model its landmarks in their most reliable positions, and reliable landmarks mean a reliable ranking. Just as important is what breaks detection outright — the tool simply can't measure what it can't see clearly.",
+      "items": [
+        {
+          "title": "Do: face the camera",
+          "body": "A straight-on shot keeps the geometry the descriptor is built from true to your face. Mild smiles are fine; steep selfie angles are not."
+        },
+        {
+          "title": "Do: light evenly from the front",
+          "body": "Soft, even light — near a window, or outdoors in shade — keeps every feature visible. If half your face is in shadow, the model reads a face you don't have."
+        },
+        {
+          "title": "Don't: wear sunglasses or hide features",
+          "body": "Sunglasses remove the eyes from the measurement entirely, and heavy hair coverage does the same to the jaw. Obstructions shrink the descriptor's accuracy."
+        },
+        {
+          "title": "Don't: send a group shot or a sharp angle",
+          "body": "Multiple faces confuse detection about which one to measure, and dramatic angles distort proportions. One face, front-on, is what the tool wants."
+        }
+      ]
+    },
+    {
+      "id": "what-a-match-is",
+      "title": "What a look-alike match means — and what it doesn't",
+      "body": "The match compares facial features: the proportions of your eyes, nose, mouth and jaw, as captured in the descriptor. That is the whole basis of the score. It does not read your personality, your talent, your style or your fame, and it makes no claim about who you are as a person. So when the tool hands you a name, the honest reading is narrow and specific: you and that celebrity share measurable facial proportions by this method. A shared persona is a different thing entirely — two people with near-identical geometry can have nothing else in common. Read the percentage as a fun comparison between face shapes, and treat the top name as the model's best guess among the celebrities it knows, not a mirror of your character or career."
+    },
+    {
+      "id": "is-it-private",
+      "title": "Is it really private? Yes — by construction",
+      "body": "This is the question worth asking of any face tool, and the answer here is structural rather than promised: your photo never leaves your device. There is no upload step — the image is read straight into the page's memory, measured there, and compared there against the bundled library, so nothing is ever sent to a server. That's also why there's no upload-and-wait in the flow; the comparison runs at the speed of your own device because that's the only place it happens. No account, no stored copy, no server-side record to clean up later. Close the tab and the photo, the descriptor and the result are gone, because the only place they existed was your browsing session."
+    },
+    {
+      "id": "next-steps",
+      "title": "Your next match",
+      "body": "One run rarely settles the question. Faces photograph differently from one shot to the next — a steeper angle or dimmer light shifts the descriptor — so the quickest way to test a match is to retest it: try a different well-lit frontal photo and see whether the same names rise to the top. If two photos agree, you can trust the ranking more; if they disagree, average your read across both rather than betting on one.\n\nYou can also narrow the field. If your interest is a particular scene — K-pop, screen actors, which parent a child resembles — the site has dedicated entry pages for those categories, so the tool ranks your face against the part of the library you actually care about. And if you want the full practical walkthrough, from choosing the photo to reading the result card, the [step-by-step guide to finding your celebrity look alike](/how-to-find-your-celebrity-look-alike/) covers every choice in order. Otherwise, the shortest path back to the question this page started with is simple: head to the homepage and ask it [who's my look alike celebrity](/) — one selfie, five named answers, seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What similarity percentage counts as a strong match?",
+      "answer": "The score is a closeness comparison, not a grade with pass marks — a percentage in the 20–96% window tells you how near your face descriptor sits to that celebrity's, and the top-ranked name is simply the closest of the library by that measure. Rather than hunting for a threshold, compare the percentages within your own result list: a clear gap between first and second place is a more confident match than a near-tie."
+    },
+    {
+      "question": "Do I need to install anything to run the match?",
+      "answer": "No. The face detection model and the celebrity library are bundled with the page itself, so the whole tool runs in the browser you already have — no app, no extension, no download."
+    }
+  ]
+}
