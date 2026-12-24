@@ -12,7 +12,8 @@
       "body": "Ask \"what celebrity do I look like?\" and this page gives you one direct answer: upload a single selfie, and a few seconds later your celebrity matches appear, ranked, with a similarity percentage on each. Free, no sign-up, and the photo never leaves this tab.",
       "paras": [
         "The comparison is against a reference library of celebrity faces. Your selfie is measured on your device — the face is found, its features are turned into a face signature, a string of numbers rather than a picture — and that signature is scored against the library right here in your browser. Nothing is uploaded and nothing is stored; you can watch the match still run with your Wi-Fi switched off.",
-        "The engine is the same one our [celebrity look alike generator](/) runs; this page simply holds it to one question. You are not asked to pick categories or fill in a form: one photo in, one ranked celebrity answer out."
+        "The engine is the same one our [celebrity look alike generator](/) runs; this page simply holds it to one question. You are not asked to pick categories or fill in a form: one photo in, one ranked celebrity answer out.",
+        "It does not matter how the photo arrives, either. Take the shot live with your camera, or upload a picture file already saved on your device — a selfie from your camera roll, a portrait a friend took, any clear photo with one face in it. The tool scores the picture on your device the same way either round, so a photo you uploaded last week answers the question just as well as one you take now."
       ]
     },
     {
@@ -251,6 +252,10 @@
           "body": "No. The tool asks for one face per photo and says so rather than guessing which face you meant — crop to a solo shot and run it again."
         },
         {
+          "title": "Can I upload a picture instead of taking a photo?",
+          "body": "Yes. Upload a picture file straight from your device — the tool scores it on your device the same way it scores a photo you take on the spot, and the result is the same ranked list with similarity percentages."
+        },
+        {
           "title": "What if my photo is rejected?",
           "body": "A flat, dark or cropped-in photo comes back \"No face found\" with a checklist of fixes: more light, face the camera straight on, remove obstructions, come closer. Nothing leaves your device while it tries."
         }
@@ -270,6 +275,14 @@
     {
       "question": "Are the celebrities in the results connected to this site?",
       "answer": "No. The matches come from a reference library of celebrity photos used for comparison only. No celebrity is affiliated with, endorsing, or involved in this site."
+    },
+    {
+      "question": "Can I upload a picture instead of taking a photo?",
+      "answer": "Yes — upload a picture file from your device and the tool scores it on your device the same way. Whether the photo is one you take now or one you upload from your camera roll, the match runs entirely in your browser and the picture never leaves it."
+    },
+    {
+      "question": "What famous celebrity do I look like?",
+      "answer": "The only honest way to answer that is to run your own face through the match. Upload a photo to the tool at the top of this page and it scores your face signature against the celebrity reference library on your device, returning your most famous look alike first, with a similarity percentage and the runners-up behind it."
     },
     {
       "question": "Do I need to sign up or install anything?",
