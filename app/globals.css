@@ -795,6 +795,28 @@ main thead th { white-space: nowrap; }
 .ss-body[data-aside]:has(> aside .ss-scroll) > :last-child { flex-basis: 30rem; }
 .ss-scroll > table :where(th, td) { min-inline-size: 12rem; }
 .ss-scroll > table :where(th, td):first-child { min-inline-size: 15rem; }
+/* A table paired with a figure in an aside column (the sample input and its
+   actual ranked output sit together) wraps inside that column instead of
+   forcing a sideways scroll beside its own figure. */
+.ss-body[data-aside] > aside .ss-scroll > table { inline-size: 100%; }
+.ss-body[data-aside] > aside .ss-scroll > table :where(th, td) { min-inline-size: 7rem; }
+/* Rank and similarity cells hold one short word each; their forced 7rem
+   minimum starved the "Closest on" column into three- and four-line rows
+   (~800px tall in the 481px aside). At their natural width the notes column
+   wraps to two lines and the table fits the column without a sideways
+   scroll. Header words never wrap (thead th is nowrap above), so the narrow
+   columns keep their labels. */
+.ss-body[data-aside] > aside .ss-scroll > table :where(th, td):nth-child(1),
+.ss-body[data-aside] > aside .ss-scroll > table :where(th, td):nth-child(3) { min-inline-size: 0; }
+
+/* A three-point list inside a container the kit narrows to two columns
+   (36–56rem wide, e.g. beside an aside) leaves its third item alone in a row
+   of its own. There the last point takes the whole row, the way the kit's
+   data-lone rule lets a lone card span; at three full columns and at one
+   column the rule never applies. */
+@container (width < 56rem) {
+  .ss-points[data-columns="3"] > :last-child { grid-column: 1 / -1; }
+}
 
 /* Inner-page heads open at display size so the page has one clear lead. */
 .page-head h1 { font-size: clamp(2.35rem, 4.4vw, 3.2rem); }

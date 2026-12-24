@@ -72,6 +72,31 @@ type ActorsContent = {
   faq: { question: string; answer: string }[];
 };
 
+/** A section's own data table (ranked sample output and the like). */
+function SectionDataTable({ table }: { table: NonNullable<SectionRow["table"]> }) {
+  return (
+    <table className="data-table">
+      {table.caption ? <caption className="ss-small">{inline(table.caption)}</caption> : null}
+      <thead>
+        <tr>
+          {table.headers.map((header) => (
+            <th key={header} scope="col">{header}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {table.rows.map((row, rowIndex) => (
+          <tr key={row[0] ?? rowIndex}>
+            {row.map((cell, cellIndex) =>
+              cellIndex === 0 ? <th key={cellIndex} scope="row">{cell}</th> : <td key={cellIndex}>{cell}</td>,
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 const content = raw as unknown as ActorsContent;
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
@@ -121,19 +146,32 @@ export default function ActorsPage() {
             title={section.title}
             lead={section.body}
             aside={
-              section.figure ? (
-                <figure>
-                  <img src={section.figure.src} alt={section.figure.alt} loading="lazy" width={960} height={1200} />
-                  <figcaption>
-                    {inline(section.figure.caption)}
-                    {section.figure.credit ? (
-                      <>
-                        {" "}
-                        <span className="ss-small">{inline(section.figure.credit)}</span>
-                      </>
-                    ) : null}
-                  </figcaption>
-                </figure>
+              section.figure || section.table ? (
+                <>
+                  {section.figure ? (
+                    <figure>
+                      <img src={section.figure.src} alt={section.figure.alt} loading="lazy" width={960} height={1200} />
+                      <figcaption>
+                        {inline(section.figure.caption)}
+                        {section.figure.credit ? (
+                          <>
+                            {" "}
+                            <span className="ss-small">{inline(section.figure.credit)}</span>
+                          </>
+                        ) : null}
+                      </figcaption>
+                    </figure>
+                  ) : null}
+                  {/* The sample input and its actual ranked output belong
+                      together: a section with both shows the table under the
+                      figure in the aside, not as a lone block in the flow that
+                      leaves the figure's column empty below it. */}
+                  {section.figure && section.table ? (
+                    <div className="ss-scroll" tabIndex={0}>
+                      <SectionDataTable table={section.table} />
+                    </div>
+                  ) : null}
+                </>
               ) : undefined
             }
           >
@@ -143,27 +181,7 @@ export default function ActorsPage() {
               />
             ) : null}
             {section.id === "actor-library" ? <LibraryVsFullTable /> : null}
-            {section.table ? (
-              <table className="data-table">
-                {section.table.caption ? <caption className="ss-small">{inline(section.table.caption)}</caption> : null}
-                <thead>
-                  <tr>
-                    {section.table.headers.map((header) => (
-                      <th key={header} scope="col">{header}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {section.table.rows.map((row, rowIndex) => (
-                    <tr key={row[0] ?? rowIndex}>
-                      {row.map((cell, cellIndex) =>
-                        cellIndex === 0 ? <th key={cellIndex} scope="row">{cell}</th> : <td key={cellIndex}>{cell}</td>,
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : null}
+            {section.table && !section.figure ? <SectionDataTable table={section.table} /> : null}
             {section.paras?.map((para, index) => (
               <p key={index}>{inline(para)}</p>
             ))}
