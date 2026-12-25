@@ -223,6 +223,21 @@ export async function handlePayCheckout(request, env) {
     } catch { /* logging must never break the redirect */ }
     return redirect(`${PRICING_PATH}?checkout=unavailable&plan=${tier.tier}&reason=${reason}`, origin);
   }
+  // Funnel step checkout_start (experiment exp-checkout-started-event-1225,
+  // conversion audit step 7): the selling funnel's checkout_start step reads
+  // the event name "checkout_started" — checkout_open alone is filtered out
+  // by the funnel sink, so buy clicks that reach a hosted session were left
+  // unmeasured. Logged once per successful hosted-session creation, wrapped
+  // so logging never breaks checkout; same order_id digest the webhook's
+  // purchase event carries.
+  try {
+    await recordSiteEvent(env, "checkout_started", {
+      plan_id: tier.tier,
+      offer_id: tier.tier,
+      order_id: orderId,
+      provider: "waffo",
+    }, session?.sid);
+  } catch { /* logging must never break checkout */ }
   await env.DB.prepare(
     `UPDATE shipsite_orders SET provider_session_id = ?2, updated_at = ?3 WHERE id = ?1`,
   ).bind(orderId, sessionId, new Date().toISOString()).run();
