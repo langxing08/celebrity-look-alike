@@ -278,7 +278,6 @@ function sectionAside(id: string) {
   if (id === "privacy") return <PhotoPrivacyTable />;
   if (id === "your-result") return <ResultReadsTable />;
   if (id === "low-score") return <LowScoreFactsTable />;
-  if (id === "same-engine") return <EngineDoorsTable />;
   return undefined;
 }
 
@@ -307,6 +306,9 @@ export default function FaceSimilarityTestPage() {
             {section.paras?.map((para, index) => (
               <p key={index}>{inline(para)}</p>
             ))}
+            {/* same-engine: the doors table belongs in the reading flow —
+                beside it the short body left half a column empty. */}
+            {section.id === "same-engine" ? <EngineDoorsTable /> : null}
           </Section>
         ))}
 

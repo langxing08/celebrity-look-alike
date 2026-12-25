@@ -46,7 +46,7 @@ function StepsFigure({ steps, ariaLabel }: { steps: string[]; ariaLabel: string 
       role="img"
       aria-label={ariaLabel}
       viewBox={`0 0 320 ${height}`}
-      style={{ width: "100%", height: "auto", color: "inherit" }}
+      style={{ width: "min(100%, var(--ss-measure))", height: "auto", color: "inherit" }}
     >
       {steps.map((step, i) => {
         const y = top + i * (boxH + gap);
@@ -181,7 +181,6 @@ function MatchLimitsTable() {
 }
 
 function sectionAside(id: string) {
-  if (id === "how-the-match-is-made") return <MatchRunFigure />;
   if (id === "what-your-result-looks-like") return <ResultPartsTable />;
   if (id === "the-honest-answer") return <MatchLimitsTable />;
   if (id === "answer-varies") return <TwoSelfiesFigure />;
@@ -234,6 +233,9 @@ export default function WhatCelebrityDoILookLikePage() {
                 )
                 : sectionAside(section.id)}
           >
+            {/* how-the-match-is-made: the four-step figure leads the reading
+                flow — as an aside its short body left a third column empty. */}
+            {section.id === "how-the-match-is-made" ? <MatchRunFigure /> : null}
             {section.items?.length
               ? (
                 <Points
