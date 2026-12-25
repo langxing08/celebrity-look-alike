@@ -43,7 +43,7 @@
     {
       "id": "how-matching-works",
       "title": "How your measurements are matched to celebrities",
-      "body": "Celebrity faces are prepared the same way ahead of time: each reference photo becomes a pre-computed celebrity descriptor in the tool's library. Matching is then a distance calculation. The tool measures how far your face descriptor sits from each celebrity descriptor — the smaller the distance, the more alike the two faces — and ranks the library by that distance. The profiles at the top of that ranking are the matches you see. Because the library is bundled with the page, this comparison never leaves your device either."
+      "body": "Celebrity faces are prepared the same way ahead of time: each reference photo becomes a pre-computed celebrity descriptor in the tool's library. Matching is then a distance calculation. The tool measures how far your face descriptor sits from each celebrity descriptor — the smaller the distance, the more alike the two faces — and ranks the library by that distance. The profiles at the top of that ranking are the matches you see. The [face similarity test](/face-similarity-test/) applies the same distance measurement to a single pair you choose. Because the library is bundled with the page, this comparison never leaves your device either."
     },
     {
       "id": "what-the-score-means",
