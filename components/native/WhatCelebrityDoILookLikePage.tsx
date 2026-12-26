@@ -46,7 +46,7 @@ function StepsFigure({ steps, ariaLabel }: { steps: string[]; ariaLabel: string 
       role="img"
       aria-label={ariaLabel}
       viewBox={`0 0 320 ${height}`}
-      style={{ width: "min(100%, var(--ss-measure))", height: "auto", color: "inherit" }}
+      style={{ width: "100%", height: "auto", color: "inherit" }}
     >
       {steps.map((step, i) => {
         const y = top + i * (boxH + gap);
@@ -185,6 +185,7 @@ function sectionAside(id: string) {
   if (id === "the-honest-answer") return <MatchLimitsTable />;
   if (id === "answer-varies") return <TwoSelfiesFigure />;
   if (id === "check-the-answer") return <TestIndexTable />;
+  if (id === "how-the-match-is-made") return <MatchRunFigure />;
   return undefined;
 }
 
@@ -233,9 +234,11 @@ export default function WhatCelebrityDoILookLikePage() {
                 )
                 : sectionAside(section.id)}
           >
-            {/* how-the-match-is-made: the four-step figure leads the reading
-                flow — as an aside its short body left a third column empty. */}
-            {section.id === "how-the-match-is-made" ? <MatchRunFigure /> : null}
+            {/* how-the-match-is-made: the figure is the section's aside, so
+                the prose and the four-step ladder share the row (Section's
+                data-aside flex: prose keeps 55%+, the aside takes the rest) —
+                read inline, the reading column left the right half empty at
+                1440px. */}
             {section.items?.length
               ? (
                 <Points
