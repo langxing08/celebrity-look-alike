@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-26 · Waffo 上线顺序：先在测试（沙箱）环境完整覆盖全部付款用例并交报告，通过之前不得把收款切到正式环境；涉及钱必须慎重（2026-12-26 原话见记录） — owner's words: "先别着急把waffo切到正式环境，先waffo在测试环境下把所有跟付款相关的功能点都测试完，要完整覆盖，涉及到钱的事必须慎重。" — why: 站长 2026-12-26 明确要求，付款测试未全覆盖通过前生产收款不得继续推进 (from dijiang:turn_cf0e977195544327b5ed)
 
 ## Never do
 _(none yet)_
@@ -21,6 +21,7 @@ _(none yet)_
 - 2026-12-15 · Demo-face feature is removed entirely (owner-confirmed): no demo selector, no lib/celebrity/demo-faces.ts (deleted), no Ava/Noah/Mia/Leo demo copy anywhere; the upload rail carries exactly one privacy sentence "Your phot — why: Owner requests orq_r1pfcfxjui + orq_rk142o91da (2026-12): remove demo faces, keep one short privacy line, not empty and not long. Verified zero demo matches in built dist HTML; build check passed. (from run_85730a62-479)
 
 ## Open issues
+- 2026-12-26 · 沙箱收款测试矩阵（12-26 站长指令）卡在浏览器：云浏览器本月不可用（cloud_browser_held），且结账前置 Google 登录（人机验证）无法自动完成，测试卡支付类用例（渲染/成功/失败/取消/重复/收银台按钮已知问题）都无法自动执行；无浏览器可核部分已核：正式/预览环境按部署环境物理隔离（正式域名永远走正式密钥、预览域名永远走测试密钥，backend/waffo.mjs paymentContext），无模式切换风险， — why: 后续轮次重试时先试浏览器，仍不可用则不要重复改代码或动正式环境；Plus 订阅档结账接线是真实工程缺口，需单独排期。 (from dijiang:turn_b3397bd18a3c49c28e26)
 - 2026-12-23 · 本站 render_draft 的浏览器通道本月不可用（owner_browser_unavailable/cloud_browser_held）：设计阶段只能用 self_check_draft 源码级校验，首页草稿未经过浏览器渲染；QA/建站需自行核验 1440、1366×768、390 三个宽度。 — why: finish 前置检查与运维信号都确认站长 Cloudflare 浏览器被停用，非设计缺陷；重复尝试 render 只会浪费轮次。 (from run_36bf6c91-ec9-design)
 - 2026-12-22 · 结账页 checkout=unavailable（3 会话，美国）：与 Waffo 生产开通/KYB 在途吻合，站点侧代码已如实提示并给重试链（backend/commerce.mjs + CheckoutUnavailableNotice.tsx），无需改动；Waffo 生产收款开通后复查该信号是否消失。 — why: 巡检建议与代码实查一致：属外部开通等待，不是站点缺陷。 (from dijiang:turn_8575872289c647759e55)
 - 2026-12-18 · Home first-screen render of lookalikeface.com could not be produced: render_draft refuses with owner_browser_unavailable:cloud_browser_held (owner's Cloudflare browser cost not enabled). The kept draft at / is complete w — why: Two consecutive design turns were refused the same way; the design contract itself passed check_design clean, so only the visual proof is outstanding. (from run_743e0543-55c-design)
