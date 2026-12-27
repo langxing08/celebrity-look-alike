@@ -1,25 +1,26 @@
-// Companion notes for the four prose sections, so no section reads as a
-// lone half-width column: each aside restates only facts the section's own
-// copy already makes, in the order a visitor meets them. The facts flow as
-// one paragraph so the aside column fills the way prose does — the earlier
-// two-column label table left its track's right half un-inked (a ~280px
-// empty column beside ~260px of content at 1440px), because short table
-// rows wrap as their own ragged lines and never reach the column's edge.
+// Companion notes for the four prose sections. They render as the section's
+// own short lead-in, above its Points and closing paragraphs: as a sidebar
+// they sat beside prose capped at 80ch inside a wider track, leaving a
+// ~350px empty column between the two at 1440px (a long track can only fill
+// with content that spans it, and prose never does). The note stays the
+// section's own facts, restated only from its copy, in the order a visitor
+// meets them.
 function asideNote(caption: string, rows: [string, string][]) {
-  return (
-    <>
-      <p className="ss-small">{caption}</p>
-      <p>
-        {rows.map(([key, value], index) => (
-          <span key={key}>
-            {index > 0 ? ". " : ""}
-            <strong>{key}</strong> — {value}
-          </span>
-        ))}
-        .
-      </p>
-    </>
-  );
+  // An array, not a fragment: the layout kit flattens children, so these two
+  // paragraphs count as the section's own reading prose and the prose-only
+  // sections keep their centered 80ch column instead of a dead right margin.
+  return [
+    <p key="caption" className="ss-small">{caption}</p>,
+    <p key="facts">
+      {rows.map(([key, value], index) => (
+        <span key={key}>
+          {index > 0 ? ". " : ""}
+          <strong>{key}</strong> — {value}
+        </span>
+      ))}
+      .
+    </p>,
+  ];
 }
 
 function sectionAside(id: string) {
@@ -106,7 +107,8 @@ export default function WhoDoILookLikePage() {
         </HeroTool>
 
         {sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={sectionAside(section.id)}>
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            {sectionAside(section.id)}
             {section.items?.length
               ? (
                 <Points
