@@ -76,7 +76,7 @@
     {
       "id": "on-device-privacy",
       "title": "Why your photo never uploads",
-      "body": "Every step of the match — detecting your face, measuring it, comparing it against the celebrity library — runs in memory on your own device. Your photo is never transmitted to a server, nothing is stored, and the page makes no photo traffic at all; that's verified with a network check before every release. It's not a policy promise layered over a server pipeline — the tool is built so there is nothing to upload to. You can run it and watch your network activity if you want proof. The full detail is in the [privacy policy](/privacy/)."
+      "body": "Every step of the match — detecting your face, measuring it, comparing it against the celebrity library — runs in memory on your own device. Your photo is never transmitted to a server, nothing is stored, and the page makes no photo traffic at all; that's verified with a network check before every release. It's not a policy promise layered over a server pipeline — the tool is built so there is nothing to upload to. You can run it and watch your network activity if you want proof. The full detail is in the [privacy policy](/privacy/). And if you are comparing this on-device design with the apps in the store listings, the [celebrity look alike apps compared](/celebrity-look-alike-app/) page puts the two side by side."
     },
     {
       "id": "reading-scores",

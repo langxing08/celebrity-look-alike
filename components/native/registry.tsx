@@ -8,6 +8,7 @@ import AboutPage from "./AboutPage";
 import HomePage from "./HomePage";
 import ActorsPage from "./ActorsPage";
 import CelebrityLookAlikeGeneratorPage from "./CelebrityLookAlikeGeneratorPage";
+import CelebrityLookAlikeAppPage from "./CelebrityLookAlikeAppPage";
 import CelebrityLookAlikeDatabasePage from "./CelebrityLookAlikeDatabasePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
@@ -38,6 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/celebrity-look-alike-actors/": ActorsPage,
   "/celebrity-look-alike-generator/": CelebrityLookAlikeGeneratorPage,
+  "/celebrity-look-alike-app/": CelebrityLookAlikeAppPage,
   "/celebrity-look-alike-database/": CelebrityLookAlikeDatabasePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

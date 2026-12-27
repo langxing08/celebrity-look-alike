@@ -300,6 +300,17 @@
       "navLabel": "Who's My Celebrity Look Alike",
       "lastModified": "2026-12-23",
       "canonical": "/whos-my-look-alike-celebrity/"
+    },
+    {
+      "path": "/celebrity-look-alike-app/",
+      "contentKey": "celebrity-look-alike-app",
+      "role": "compare",
+      "title": "Celebrity Look Alike Apps Compared — App or Web Tool?",
+      "description": "Compare celebrity look alike apps by features, privacy and cost — and see how a browser-based tool matches your face without installing anything.",
+      "index": true,
+      "navLabel": "Look Alike Apps",
+      "lastModified": "2026-12-27",
+      "canonical": "/celebrity-look-alike-app/"
     }
   ],
   "nav": [
@@ -334,6 +345,10 @@
     {
       "label": "Databases, Compared",
       "href": "/celebrity-look-alike-database/"
+    },
+    {
+      "label": "Look Alike Apps",
+      "href": "/celebrity-look-alike-app/"
     }
   ],
   "navGroups": [
@@ -359,6 +374,10 @@
         {
           "label": "Databases, Compared",
           "href": "/celebrity-look-alike-database/"
+        },
+        {
+          "label": "Look Alike Apps",
+          "href": "/celebrity-look-alike-app/"
         }
       ]
     }
@@ -412,6 +431,10 @@
         {
           "label": "Who's My Celebrity Look Alike",
           "href": "/whos-my-look-alike-celebrity/"
+        },
+        {
+          "label": "Look Alike Apps",
+          "href": "/celebrity-look-alike-app/"
         }
       ]
     },
