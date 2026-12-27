@@ -1,27 +1,30 @@
-// Companion tables for the four prose sections, so no section reads as a
+// Companion notes for the four prose sections, so no section reads as a
 // lone half-width column: each aside restates only facts the section's own
-// copy already makes, in the order a visitor meets them.
-function asideTable(caption: string, rows: [string, string][]) {
+// copy already makes, in the order a visitor meets them. The facts flow as
+// one paragraph so the aside column fills the way prose does — the earlier
+// two-column label table left its track's right half un-inked (a ~280px
+// empty column beside ~260px of content at 1440px), because short table
+// rows wrap as their own ragged lines and never reach the column's edge.
+function asideNote(caption: string, rows: [string, string][]) {
   return (
-    <div className="ss-scroll" tabIndex={0}>
-      <table>
-        <caption className="ss-small">{caption}</caption>
-        <tbody>
-          {rows.map(([key, value]) => (
-            <tr key={key}>
-              <th scope="row">{key}</th>
-              <td>{value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <p className="ss-small">{caption}</p>
+      <p>
+        {rows.map(([key, value], index) => (
+          <span key={key}>
+            {index > 0 ? ". " : ""}
+            <strong>{key}</strong> — {value}
+          </span>
+        ))}
+        .
+      </p>
+    </>
   );
 }
 
 function sectionAside(id: string) {
   if (id === "scores-here") {
-    return asideTable("One photo's path through the ranking", [
+    return asideNote("One photo's path through the ranking", [
       ["Find the face", "detection locates the face in your photo"],
       ["Build the signature", "its measurements become a string of numbers, not a picture"],
       ["Score the field", "the signature is scored against the reference library of celebrity faces"],
@@ -29,7 +32,7 @@ function sectionAside(id: string) {
     ]);
   }
   if (id === "free-no-signup-steps") {
-    return asideTable("The input, in brief", [
+    return asideNote("The input, in brief", [
       ["Photo", "one clear, front-facing shot"],
       ["Light", "good light, no sunglasses"],
       ["Wait", "the ranked field usually comes back in a few seconds"],
@@ -37,14 +40,14 @@ function sectionAside(id: string) {
     ]);
   }
   if (id === "what-changes-it") {
-    return asideTable("What each condition moves", [
+    return asideNote("What each condition moves", [
       ["Lighting", "changes how strongly your features read"],
       ["Angle", "hides some measurements and exaggerates others"],
       ["Expression", "moves the very landmarks being measured"],
     ]);
   }
   if (id === "choosing-between-top-matches") {
-    return asideTable("What this tool is not", [
+    return asideNote("What this tool is not", [
       ["An identifier", "it has no idea who you are"],
       ["Beyond resemblance", "it reads nothing else from your face"],
       ["Wider than its library", "the ranking is only as wide as the celebrity reference library"],
