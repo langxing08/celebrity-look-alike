@@ -27,16 +27,23 @@ export function paymentContext(env) {
   };
 }
 
-function signedHeaders(ctx, path, body) {
+function signedHeaders(ctx, path, body, idempotent) {
   const ts = Date.now().toString();
   const digest = createHash("sha256").update(body).digest("base64");
   // The idempotency key must be alphanumeric only: the Waffo gateway rejects a
   // key containing base64 characters ("+", "/", "=") with 400 "Invalid
   // idempotency key format", which failed most create-session calls (probe:
   // 7 of 8 attempts) and sent the buyer back to /pricing?checkout=unavailable.
-  // Hex digest slice is alphanumeric and still deterministic per body, so the
-  // Worker's own retry reuses the same key and returns the first session.
-  const idempotencyKey = createHash("sha256").update(body).digest("hex").slice(0, 32);
+  // Hex digest slice is alphanumeric. Only the create-session mutation is
+  // idempotent (deterministic per body, so the Worker's own retry reuses the
+  // same key and returns the first session). Read-only queries (order
+  // retrieval) get a per-call key: a deterministic key made Waffo replay a
+  // stale cached order list forever, so a settled order never became visible
+  // to the return handler (probe: Worker saw 2 orders while a fresh identical
+  // query saw 11, target included).
+  const idempotencyKey = idempotent
+    ? createHash("sha256").update(body).digest("hex").slice(0, 32)
+    : createHash("sha256").update(`${body}\n${ts}`).digest("hex").slice(0, 32);
   const signer = createSign("RSA-SHA256");
   signer.update(`POST\n${path}\n${ts}\n${digest}`);
   return {
@@ -49,11 +56,11 @@ function signedHeaders(ctx, path, body) {
   };
 }
 
-async function waffoPost(ctx, path, params) {
+async function waffoPost(ctx, path, params, idempotent = true) {
   const body = JSON.stringify(params ?? {});
   const res = await fetch(API_ORIGIN + path, {
     method: "POST",
-    headers: signedHeaders(ctx, path, body),
+    headers: signedHeaders(ctx, path, body, idempotent),
     body,
   });
   let json = null;
@@ -73,7 +80,7 @@ export async function createCheckoutSession(ctx, params) {
 // credentials the checkout was created with, never from the browser.
 export async function fetchOnetimeOrder(ctx, orderId) {
   const query = `query($id: String!) { onetimeOrder(id: $id) { id status orderMerchantExternalId testMode storeId buyerEmail currency total { amount currency } subtotal { amount } discountAmount { amount } metadata } }`;
-  const data = await waffoPost(ctx, "/v1/graphql", { query, variables: { id: orderId } });
+  const data = await waffoPost(ctx, "/v1/graphql", { query, variables: { id: orderId } }, false);
   return data?.onetimeOrder ?? null;
 }
 
@@ -83,7 +90,7 @@ export async function fetchOnetimeOrder(ctx, orderId) {
 // site persisted before the redirect). Bounded: 20 most recent orders.
 export async function findOnetimeOrderByExternalId(ctx, externalId) {
   const query = `query($store: String!, $limit: Int) { onetimeOrders(storeId: $store, limit: $limit) { id status orderMerchantExternalId testMode storeId buyerEmail currency total { amount currency } subtotal { amount } discountAmount { amount } metadata } }`;
-  const data = await waffoPost(ctx, "/v1/graphql", { query, variables: { store: ctx.storeId, limit: 20 } });
+  const data = await waffoPost(ctx, "/v1/graphql", { query, variables: { store: ctx.storeId, limit: 20 } }, false);
   const list = data?.onetimeOrders ?? data?.onetimeOrders?.edges ?? [];
   const rows = Array.isArray(list) ? list : (list.nodes ?? []);
   return rows.find((row) => row?.orderMerchantExternalId === externalId) ?? null;

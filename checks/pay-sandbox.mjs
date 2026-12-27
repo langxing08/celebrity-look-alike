@@ -324,6 +324,7 @@ async function phaseC() {
 // ---------- Phase D: cancel/abandon, duplicate protection, declined card ----------
 async function phaseD() {
   const p = {};
+  await ensureSession(R.sid);
   const browser = await chromium.launch();
   // B5: abandon mid-checkout, then retry
   {
