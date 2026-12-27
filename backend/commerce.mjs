@@ -277,13 +277,24 @@ export async function recordSiteEvent(env, name, props, sid) {
 
 // Every binding the site approved must match the order Waffo actually settled:
 // store, mode, tier amount and currency. Anything else stays ungranted.
+// Waffo's Money.amount comes back in the currency's minor unit ("999" for a
+// $9.99 order — measured live on the test store, order ORD_0HiQTQw21JlsyIHXMAhlt3),
+// so the tier amount is compared in every plausible unit and one of them must
+// match to within a cent; nothing else settles.
+function amountMatches(amount, amountUsd) {
+  const n = Number(amount);
+  const target = Number(amountUsd);
+  if (!Number.isFinite(n) || !Number.isFinite(target)) return false;
+  return [1, 100, 1e6].some((unit) => Math.abs(n / unit - target) < 0.005);
+}
+
 function orderMatches(order, ctx, tier, orderId) {
   if (!order || typeof order !== "object") return false;
   if (order.storeId !== ctx.storeId) return false;
   if (Boolean(order.testMode) !== (ctx.mode === "test")) return false;
   if (order.orderMerchantExternalId && order.orderMerchantExternalId !== orderId) return false;
   const amount = order.total?.amount ?? order.subtotal?.amount;
-  if (amount === undefined || Number(amount) !== Number(tier.amountUsd)) return false;
+  if (amount === undefined || !amountMatches(amount, tier.amountUsd)) return false;
   const currency = order.total?.currency ?? order.currency;
   if (String(currency ?? "").toUpperCase() !== tier.currency) return false;
   return PAID_STATUS.test(String(order.status ?? ""));
@@ -295,12 +306,22 @@ async function settleReturn(env, ctx, orderId, tier, session) {
     `SELECT provider_order_id, provider_session_id FROM shipsite_orders WHERE id = ?1 AND store_id = ?2 AND mode = ?3 AND tier = ?4`,
   ).bind(orderId, ctx.storeId, ctx.mode, tier.tier).first();
   if (row?.provider_order_id) {
-    try { order = await fetchOnetimeOrder(ctx, row.provider_order_id); } catch { order = null; }
+    try { order = await fetchOnetimeOrder(ctx, row.provider_order_id); } catch (error) { console.error("pay-settle fetch-order error", String(error?.message ?? error)); order = null; }
   }
   if (!order) {
-    try { order = await findOnetimeOrderByExternalId(ctx, orderId); } catch { order = null; }
+    try { order = await findOnetimeOrderByExternalId(ctx, orderId); } catch (error) { console.error("pay-settle find-by-external error", String(error?.message ?? error)); order = null; }
   }
-  if (!order || !orderMatches(order, ctx, tier, orderId)) return false;
+  if (!order || !orderMatches(order, ctx, tier, orderId)) {
+    console.error("pay-settle rejected", JSON.stringify({
+      orderId, hasOrder: Boolean(order), status: order?.status,
+      amount: order?.total?.amount ?? order?.subtotal?.amount,
+      currency: order?.total?.currency ?? order?.currency,
+      storeId: order?.storeId, testMode: order?.testMode,
+      externalId: order?.orderMerchantExternalId,
+      ctxStore: ctx.storeId, ctxMode: ctx.mode, tierAmount: tier.amountUsd, tierCurrency: tier.currency,
+    }));
+    return false;
+  }
   await env.DB.prepare(
     `UPDATE shipsite_orders SET status = 'paid', provider_order_id = ?2, updated_at = ?3 WHERE id = ?1`,
   ).bind(orderId, order.id, new Date().toISOString()).run();
@@ -325,7 +346,7 @@ export async function handlePayReturn(request, env) {
   if (!orderId || !ctx.storeId || !(ctx.merchantId && ctx.privateKey)) return redirect(CHECKOUT_UNAVAILABLE_TARGET, origin);
   const session = await readSessionRow(env, request);
   let settled = false;
-  try { settled = await settleReturn(env, ctx, orderId, tier, session); } catch { settled = false; }
+  try { settled = await settleReturn(env, ctx, orderId, tier, session); } catch (error) { console.error("pay-return settle threw", String(error?.message ?? error)); settled = false; }
   return redirect(settled ? CHECKOUT_SUCCESS_TARGET : CHECKOUT_PENDING_TARGET, origin);
 }
 

@@ -8,7 +8,7 @@ import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const PREVIEW = "https://celebrity-look-alike-preview.dennis-donght.workers.dev";
+const PREVIEW = process.env.PAY_SANDBOX_PREVIEW ?? "https://celebrity-look-alike-preview.dennis-donght.workers.dev";
 const PROD = "https://lookalikeface.com";
 const PHOTO = "public/avatars/zendaya.jpg";
 const CARD = "4576 7500 0000 0110";
@@ -99,7 +99,7 @@ async function ensureSession(sid) {
 
 async function buyerContext(browser, sid) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const domain = "celebrity-look-alike-preview.dennis-donght.workers.dev";
+  const domain = new URL(PREVIEW).host;
   await ctx.addCookies([
     { name: "shipsite_session", value: sid, domain, path: "/", secure: true },
     { name: "shipsite_session_hint", value: "1", domain, path: "/", secure: true },
