@@ -89,6 +89,14 @@ function latestCheckedAt(content: PageContent): string | null {
     }
   };
   add(content.heroText);
+  // Pages write their visible "Last updated" marker in words ("22 December
+  // 2026"); the structured data needs that same day in ISO form, or a page
+  // that shows a date ships a WebPage node with no dateModified at all.
+  if (typeof content.updated === "string") {
+    const worded = content.updated.match(/\b\d{1,2} [A-Za-z]+ \d{4}\b/);
+    const parsed = new Date(worded ? `${worded[0]} UTC` : content.updated);
+    if (!Number.isNaN(parsed.getTime())) candidates.push(parsed.toISOString().slice(0, 10));
+  }
   for (const section of content.sections ?? []) {
     add(section.body);
     add(section.table?.lastCheckedAt);

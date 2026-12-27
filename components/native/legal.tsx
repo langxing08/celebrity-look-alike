@@ -17,6 +17,7 @@ export type LegalSection = {
 
 export type LegalContent = {
   h1: string;
+  updated?: string;
   heroText?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections: LegalSection[];
@@ -66,6 +67,12 @@ export function LegalPage({ content, route }: { content: LegalContent; route: st
               items={content.faq.map((item) => ({ key: item.question, question: item.question, answer: item.answer }))}
             />
           </Section>
+        ) : null}
+        {content.updated ? (
+          <p className="ss-updated">
+            Last updated:{" "}
+            <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+          </p>
         ) : null}
       </main>
       <SiteFooter config={siteConfig} />
