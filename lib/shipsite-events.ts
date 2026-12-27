@@ -13,7 +13,7 @@
 // helper posts there itself). In "aggregate" mode a browser sending Do Not Track or Global Privacy Control is not
 // counted, as the site's privacy page says. An automated browser's events are marked probe: 1 (automated()).
 import { eventAliases } from "./shipsite-funnel";
-import measurementMode from "./shipsite-measure-mode";
+import measurementMode, { firstPartyOnly } from "./shipsite-measure-mode";
 
 type Props = Record<string, string | number | boolean>;
 type Recorded = { name: string; path: string; at: string; props?: Props; kit?: boolean };
@@ -47,12 +47,15 @@ export function allowMeasurement(allowed = true): void {
   delete w.__shipsitePricingVisible;
   pending.clear();
   last.clear();
+  lastViews.clear();
   ownReports.length = 0;
+  ownWalls = new WeakSet();
   attempt = "";
   if (!allowed) {
     try { sessionStorage.removeItem(SID_KEY); sessionStorage.removeItem(exampleKey); } catch { /* storage unavailable */ }
   }
   w.__shipsitePageViews = 0;
+  delete w.__shipsiteViewPath;
   if (mayReport()) { pageView(); exampleReady(); }
   // Refresh on withdrawal too. Remove the old reference even when there is no link on screen.
   w.__shipsiteFunnel?.refresh?.();
@@ -117,11 +120,39 @@ function visitId(): string {
 }
 
 const last = new Map<string, number>();
+const lastViews = new Map<string, number>();
 
 /** Reports the site's own helper sent to the events route itself (name, when), for trackSeen; the kit's own sends excluded. */
 const ownReports: Array<{ name: string; path: string; at: number }> = [];
 const pending = new Set<() => void>();
-function sentBySite(name: string, path: string, at: number): void {
+let ownWalls = new WeakSet<object>();
+function wallToken(props: unknown): object | undefined {
+  // A site may have installed an older delegate. Without an exact
+  // match keep the kit impression, even if another wall just fired.
+  try {
+    if (!mayReport()) return;
+    const funnel = win()?.__shipsiteFunnel;
+    if (mayLink() && (!funnel?.ref || (props as Props | undefined)?.ref !== funnel.ref)) return;
+    return funnel?.wallToken?.(props) || undefined;
+  }
+  catch { return undefined; }
+}
+function sentBySite(name: string, path: string, at: number, props?: unknown, receipt?: Promise<Response>): void {
+  if (canonical(name) === "paywall_shown") {
+    const wall = path === win()?.location.pathname && wallToken(props);
+    if (wall && typeof wall === "object") {
+      // A reply belongs to the original render, not to the element that
+      // happens to be on screen when the network catches up.
+      const walls = ownWalls;
+      if (!receipt) walls.add(wall);
+      else receipt.then(r => { if (r.ok && !r.redirected) walls.add(wall); }, (): void => undefined);
+    }
+    return;
+  }
+  if (receipt) {
+    receipt.then(r => { if (r.ok !== false) sentBySite(name, path, at); }, (): void => undefined);
+    return;
+  }
   ownReports.push({ name: canonical(name), path, at });
   if (ownReports.length > 100) ownReports.shift();
 }
@@ -141,7 +172,7 @@ function isEventsRoute(url: unknown): boolean {
 }
 
 /** Notes a fetch / sendBeacon to /api/_site/events the kit did not make: the site's own helper reported that event. */
-export function noteOwnReport(url: unknown, body: unknown): void {
+export function noteOwnReport(url: unknown, body: unknown, receipt?: Promise<Response>): void {
   if (!isEventsRoute(url)) return;
   const w = win();
   const at = Date.now();
@@ -151,7 +182,7 @@ export function noteOwnReport(url: unknown, body: unknown): void {
       const body = JSON.parse(text);
       for (const sent of Array.isArray(body?.events) ? body.events : [body]) {
         const name = [sent?.name, sent?.eventName, sent?.event].find((value) => typeof value === "string" && NAME.test(value));
-        if (name) sentBySite(name, typeof sent.path === "string" ? sent.path : path, at);
+        if (name) sentBySite(name, typeof sent.path === "string" ? sent.path : path, at, sent.props, receipt);
       }
     } catch { /* not an event body */ }
   };
@@ -159,18 +190,65 @@ export function noteOwnReport(url: unknown, body: unknown): void {
   else if (typeof Blob !== "undefined" && body instanceof Blob) body.text().then(note, (): undefined => undefined);
 }
 
+// Pair legacy anonymous helpers on the actual click, not on a timer.
+// Neither the checkout URL nor the site's own request is changed. A
+// consent-linked press must keep the delegate's checkout reference.
+type Press = { event: Event; requests: Map<object, Promise<boolean>> };
+let press: Press | undefined;
+function notePress(body: unknown, response: Promise<Response>) {
+  if (!press?.event.eventPhase || typeof body !== "string" || !mayReport()) return;
+  try {
+    const sent = JSON.parse(body);
+    if (sent?.name !== "cta_click" || sent.path !== win()?.location.pathname) return;
+    const tag = wallToken(sent.props);
+    if (tag) press.requests.set(tag, response.then(r => r.ok === true && !r.redirected, () => false));
+  } catch { /* no proof */ }
+}
+
+export function trackFunnel(name: string, props: Props): void {
+  if (name === "paywall_shown") return trackSeen(name, props);
+  const w = win();
+  const current = press;
+  const tag = name === "cta_click" && current?.event.eventPhase && mayReport() && wallToken(props);
+  if (!w || !current || !tag) return track(name, props, { kit: true });
+  for (const send of pending) send();
+  const path = w.location.pathname;
+  const fallback = () => {
+    if (pending.delete(fallback)) track(name, props, { kit: true, path });
+  };
+  pending.add(fallback);
+  // A helper may be installed either side of the delegate. Give its
+  // listener the rest of this dispatch. Navigation always flushes first.
+  w.setTimeout(() => {
+    if (!pending.has(fallback)) return;
+    const receipt = current.requests.get(tag);
+    if (!receipt) return fallback();
+    receipt.then(ok => { if (ok) pending.delete(fallback); else fallback(); });
+    w.setTimeout(fallback, OWN_HELPER_MS);
+  }, 0);
+}
+
 /** Once per page: see the site's own fetch / sendBeacon reports, so a step its helper already sent is not sent again. */
 function watchOwnReports(): void {
   const w = win();
   if (!w || w.__shipsiteOwnReports) return;
   w.__shipsiteOwnReports = true;
+  if (measurementMode === "aggregate") w.addEventListener?.("click", (event: Event) => {
+    if (!(event.target as Element | null)?.closest?.("[data-shipsite-cta],[data-shipsite-checkout]")) return;
+    const current = { event, requests: new Map<object, Promise<boolean>>() };
+    press = current;
+    w.setTimeout(() => { if (press === current) press = undefined; }, 0);
+  }, true);
   w.addEventListener?.("pagehide", () => { for (const send of pending) send(); });
   if (measurementMode === "session") w.addEventListener?.("shipsite:analytics-consent", (event: CustomEvent) => allowMeasurement(event.detail === true));
   try {
     const send = w.fetch;
     if (typeof send === "function") w.fetch = (...args: any[]) => {
       const response = send.apply(w, args);
-      if (args[1]?.body && isEventsRoute(args[0])) response.then((r: Response) => { if (r.ok !== false) noteOwnReport(args[0], args[1].body); }, (): undefined => undefined);
+      if (args[1]?.body && isEventsRoute(args[0])) {
+        notePress(args[1].body, response);
+        noteOwnReport(args[0], args[1].body, response);
+      }
       return response;
     };
     const nav = w.navigator;
@@ -181,14 +259,20 @@ function watchOwnReports(): void {
 watchOwnReports();
 
 /** Report one event: the in-page record, every analytics platform the page loads (production), and the site's own record. */
-export function track(name: string, props: Props = {}, options: { kit?: boolean; path?: string } = {}): void {
+export function track(name: string, props: Readonly<Record<string, unknown>> = {}, options: { kit?: boolean; path?: string } = {}): void {
   const w = win();
   if (!w || !NAME.test(name)) return;
   name = canonical(name);
   if (name === "cta_click") for (const send of pending) send();
   const path = options.path || w.location.pathname || "/";
   if (name.startsWith("sample_share_") && (!mayLink() || !visitId())) return;
-  const body: Props = { ...props };
+  // Older helpers pass untyped records. Filter before recording or forwarding.
+  const body: Props = {};
+  for (const [field, value] of Object.entries(props ?? {})) {
+    if (field === "__proto__" || field === "site_version_id") continue;
+    if (typeof value === "string" || typeof value === "boolean" ||
+        (typeof value === "number" && Number.isFinite(value))) body[field] = value;
+  }
   // Older callers can still supply their own ids. Strip these before
   // sending an anonymous count to either the site or an analytics vendor.
   if (!mayLink()) {
@@ -206,14 +290,21 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
   else delete body.probe;
   delete body.test_run_id;
   delete body.testRunId;
+  if (firstPartyOnly) {
+    for (const field of Object.keys(body)) if (/^(referrer|referer|source|utm_.*)$/i.test(field)) delete body[field];
+  }
   const key = `${body.sample_code ?? ""}|${body.probe || 0}|${name}|${path}|${String(body.attempt_id ?? "")}|${body.offer_id ?? ""}|${body.variant ?? ""}|${body.moment ?? ""}`;
   const now = Date.now();
-  if (!options.kit && mayReport()) sentBySite(name, path, now);
-  if (now - (last.get(key) ?? 0) < REPEAT_MS) return;
-  last.set(key, now);
+  if (!options.kit && mayReport()) sentBySite(name, path, now, body);
+  const recent = name === "page_view" ? lastViews : last;
+  if (now - (recent.get(key) ?? 0) < REPEAT_MS) return;
+  recent.set(key, now);
   (w.__shipsiteEvents ||= []).push({ name, path, at: new Date(now).toISOString(), props: body, ...(options.kit ? { kit: true } : {}) } satisfies Recorded);
   if (!mayReport()) return;
-  if (!name.startsWith("sample_share_") && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && !body.probe) {
+  if (firstPartyOnly && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && body.probe) return;
+  // The production loaders own vendor page views. Sending another GA4
+  // page_view here doubles automatic views. Forward only custom actions.
+  if (!firstPartyOnly && name !== "page_view" && !name.startsWith("sample_share_") && process.env.NEXT_PUBLIC_BUILD_ENV === "production" && !body.probe) {
     try { w.gtag?.("event", name, body); } catch { /* a vendor's failure is never the page's */ }
     try { w.plausible?.(name, { props: body }); } catch { /* idem */ }
     try { w.clarity?.("event", name); w.clarity?.("set", "funnel_step", name); } catch { /* idem */ }
@@ -222,9 +313,35 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
   // A provider may return the reference even if the browser closed while
   // reporting the CTA. Keep it on the consenting view too, first-party only.
   const ref = sid && w.__shipsiteFunnel?.ref;
-  const firstParty = name === "page_view" && sid && typeof ref === "string" && /^[0-9a-f]{16}$/.test(ref)
+  const firstParty: Props = name === "page_view" && sid && typeof ref === "string" && /^[0-9a-f]{16}$/.test(ref)
     ? { ...body, ref } : body;
-  const payload = JSON.stringify({ name, path, props: firstParty, sid });
+  // Capture the build that rendered this page, including an old tab after a release.
+  // Only the site's own endpoint receives this marker. It is never a visit id.
+  // A cached HTML document and its scripts can come from different releases.
+  // Keep the event unassigned if two sources disagree, even on duplicate tags.
+  const versions = new Set<unknown>();
+  try {
+    const build = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID;
+    if (build) versions.add(build);
+  } catch { /* static bundles without process */ }
+  const selector = 'meta[name="shipsite-version"]';
+  const markers = w.document?.querySelectorAll?.(selector) ?? [w.document?.querySelector?.(selector)];
+  for (const marker of markers) if (marker?.content) versions.add(marker.content);
+  const version = versions.size === 1 ? versions.values().next().value : undefined;
+  // Some deployed Workers take the first 12 properties before validating them.
+  // Put attribution and exclusion fields ahead of optional tool details, only
+  // after stripping disallowed identifiers and caller-provided versions.
+  const tagged: Props = {};
+  if (typeof version === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(version)) tagged.site_version_id = version;
+  for (const field of ["probe", "entrance", "attempt_id", "ref", "retry", "sample", "demo", "source", "offer_id", "variant", "moment", "plan_id"]) {
+    const value = firstParty[field];
+    if (value !== undefined) tagged[field] = value;
+  }
+  // Integer keys sort before all string keys in JSON and are not event fields.
+  for (const [field, value] of Object.entries(firstParty)) {
+    if (!/^[0-9]+$/.test(field) && field !== "__proto__") tagged[field] = value;
+  }
+  const payload = JSON.stringify({ name, path, props: tagged, sid });
   kitSending = true;
   try {
     try {
@@ -239,19 +356,21 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
 }
 
 /** Defer only to an actual report on this page, never a queue entry or a different route.
- * Flush on pagehide before navigation can discard the timer. A buy press goes straight to track(). */
-export function trackSeen(name: string, props: Props = {}): void {
+ * Flush on pagehide before navigation can discard the timer. A buy press flushes any pending impression. */
+export function trackSeen(name: string, props: Readonly<Record<string, unknown>> = {}): void {
   const w = win();
   if (!w) return;
   // A pre-consent action must not turn into a consenting action just
   // because the helper's duplicate-detection timer fired later.
   if (measurementMode === "session" && !mayReport()) return;
   const path = w.location.pathname || "/";
+  const wall = canonical(name) === "paywall_shown" ? wallToken(props) : undefined;
   const seenAt = Date.now();
   if (!mayReport()) return track(name, props, { kit: true });
   const send = () => {
     if (!pending.delete(send)) return;
-    const own = ownReports.some((report) => report.name === canonical(name) && report.path === path && Math.abs(report.at - seenAt) <= OWN_HELPER_MS);
+    const own = wall ? ownWalls.delete(wall) : ownReports.some((report) =>
+      report.name === canonical(name) && report.path === path && Math.abs(report.at - seenAt) <= OWN_HELPER_MS);
     if (!own) track(name, props, { kit: true, path });
   };
   pending.add(send);
@@ -263,13 +382,30 @@ export function pageView(): void {
   const w = win();
   if (!w) return;
   if (measurementMode === "session" && !mayReport()) return;
+  // Header, Footer and ToolFrame may hydrate or remount seconds apart.
+  // Deduplicate by the displayed route, not by elapsed time. A -> B -> A
+  // is three views even if all three render within the helper grace period.
+  const path = w.location.pathname || "/";
+  if (w.__shipsiteViewPath === path) return;
+  if (w.__shipsiteViewPath != null) {
+    for (const send of pending) send();
+    lastViews.clear();
+    ownWalls = new WeakSet();
+    for (let i = ownReports.length - 1; i >= 0; i--) {
+      if (ownReports[i]?.name === "page_view" && ownReports[i]?.path !== path) ownReports.splice(i, 1);
+    }
+  }
+  w.__shipsiteViewPath = path;
   const props: Props = {};
   let host = "";
   try { host = w.document?.referrer ? new URL(w.document.referrer).hostname : ""; } catch { host = ""; }
   const navigation = w.performance?.getEntriesByType?.("navigation")?.[0] as { type?: string } | undefined;
   const first = !(w.__shipsitePageViews > 0);
+  if (first) w.addEventListener?.("shipsite:login-start", () => {
+    if (mayReport()) track("login_start", {}, { kit: true });
+  });
   w.__shipsitePageViews = (w.__shipsitePageViews || 0) + 1;
-  if (first && host !== w.location.hostname && navigation?.type !== "reload") {
+  if (first && host !== w.location.hostname && navigation?.type !== "reload" && navigation?.type !== "back_forward") {
     props.entrance = true;
     if (host) props.referrer = host;
     const query = new URLSearchParams(w.location.search);
@@ -294,7 +430,6 @@ export function pageView(): void {
     }
   }
   delete w.__shipsitePricingVisible;
-  const path = w.location.pathname;
   if (/^\/(?:pricing|plans)\/?$/.test(path) && mayReport()) {
     w.__shipsitePricingVisible = () => {
       if (w.location.pathname !== path || !mayReport()) return;

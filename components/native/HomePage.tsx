@@ -81,7 +81,7 @@ function MatchPipelineFigure() {
 
 function PhotoPrivacyTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -110,7 +110,7 @@ function PhotoPrivacyTable() {
 
 function MatchMeaningTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -172,6 +172,66 @@ function SelfieGuideFigure() {
   );
 }
 
+function MatchMeasureTable() {
+  return (
+    <div className="ss-scroll" tabIndex={0}>
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">What is read</th>
+            <td>Eye spacing, nose length, jaw line</td>
+          </tr>
+          <tr>
+            <th scope="row">What it is compared with</th>
+            <td>Every portrait in the bundled celebrity library</td>
+          </tr>
+          <tr>
+            <th scope="row">What comes back</th>
+            <td>Ranked names, each carrying a similarity percentage</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** What the example run hands back, drawn from the shipped tool's own output
+ * states — no fabricated scores, only what the run actually shows. */
+function ExampleResultFigure() {
+  const rows = [
+    "5 ranked matches, a similarity % each",
+    "A share card: square and story",
+    "Same engine as your own selfie",
+    "No upload: it runs on the page",
+  ];
+  const rowH = 34;
+  const gap = 20;
+  const top = 8;
+  const height = top + rows.length * rowH + (rows.length - 1) * gap;
+  return (
+    <svg
+      role="img"
+      aria-label="What the example run gives you: five ranked matches, each with a similarity percentage; a share card in square and story sizes; the same engine your own selfie runs on; no upload, because it runs on the page."
+      viewBox={`0 0 320 ${height}`}
+      style={{ width: "100%", height: "auto", color: "inherit" }}
+    >
+      {rows.map((row, i) => {
+        const y = top + i * (rowH + gap);
+        return (
+          <g key={row}>
+            <rect x={6} y={y} width={308} height={rowH} rx={8} fill="none" stroke="currentColor" strokeWidth={1.5} />
+            <circle cx={26} cy={y + 17} r={7} fill="currentColor" />
+            <path d={`M22.6 ${y + 17} l2.4 2.4 4.4 -5`} stroke="var(--ss-surface, #fff)" strokeWidth={1.6} fill="none" strokeLinecap="round" />
+            <text x={44} y={y + 22} fontSize={13} fill="currentColor">
+              {row}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 /** A body with blank-line-separated paragraphs reads as paragraphs, not one blob. */
 function isMultiPara(body: string | undefined): body is string {
   return !!body && body.includes("\n\n");
@@ -189,17 +249,21 @@ function paragraphsOf(body: string) {
 function sectionAside(id: string) {
   if (id === "how-it-works") return <MatchPipelineFigure />;
   if (id === "privacy") return <PhotoPrivacyTable />;
-  if (id === "getting-a-good-photo") return <SelfieGuideFigure />;
-  if (id === "what-a-match-does-not-mean") return <MatchMeaningTable />;
+  if (id === "photo-tips") return <SelfieGuideFigure />;
+  if (id === "example-result") return <ExampleResultFigure />;
+  if (id === "who-do-i-look-like") return <MatchMeasureTable />;
+  // "what-a-match-does-not-mean" has no aside: its MatchMeaningTable renders
+  // full-width below the prose, so the table is not squeezed into a narrow
+  // right-hand column (owner, 2026-12: the table sat too far right).
   return undefined;
 }
 
 export default function HomePage() {
   const t = uiStringsFor("en");
   const how = content.sections.find((s) => s.id === "how-it-works");
-  const body = content.sections.filter((s) => s.id !== "how-it-works" && s.id !== "faq" && s.id !== "start");
+  const body = content.sections.filter((s) => s.id !== "how-it-works" && s.id !== "faq" && s.id !== "closing");
   const faqSection = content.sections.find((s) => s.id === "faq");
-  const closing = content.sections.find((s) => s.id === "start");
+  const closing = content.sections.find((s) => s.id === "closing");
   const primaryCta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
   const quietCta = content.ctas.find((c) => !c.primary);
 
@@ -223,7 +287,22 @@ export default function HomePage() {
             </>
           }
         >
-          <CelebrityMatchTool t={t} siteName="Celebrity Look Alike" siteUrl={SITE_URL} />
+          <CelebrityMatchTool
+            t={t}
+            siteName="Celebrity Look Alike"
+            siteUrl={SITE_URL}
+            example={{
+              label: "Try an example",
+              image: "/examples/example-face.jpg",
+              note: "This run used the example photo — add your own selfie for your own matches.",
+              credit: {
+                name: "Andrea Piacquadio",
+                photoUrl: "https://www.pexels.com/photo/woman-in-collared-shirt-774909/",
+                licenseName: "Pexels License (free for commercial use)",
+                licenseUrl: "https://www.pexels.com/license/",
+              },
+            }}
+          />
         </HeroTool>
 
         {how ? (
@@ -269,6 +348,7 @@ export default function HomePage() {
               {section.items?.length
                 ? <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
                 : null}
+              {section.id === "what-a-match-does-not-mean" ? <MatchMeaningTable /> : null}
             </Section>
           ),
         )}
@@ -287,6 +367,7 @@ export default function HomePage() {
 
         {closing ? (
           <Closing
+            id={closing.id}
             title={closing.title}
             line={closing.body}
             action={
