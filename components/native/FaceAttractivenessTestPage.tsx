@@ -39,7 +39,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 // for one hypothetical selfie, never a captured run.
 function ReadingsTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <caption className="ss-small">The five readings the panel shows</caption>
         <thead>
@@ -77,7 +77,7 @@ function ReadingsTable() {
 
 function WorkedExampleTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <caption className="ss-small">A worked reading for one hypothetical selfie — figures illustrative, not a measured run</caption>
         <thead>
@@ -121,7 +121,7 @@ function WorkedExampleTable() {
 
 function FaqGlanceTable() {
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table>
         <thead>
           <tr>

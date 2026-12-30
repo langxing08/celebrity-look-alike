@@ -27,6 +27,7 @@ type GuideSection = {
 type GuideContent = {
   h1: string;
   heroText: string;
+  updated?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections: GuideSection[];
   faq: { question: string; answer: string }[];
@@ -66,7 +67,7 @@ export default function HowItWorksPage() {
                 </ol>
               ) : null}
               {section.table ? (
-                <div className="ss-scroll">
+                <div className="ss-scroll" tabIndex={0}>
                   <table>
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>
@@ -101,6 +102,12 @@ export default function HowItWorksPage() {
           <Section id="common-questions" title="Common questions">
             <Faq items={content.faq} />
           </Section>
+        ) : null}
+        {content.updated ? (
+          <p className="ss-updated">
+            Last updated:{" "}
+            <time dateTime={new Date(content.updated).toISOString().slice(0, 10)}>{content.updated}</time>.
+          </p>
         ) : null}
 
         {cta ? (
