@@ -2,7 +2,7 @@
   "title": "What Celebrity Do I Look Like? Free Photo Upload Selfie Matcher",
   "description": "Upload a selfie photo and see what celebrity you look like — free, no sign-up, ranked matches with a similarity %, in your browser.",
   "h1": "What Celebrity Do I Look Like? Upload a Selfie to Find Out",
-  "heroText": "Find your celebrity double with a free in-browser face match: one selfie, a few seconds, and a ranked answer with a similarity percentage. The photo never leaves your device.",
+  "heroText": "Which celebrity do I look like? Find your celebrity double with a free in-browser face match: one selfie, a few seconds, and a ranked answer with a similarity percentage. The photo never leaves your device.",
   "ctas": [],
   "updated": "18 December 2026",
   "sections": [
@@ -279,6 +279,10 @@
     {
       "question": "Can I upload a picture instead of taking a photo?",
       "answer": "Yes — upload a picture file from your device and the tool scores it on your device the same way. Whether the photo is one you take now or one you upload from your camera roll, the match runs entirely in your browser and the picture never leaves it."
+    },
+    {
+      "question": "Which celebrity do I look like?",
+      "answer": "Run the free photo upload flow and it answers directly: give the tool one clear selfie — no account, no install — and it gives you a ranked list of the celebrity look alikes you most resemble, each with a similarity percentage. The match happens in your browser, and your photo never leaves your device."
     },
     {
       "question": "What famous celebrity do I look like?",
